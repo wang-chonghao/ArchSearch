@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(arch_5de8b0adcf19ba52dbcf LANGUAGES CXX)
+add_library(arch_5de8b0adcf19ba52dbcf STATIC architecture.cpp)
+target_compile_features(arch_5de8b0adcf19ba52dbcf PUBLIC cxx_std_17)
+target_include_directories(arch_5de8b0adcf19ba52dbcf PUBLIC .)
+add_executable(arch_5de8b0adcf19ba52dbcf_inspect inspect.cpp)
+target_link_libraries(arch_5de8b0adcf19ba52dbcf_inspect PRIVATE arch_5de8b0adcf19ba52dbcf)

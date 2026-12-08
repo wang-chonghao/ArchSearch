@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/wang-chonghao/GTSim",
+  "commit": "03d2a1a1da4f1b40afa53c21294c436b6b6cfac9",
+  "files": {
+    "configs/ppu15/device.cfg": {
+      "snapshot": "device.cfg",
+      "sha256": "83caa0beaf5d0f5e3435e3d9e7b55d017cfd5f29a330749703543d1f0d6bbfa8"
+    },
+    "scripts/gtsim_region_model.py": {
+      "snapshot": "gtsim_region_model.py",
+      "sha256": "abdcb068a7352799f7c6c8b48bb236d00ebdc647a1a7c40da18a185cb90383b9"
+    },
+    "scripts/gtsim_region_parameters.py": {
+      "snapshot": "gtsim_region_parameters.py",
+      "sha256": "8ed9db7163acba64f0d972d158036638ddc238384d9418818b5cba22c2517a34"
+    },
+    "scripts/gtsim_region_memory.py": {
+      "snapshot": "gtsim_region_memory.py",
+      "sha256": "ddaeed9efe2f1f603b8f91e180dbdcbc898ceec210e3d819419b7e5b5da442f6"
+    },
+    "docs/ppu-1.5-calibration.md": {
+      "snapshot": "ppu-1.5-calibration.md",
+      "sha256": "58e5fef2d006a90b06fdda2f4fe1af17314a729fd2c7f238d0167085610b8ff4"
+    }
+  }
+}

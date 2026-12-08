@@ -1,0 +1,183 @@
+{
+  "schema": "archsearch.architecture.v1",
+  "id": "synthetic.single_cluster",
+  "components": [
+    {
+      "type": "compute",
+      "operations": {
+        "add.fp32": {
+          "rate": 128000000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.fp16": {
+          "rate": 256000000000.0,
+          "unit": "element_op/s"
+        },
+        "fill.fp32": {
+          "rate": 128000000000.0,
+          "unit": "element_op/s"
+        }
+      },
+      "id": "compute.vector0"
+    },
+    {
+      "type": "compute",
+      "operations": {
+        "exp.bf16": {
+          "rate": 16000000000.0,
+          "unit": "element_op/s"
+        },
+        "div.fp32": {
+          "rate": 8000000000.0,
+          "unit": "element_op/s"
+        }
+      },
+      "id": "compute.special0"
+    },
+    {
+      "type": "memory",
+      "capacity_bytes": 1048576,
+      "bandwidth": {
+        "read": 16000000000.0,
+        "write": 8000000000.0,
+        "shared": true,
+        "total": 16000000000.0
+      },
+      "id": "memory.main"
+    },
+    {
+      "type": "cache",
+      "capacity_bytes": 65536,
+      "bandwidth": {
+        "read": 32000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 32000000000.0
+      },
+      "hit_policy": "writeback_hit",
+      "miss_policy": "allocate_miss",
+      "id": "cache.llc"
+    },
+    {
+      "type": "buffer_cache",
+      "capacity_bytes": 16384,
+      "buffer_range": [
+        4096,
+        12288
+      ],
+      "cache_range": [
+        4096,
+        12288
+      ],
+      "buffer_bandwidth": {
+        "read": 64000000000.0,
+        "write": 64000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      },
+      "cache_bandwidth": {
+        "read": 32000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 32000000000.0
+      },
+      "shared_bandwidth": {
+        "read": 64000000000.0,
+        "write": 64000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      },
+      "hit_policy": "writeback_hit",
+      "miss_policy": "allocate_miss",
+      "id": "storage.local"
+    },
+    {
+      "type": "buffer",
+      "capacity_bytes": 4096,
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": false
+      },
+      "id": "buffer.scratch"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 16000000000.0,
+        "write": 16000000000.0,
+        "shared": true,
+        "total": 16000000000.0
+      },
+      "latency_seconds": 1e-07,
+      "src": "memory.main",
+      "dst": "cache.llc",
+      "id": "link.memory_llc"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 32000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 32000000000.0
+      },
+      "latency_seconds": 1e-08,
+      "src": "cache.llc",
+      "dst": "storage.local.cache",
+      "id": "link.llc_local"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 32000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 32000000000.0
+      },
+      "latency_seconds": 2e-09,
+      "src": "storage.local.cache",
+      "dst": "storage.local.buffer",
+      "id": "link.local_buffer"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 16000000000.0,
+        "write": 16000000000.0,
+        "shared": true,
+        "total": 16000000000.0
+      },
+      "latency_seconds": 1e-07,
+      "src": "storage.local.buffer",
+      "dst": "memory.main",
+      "id": "link.store"
+    }
+  ],
+  "compute_access": {
+    "compute.vector0": [
+      "storage.local.buffer",
+      "buffer.scratch"
+    ],
+    "compute.special0": [
+      "storage.local.buffer",
+      "buffer.scratch"
+    ]
+  },
+  "shared_bandwidth": [
+    {
+      "id": "memory_bus",
+      "links": [
+        "link.memory_llc",
+        "link.store"
+      ],
+      "bandwidth": {
+        "read": 16000000000.0,
+        "write": 16000000000.0,
+        "shared": true,
+        "total": 16000000000.0
+      }
+    }
+  ],
+  "description": "Synthetic parameters for schema validation; not a PPU or GPU hardware profile."
+}

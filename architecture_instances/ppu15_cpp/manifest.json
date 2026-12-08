@@ -1,0 +1,17 @@
+{
+  "schema": "archsearch.architecture-instance.v1",
+  "architecture": "ppu15",
+  "backend": "cpp",
+  "model_api": "archsearch.architecture.v1",
+  "status": "assembled",
+  "files": {
+    "CMakeLists.txt": "e328ba20d26addef754485035440375c17dfe9593aa54d91e5abfa75963b2feb",
+    "README.md": "a2b5383d3bcc973bc810e27f2d9c2c5884bdf3951d58a2d8da1c36d371d4dd26",
+    "architecture.cpp": "c58256fc7a1e7960f46e68a9e73c2ce9b470e0ec83e8e2d01ae66e63632ac66a",
+    "architecture.hpp": "65df4c10827d4b585c4f8917368dd6cead20666b87570d8c54e7c78277f88396",
+    "architecture.json": "182960d0b364f0a069ffb2c94281aa96cc28ac40efb9bb116195f431410455b2",
+    "inspect.cpp": "27b52d10abbae20f71d9fd02aeeddad21c39e8c52cb9696dc34fe6ac73fec9e5",
+    "native_types.hpp": "08b81751a5ac920b32cab48138d494af281201770ab5812fa7ead7266a463f42",
+    "source.json": "9194411d720e5c6b4c515587609b28e8ea81a41c0b8d6def4ab2327b8e345401"
+  }
+}

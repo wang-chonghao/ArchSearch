@@ -1,0 +1,12 @@
+{
+  "schema": "archsearch.architecture-instance.v1",
+  "architecture": "ppu15",
+  "backend": "json",
+  "model_api": "archsearch.architecture.v1",
+  "status": "assembled",
+  "files": {
+    "README.md": "72cca2a7de52875609e41f57f9b825c527e1b05fc49bdab754bd30a499cb7168",
+    "architecture.json": "182960d0b364f0a069ffb2c94281aa96cc28ac40efb9bb116195f431410455b2",
+    "source.json": "9194411d720e5c6b4c515587609b28e8ea81a41c0b8d6def4ab2327b8e345401"
+  }
+}

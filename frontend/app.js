@@ -1,0 +1,215 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const clone = value => structuredClone(value);
+const colors = {compute:'#6279d9',register:'#b788c5',buffer:'#47a99d',cache:'#e0a146',memory:'#5697c8',buffer_cache:'#88a453',interconnect:'#7b91a6',group:'#566b83'};
+const labels = {compute:'计算单元',register:'寄存器',buffer:'Buffer',cache:'Cache',memory:'Memory',buffer_cache:'Buffer / Cache',interconnect:'存储连线'};
+const accessVisibility=new Map();
+let lastClick={id:null,time:0};
+let doc, positions={}, scope=null, selection=null, catalog={}, history=[], future=[], dragging=null;
+function element(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e; }
+function message(text, ok=false){$('messages').textContent=text;$('validity').textContent=ok?'✓ 校验通过':'待检查';}
+async function api(path, body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.error||response.statusText);return data;}
+function snapshot(){return clone({doc,positions,scope,selection});}
+function checkpoint(){history.push(snapshot());if(history.length>60)history.shift();future=[];}
+function restore(state){({doc,positions,scope,selection}=clone(state));render();message('已恢复编辑状态，请重新校验。');}
+function changed(){render();message('修改尚未校验。生成实例前将再次执行后端校验。');}
+function freshId(prefix){let n=0;const used=new Set([...doc.components.map(c=>c.id),...Object.keys(doc.groups||{}),...(doc.shared_bandwidth||[]).map(p=>p.id)]);while(used.has(prefix+n))n++;return prefix+n;}
+function components(){return new Map(doc.components.map(c=>[c.id,c]));}
+function groups(){return doc.groups||{};}
+function owners(){const result={};for(const [id,g] of Object.entries(groups()))for(const member of g.members)result[member]=id;return result;}
+function members(){return scope?groups()[scope]?.members||[]:[...doc.components.map(c=>c.id),...Object.keys(groups())].filter(id=>!owners()[id]);}
+function endpoints(){return doc.components.flatMap(c=>c.type==='buffer_cache'?[c.id+'.buffer',c.id+'.cache']:['buffer','cache','memory','register'].includes(c.type)?[c.id]:[]);}
+function appendMember(id){if(scope)groups()[scope].members.push(id);}
+function setScope(id){scope=id;selection=null;render();}
+function selected(){if(!selection)return null;if(selection.kind==='bundle'||selection.kind==='access')return selection;if(selection.kind==='component')return doc.components.find(c=>c.id===selection.id);if(selection.kind==='group')return groups()[selection.id];if(selection.kind==='pool')return (doc.shared_bandwidth||[]).find(p=>p.id===selection.id);return null;}
+function revealInspector(){document.body.classList.remove('canvas-focus');document.body.classList.add('inspector-open');$('focus').textContent='专注画布';document.querySelector('aside.right').scrollTop=0;}
+function pick(kind,id){selection={kind,id};render();revealInspector();}
+function formatRate(value){return value===undefined?'未配置':`${Number(value).toLocaleString()} B/s (${Number(value)/1e9} GB/s)`;}
+function linkSummary(link){
+  const card=element('div',undefined,'link-card');card.append(element('b',link.id),element('p',`${link.src} → ${link.dst}`,'link-direction'));
+  const bw=link.bandwidth||{};
+  for(const text of [`读带宽：${formatRate(bw.read)}`,`写带宽：${formatRate(bw.write)}`,`读写共享：${bw.shared?'是':'否'}`,...(bw.shared?[`共享总带宽：${formatRate(bw.total)}`]:[]),`延迟：${Number(link.latency_seconds||0)*1e9} ns`])card.append(element('div',text));
+  for(const pool of doc.shared_bandwidth||[])if(pool.links.includes(link.id))card.append(button(`带宽组：${pool.id} · ${pool.model?.kind||'exclusive'}`,()=>pick('pool',pool.id),'tree-item'));
+  card.append(button('编辑 '+link.id,()=>pick('component',link.id)));return card;
+}
+function button(text, fn, cls){const e=element('button',text,cls);e.onclick=()=>Promise.resolve().then(fn).catch(e=>message(e.message));return e;}
+function input(label,value,type='text'){const e=element('input');e.type=type;e.setAttribute('aria-label',label);e.value=value??'';$('inspector').append(element('label',label),e);return e;}
+function select(label,values,value){const e=element('select');e.setAttribute('aria-label',label);for(const v of [...new Set(value===undefined?values:[...values,value])]){const o=element('option',v);o.value=v;e.append(o);}if(value!==undefined)e.value=value;$('inspector').append(element('label',label),e);return e;}
+function area(label,value){const e=element('textarea');e.setAttribute('aria-label',label);e.value=JSON.stringify(value,null,2);e.spellcheck=false;$('inspector').append(element('label',label),e);return e;}
+function renderInspector(){
+  const box=$('inspector');box.replaceChildren();$('raw').value=JSON.stringify(doc,null,2);
+  const item=selected();
+  if(!item){$('inspectorTitle').textContent='架构属性';const id=input('架构 ID',doc.id);const desc=input('描述',doc.description||'');box.append(button('保存架构属性',()=>{checkpoint();doc.id=id.value;doc.description=desc.value;changed();}));box.append(element('p','选择组件、连线或带宽组以编辑。双击组件组进入层级。','hint'));return;}
+  const kind=selection.kind;
+  $('inspectorTitle').textContent=selection.id;
+  box.append(element('span',kind==='component'?(labels[item.type]||item.type):kind==='pool'?'共享带宽组':kind==='bundle'?'聚合连接':kind==='access'?'计算访问':'组件组','badge'));
+  if(kind==='access'){
+    box.append(element('p','计算访问关系：说明计算单元可以读取或写入哪些存储。它不是独立的搬运 Interconnect，没有单独的链路带宽或延迟。','hint'));
+    for(const record of item.records){const card=element('div',undefined,'link-card');card.append(element('b',record.unit),element('p',record.storage),element('div',`方向：${record.read?'存储 → 计算（读）':''}${record.read&&record.write?'；':''}${record.write?'计算 → 存储（写）':''}`),button('查看计算单元',()=>pick('component',record.unit)));box.append(card);}
+    return;
+  }
+  if(kind==='bundle'){
+    box.append(element('p','仅合并画布显示，实际连接、方向和带宽配置不变。','hint'));
+    for(const id of item.links){const link=components().get(id);if(link?.type==='interconnect')box.append(linkSummary(link));else box.append(button(id,()=>pick('component',id),'tree-item'));}
+    return;
+  }
+  if(kind==='group'){
+    box.append(element('p',`模板标签：${item.template} · ${item.members.length} 个直接成员`,'hint'));
+    box.append(button('进入组件组',()=>setScope(selection.id)));
+    box.append(button('删除空组件组',()=>{if(item.members.length)throw Error('请先移出或删除组内成员。');checkpoint();const id=selection.id;for(const g of Object.values(groups()))g.members=g.members.filter(x=>x!==id);delete doc.groups[id];for(const alias of Object.keys(doc.port_aliases||{}))if(alias.startsWith(id+':'))delete doc.port_aliases[alias];selection=null;changed();},'danger'));return;
+  }
+  if(kind==='pool'){
+    const policy=select('分配策略',['exclusive','static','dynamic','token_bucket'],item.model?.kind||'exclusive');
+    const bw=area('读 / 写 / 共享带宽（B/s）',item.bandwidth);
+    const links=area('成员连线 ID 数组',item.links);
+    const units=area('下级单元归属：link → CU / CE',item.model?.units||Object.fromEntries(item.links.map(l=>[l,'unit0'])));
+    const params=area('策略参数（token 模式等）',Object.fromEntries(Object.entries(item.model||{}).filter(([k])=>!['kind','units'].includes(k))));
+    box.append(button('应用带宽组',()=>{const next={id:item.id,bandwidth:JSON.parse(bw.value),links:JSON.parse(links.value)};if(policy.value!=='exclusive')next.model={...JSON.parse(params.value),kind:policy.value,units:JSON.parse(units.value)};checkpoint();Object.keys(item).forEach(k=>delete item[k]);Object.assign(item,next);changed();}));
+    box.append(button('删除带宽组',()=>{checkpoint();doc.shared_bandwidth=doc.shared_bandwidth.filter(p=>p.id!==selection.id);selection=null;changed();},'danger'));return;
+  }
+  const parentGroup=select('所属组件组',['(root)',...Object.keys(groups())],owners()[item.id]||'(root)');
+  let cap,src,dst,latency,access,readRate,writeRate,sharedRate,totalRate;
+  if(item.capacity_bytes!==undefined)cap=input('容量（bytes）',item.capacity_bytes,'number');
+  if(item.type==='interconnect'){src=select('源存储端点',endpoints(),item.src);dst=select('目标存储端点',endpoints(),item.dst);latency=input('延迟（ns）',Number(item.latency_seconds||0)*1e9,'number');
+    readRate=input('读带宽（B/s）',item.bandwidth?.read,'number');writeRate=input('写带宽（B/s）',item.bandwidth?.write,'number');
+    sharedRate=select('读写共享带宽',['是','否'],item.bandwidth?.shared?'是':'否');totalRate=input('共享总带宽（B/s）',item.bandwidth?.total,'number');
+    const syncShared=()=>{totalRate.disabled=sharedRate.value!=='是';};sharedRate.onchange=syncShared;syncShared();
+    for(const pool of doc.shared_bandwidth||[])if(pool.links.includes(item.id))box.append(button(`查看共享带宽组：${pool.id}`,()=>pick('pool',pool.id)));
+  }
+  if(item.type==='compute')access=area('可访问的存储端点 / 端口',doc.compute_access[item.id]||[]);
+  const advanced=clone(item);delete advanced.id;delete advanced.type;delete advanced.capacity_bytes;if(src){delete advanced.src;delete advanced.dst;delete advanced.latency_seconds;delete advanced.bandwidth;}
+  const attributes=area('组件属性（operations / bandwidth / 策略）',advanced);
+  box.append(button('应用组件属性',()=>{const attrs=JSON.parse(attributes.value);if('id' in attrs||'type' in attrs)throw Error('ID 和组件类型不可在属性区覆盖。');const next={...attrs,id:item.id,type:item.type};if(cap)next.capacity_bytes=Number(cap.value);if(src)Object.assign(next,{src:src.value,dst:dst.value,latency_seconds:Number(latency.value)/1e9,bandwidth:{...clone(item.bandwidth||{}),read:Number(readRate.value),write:Number(writeRate.value),shared:sharedRate.value==='是'}});if(src){if(sharedRate.value==='是')next.bandwidth.total=Number(totalRate.value);else delete next.bandwidth.total;for(const field of [readRate,writeRate,latency,...(sharedRate.value==='是'?[totalRate]:[])])if(field.value.trim()===''||!Number.isFinite(Number(field.value))||Number(field.value)<0)throw Error('带宽和延迟必须为非负有限数值。');}const nextAccess=access?JSON.parse(access.value):null;checkpoint();for(const g of Object.values(groups()))g.members=g.members.filter(id=>id!==item.id);if(parentGroup.value!=='(root)')groups()[parentGroup.value].members.push(item.id);doc.components[doc.components.indexOf(item)]=next;if(access)doc.compute_access[item.id]=nextAccess;changed();}));
+  const row=element('div',undefined,'row');row.append(button('复制实例',()=>{checkpoint();const copy=clone(item);copy.id=freshId(item.type);doc.components.push(copy);appendMember(copy.id);if(copy.type==='compute')doc.compute_access[copy.id]=clone(doc.compute_access[item.id]||[]);selection={kind:'component',id:copy.id};changed();}),button('删除',()=>removeComponent(item.id),'danger'));box.append(row);
+}
+function removeComponent(id){
+  const removed=new Set([id]);for(const c of doc.components)if(c.type==='interconnect'&&[c.src,c.dst].some(x=>x===id||x.startsWith(id+'.')||x.startsWith(id+':')))removed.add(c.id);
+  if(!confirm(`删除 ${id} 及 ${removed.size-1} 条直接关联连线？`))return;
+  checkpoint();doc.components=doc.components.filter(c=>!removed.has(c.id));
+  for(const g of Object.values(groups()))g.members=g.members.filter(x=>!removed.has(x));
+  for(const key of Object.keys(doc.compute_access)){if(key===id||key.startsWith(id+':'))delete doc.compute_access[key];else doc.compute_access[key]=doc.compute_access[key].filter(x=>x!==id&&!x.startsWith(id+'.')&&!x.startsWith(id+':'));}
+  for(const [alias,target] of Object.entries(doc.port_aliases||{}))if(removed.has(target.split(':')[0]))delete doc.port_aliases[alias];
+  doc.shared_bandwidth=(doc.shared_bandwidth||[]).map(p=>{p.links=p.links.filter(x=>!removed.has(x));if(p.model)for(const link of Object.keys(p.model.units))if(removed.has(link))delete p.model.units[link];return p;}).filter(p=>p.links.length);
+  selection=null;changed();
+}
+function addComponent(type){
+  if(type==='interconnect'&&endpoints().length<2){message('请先添加至少两个存储组件。');return;}
+  checkpoint();const c={id:freshId(type),type,...clone(catalog[type].defaults)};
+  if(type==='interconnect')[c.src,c.dst]=endpoints().slice(0,2);
+  doc.components.push(c);appendMember(c.id);if(type==='compute')doc.compute_access[c.id]=[];selection={kind:'component',id:c.id};changed();
+}
+function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+function draw(){
+  $('edges').replaceChildren();$('nodes').replaceChildren();const cs=components(),own=owners();const visible=members().filter(id=>groups()[id]||cs.get(id)?.type!=='interconnect');
+  const visibleSet=new Set(visible);
+  function resolveReference(ref){
+    const seen=new Set();
+    while(doc.port_aliases?.[ref]&&!seen.has(ref)){seen.add(ref);ref=doc.port_aliases[ref];}
+    return ref;
+  }
+  function endpointOwner(ref){
+    ref=resolveReference(ref);
+    let id=ref.split(':')[0];if(!cs.has(id)&&!groups()[id])id=id.replace(/\.(buffer|cache)$/,'');
+    const ancestors=new Set();while(id&&!visibleSet.has(id)&&!ancestors.has(id)){ancestors.add(id);id=own[id];}
+    return visibleSet.has(id)?id:null;
+  }
+  // Collapse only presentation: retain every underlying directed connection for inspection.
+  const bundles=new Map();
+  function collect(source,target,id,access=false){
+    const a=endpointOwner(source),b=endpointOwner(target);if(!a||!b||a===b)return;
+    const pair=[a,b].sort(),key=JSON.stringify([pair,access]);
+    if(!bundles.has(key))bundles.set(key,{a:pair[0],b:pair[1],links:[],directions:new Set(),access});
+    const entry=bundles.get(key);if(!entry.links.includes(id))entry.links.push(id);entry.directions.add(a===entry.a?'forward':'reverse');
+  }
+  for(const c of doc.components)if(c.type==='interconnect')collect(c.src,c.dst,c.id);
+  const accessRecords=new Map();
+  if($('showAccess').checked)for(const [unitRef,refs] of Object.entries(doc.compute_access)){
+    const resolved=resolveReference(unitRef),unit=resolved.split(':')[0],port=resolved.split(':')[1];
+    const read=port===undefined||port==='inputs',write=port===undefined||port==='outputs';
+    for(const ref of refs){const id=JSON.stringify([unitRef,ref]);accessRecords.set(id,{unit,storage:ref,read,write});
+      if(read)collect(ref,unit,id,true);if(write)collect(unit,ref,id,true);
+    }
+  }
+  // Breadth-first layers follow actual connectivity, starting at memories or shared stores.
+  const neighbors=new Map(visible.map(id=>[id,new Set()]));
+  for(const b of bundles.values()){neighbors.get(b.a).add(b.b);neighbors.get(b.b).add(b.a);}
+  const ranks=new Map(),queue=[];
+  let roots=visible.filter(id=>cs.get(id)?.type==='memory');
+  if(!roots.length){const stores=visible.filter(id=>['cache','buffer_cache','buffer','register'].includes(cs.get(id)?.type));
+    if(visible.some(id=>cs.get(id)?.type==='compute'))roots=stores.filter(id=>cs.get(id)?.type!=='register');
+    if(!roots.length&&stores.length)roots=[stores.sort((a,b)=>neighbors.get(b).size-neighbors.get(a).size)[0]];}
+  function walk(root,rank){ranks.set(root,rank);queue.push(root);while(queue.length){const a=queue.shift();for(const b of neighbors.get(a))if(!ranks.has(b)){ranks.set(b,ranks.get(a)+1);queue.push(b);}}}
+  for(const id of roots){ranks.set(id,0);queue.push(id);}
+  while(queue.length){const a=queue.shift();for(const b of neighbors.get(a))if(!ranks.has(b)){ranks.set(b,ranks.get(a)+1);queue.push(b);}}
+  for(const id of visible)if(!ranks.has(id))walk(id,0);
+  const layers=new Map();for(const id of visible){const rank=ranks.get(id);if(!layers.has(rank))layers.set(rank,[]);layers.get(rank).push(id);}
+  const columns=Math.min(4,Math.max(1,...[...layers.values()].map(ids=>ids.length)));
+  const layoutWidth=columns*230+80;
+  const pos=positions[scope||'$root']??={};let layerY=35;
+  for(const [rank,ids] of [...layers].sort((a,b)=>a[0]-b[0])){
+    ids.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    ids.forEach((id,i)=>{const row=Math.floor(i/columns),rowSize=Math.min(columns,ids.length-row*columns);pos[id]??={x:(layoutWidth-rowSize*230)/2+25+(i%columns)*230,y:layerY+row*145};});
+    layerY+=Math.ceil(ids.length/columns)*145+25;
+  }
+  const width=Math.max(650,layoutWidth,...visible.map(id=>pos[id].x+230)),height=Math.max(460,...visible.map(id=>pos[id].y+120));
+  $('canvas').setAttribute('viewBox',`0 0 ${width} ${height}`);
+  $('canvas').style.aspectRatio=`${width} / ${height}`;
+  for(const bundle of bundles.values()){
+    const {a,b,links,directions,access}=bundle,start=pos[a],end=pos[b];
+    const downward=end.y>=start.y;
+    const upper=downward?start:end,lower=downward?end:start;
+    const x1=upper.x+90,y1=upper.y+86,x2=lower.x+90,y2=lower.y;
+    const lane=y2-28;
+    // Route long branches outside intervening rows, not through their components.
+    const longBranch=y2-y1>120;
+    const route=longBranch?`M${x1},${y1} V${y1+22} H${width-25} V${lane} H${x2} V${y2}`:`M${x1},${y1} V${lane} H${x2} V${y2}`;
+    const path=svg('path',{d:route,class:'edge'+(access?' access':'')});
+    if(directions.has(downward?'forward':'reverse'))path.setAttribute('marker-end','url(#arrow)');
+    if(directions.has(downward?'reverse':'forward'))path.setAttribute('marker-start','url(#arrow)');
+    path.append(svg('title',{},access?'计算访问（点击查看读写关系）':links.join('\n')));
+    const open=()=>{if(access){selection={kind:'access',id:`${a} ↔ ${b}`,records:links.map(id=>accessRecords.get(id))};render();revealInspector();}else if(links.length===1)pick('component',links[0]);else{selection={kind:'bundle',id:`${a} ↔ ${b}`,links};render();revealInspector();}};
+    const hit=svg('path',{d:route,fill:'none',stroke:'transparent','stroke-width':14,'pointer-events':'stroke',class:'edge-hit'});
+    hit.onclick=open;path.onclick=open;$('edges').append(hit,path);
+    if(links.length>1){const badge=svg('text',{x:x2+20,y:y2-9,class:'edge-count','text-anchor':'middle'},`×${links.length}`);badge.onclick=open;badge.append(svg('title',{},'点击选择具体连接'));$('edges').append(badge);}
+  }
+  for(const id of visible){const g=groups()[id],c=cs.get(id),type=g?'group':c.type,p=pos[id];const e=svg('g',{class:'node'+(selection?.id===id?' selected':''),transform:`translate(${p.x},${p.y})`,'data-id':id});e.append(svg('rect',{width:180,height:86,rx:11}),svg('rect',{x:12,y:14,width:7,height:17,rx:3,style:`fill:${colors[type]};stroke:none`}),svg('text',{x:27,y:28,class:'label'},id.length>21?id.slice(-21):id),svg('text',{x:15,y:57,class:'sub'},g?`${g.template} · ${g.members.length} 个成员`:labels[type]),svg('circle',{cx:0,cy:43,r:4,fill:'#7990a5'}),svg('circle',{cx:180,cy:43,r:4,fill:'#7990a5'}));e.append(svg('title',{},id));
+    e.onpointerdown=event=>{if(event.button!==0)return;const pt=canvasPoint(event);dragging={id,node:e,start:pt,origin:{...p},saved:false};e.setPointerCapture(event.pointerId);};
+    e.onpointermove=event=>{if(!dragging||dragging.node!==e)return;const pt=canvasPoint(event);if(Math.hypot(pt.x-dragging.start.x,pt.y-dragging.start.y)>3){if(!dragging.saved){checkpoint();dragging.saved=true;}p.x=Math.max(10,dragging.origin.x+pt.x-dragging.start.x);p.y=Math.max(10,dragging.origin.y+pt.y-dragging.start.y);e.setAttribute('transform',`translate(${p.x},${p.y})`);}};
+    e.onpointerup=()=>{const moved=dragging?.saved;dragging=null;if(moved)render();else{const now=performance.now();if(g&&lastClick.id===id&&now-lastClick.time<400){lastClick={id:null,time:0};setScope(id);}else{lastClick={id,time:now};pick(g?'group':'component',id);}}};e.ondblclick=()=>{if(g)setScope(id);};$('nodes').append(e);
+  }
+  $('empty').hidden=!!visible.length;
+}
+function canvasPoint(event){return new DOMPoint(event.clientX,event.clientY).matrixTransform($('canvas').getScreenCTM().inverse());}
+function render(){
+  if(scope&&!groups()[scope])scope=null;
+  $('scopeTitle').textContent=scope||doc.id+' / 芯片总览';$('stats').textContent=`${doc.components.length} 组件 · ${Object.keys(groups()).length} 组 · ${(doc.shared_bandwidth||[]).length} 带宽组`;
+  $('undo').disabled=!history.length;$('redo').disabled=!future.length;$('up').disabled=!scope;
+  const tree=$('tree');tree.replaceChildren(button('◈ 芯片总览',()=>setScope(null),'tree-item'));
+  const query=$('search').value.toLowerCase();const list=query?[...doc.components.map(c=>c.id),...Object.keys(groups())].filter(id=>id.toLowerCase().includes(query)):members();
+  const linkList=element('details');linkList.append(element('summary','存储连线（展开编辑）'));
+  for(const id of list){const g=groups()[id];(components().get(id)?.type==='interconnect'?linkList:tree).append(button((g?'▸ ':'· ')+id,()=>{if(query)scope=owners()[id]||null;pick(g?'group':'component',id);},'tree-item'+(selection?.id===id?' selected':'')));}
+  if(linkList.children.length>1){if(query)linkList.open=true;tree.append(linkList);}
+  $('pools').replaceChildren(...(doc.shared_bandwidth||[]).map(p=>button(p.id,()=>pick('pool',p.id),'tree-item')));
+  $('showAccess').checked=accessVisibility.get(scope||'$root')??members().some(id=>components().get(id)?.type==='compute');
+  draw();renderInspector();
+}
+async function loadDocument(raw,layout={}){const result=await api('/api/validate',{document:raw});if(doc)checkpoint();doc=result.document;positions=layout;accessVisibility.clear();scope=null;selection=null;render();message('已加载并通过后端结构校验。画布使用展开后的架构实例；模板源文件保持不变。',true);}
+function download(name,value){const a=element('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function wire(id,fn){$(id).onclick=()=>Promise.resolve().then(fn).catch(e=>message(e.message));}
+wire('load',async()=>{if(doc&&!confirm('打开示例会替换当前画布，可通过撤销恢复。继续？'))return;const result=await api('/api/preset/'+$('preset').value);await loadDocument(result.document);});
+wire('new',()=>loadDocument({schema:'archsearch.architecture.v1',id:'new_architecture',components:[{id:'memory0',type:'memory',...clone(catalog.memory.defaults)}],compute_access:{},shared_bandwidth:[]}));
+wire('undo',()=>{if(history.length){future.push(snapshot());restore(history.pop());}});wire('redo',()=>{if(future.length){history.push(snapshot());restore(future.pop());}});
+wire('validate',async()=>{const checked=JSON.stringify(doc);await api('/api/validate',{document:JSON.parse(checked)});if(checked!==JSON.stringify(doc)){message('校验期间架构已修改，请重新校验。');return;}message('架构校验通过：组件、端口、层级、计算访问与共享带宽引用有效。',true);});
+wire('generate',async()=>{const name=prompt('独立候选实例名称（英文、数字、_、-）','candidate');if(!name)return;const result=await api('/api/generate',{document:doc,candidate:name});message(result.message+'\n'+result.path,true);});
+wire('export',()=>download(doc.id+'-project.json',{schema:'archsearch.editor.v1',architecture:doc,layout:positions}));wire('dsl',()=>download(doc.id+'.json',doc));
+wire('import',()=>$('file').click());$('file').onchange=async()=>{try{const raw=JSON.parse(await $('file').files[0].text());await loadDocument(raw.schema==='archsearch.editor.v1'?raw.architecture:raw,raw.schema==='archsearch.editor.v1'?raw.layout:{});}catch(e){message(e.message);}finally{$('file').value='';}};
+wire('applyRaw',()=>{const next=JSON.parse($('raw').value);if(next.schema!=='archsearch.architecture.v1'||!Array.isArray(next.components)||typeof next.compute_access!=='object')throw Error('请使用展开后的 architecture.v1 格式；模板 DSL 请通过导入。');checkpoint();doc=next;selection=null;changed();});
+wire('up',()=>setScope(groups()[scope]?.parent||null));wire('layout',()=>{checkpoint();delete positions[scope||'$root'];render();});
+wire('group',()=>{checkpoint();const id=freshId('group');doc.groups??={};doc.groups[id]={template:'Group',parent:scope,members:[]};appendMember(id);selection={kind:'group',id};changed();});
+wire('addPool',()=>{const links=doc.components.filter(c=>c.type==='interconnect');if(!links.length)throw Error('请先创建连线。');checkpoint();doc.shared_bandwidth??=[];const id=freshId('pool');doc.shared_bandwidth.push({id,links:[links[0].id],bandwidth:clone(catalog.interconnect.defaults.bandwidth)});selection={kind:'pool',id};changed();});
+$('search').oninput=()=>render();
+$('showAccess').onchange=()=>{accessVisibility.set(scope||'$root',$('showAccess').checked);draw();};
+wire('closeInspector',()=>document.body.classList.remove('inspector-open'));
+wire('focus',()=>{document.body.classList.remove('inspector-open');const focused=document.body.classList.toggle('canvas-focus');$('focus').textContent=focused?'显示编辑面板':'专注画布';});
+window.addEventListener('keydown',event=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if((event.ctrlKey||event.metaKey)&&event.key==='z'){event.preventDefault();$(event.shiftKey?'redo':'undo').click();}});
+(async()=>{try{catalog=await api('/api/catalog');for(const type of Object.keys(catalog)){const b=button(labels[type],()=>addComponent(type),'library-item');const swatch=element('span',undefined,'swatch');swatch.style.background=colors[type];b.prepend(swatch);$('library').append(b);}const result=await api('/api/preset/ppu15');await loadDocument(result.document);}catch(e){message(e.message);}})();

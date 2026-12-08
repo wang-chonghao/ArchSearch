@@ -1,0 +1,88 @@
+{
+  "schema": "archsearch.workload.v1",
+  "id": "async_vector",
+  "data": [
+    {
+      "id": "A",
+      "size_bytes": 4096,
+      "initialized": true
+    },
+    {
+      "id": "stageA",
+      "size_bytes": 4096,
+      "initialized": false
+    },
+    {
+      "id": "stageB",
+      "size_bytes": 4096,
+      "initialized": false
+    },
+    {
+      "id": "scratch",
+      "size_bytes": 4096,
+      "initialized": false
+    },
+    {
+      "id": "B",
+      "size_bytes": 4096,
+      "initialized": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "load_A",
+      "kind": "transfer",
+      "stream": "main",
+      "depends": [],
+      "src": "A",
+      "dst": "stageA",
+      "mode": "async"
+    },
+    {
+      "id": "independent",
+      "kind": "compute",
+      "stream": "main",
+      "depends": [],
+      "reads": [],
+      "writes": [
+        "scratch"
+      ],
+      "operation": "fill.fp32",
+      "work": 1024,
+      "work_unit": "element_op"
+    },
+    {
+      "id": "wait_A",
+      "kind": "wait",
+      "stream": "main",
+      "depends": [],
+      "for": [
+        "load_A"
+      ]
+    },
+    {
+      "id": "add",
+      "kind": "compute",
+      "stream": "main",
+      "depends": [],
+      "reads": [
+        "stageA"
+      ],
+      "writes": [
+        "stageB"
+      ],
+      "operation": "add.fp32",
+      "work": 1024,
+      "work_unit": "element_op"
+    },
+    {
+      "id": "store_B",
+      "kind": "transfer",
+      "stream": "main",
+      "depends": [],
+      "src": "stageB",
+      "dst": "B",
+      "mode": "sync"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "archsearch.architecture-instance.v1",
+  "architecture": "synthetic.single_cluster",
+  "model_api": "archsearch.architecture.v1",
+  "status": "assembled",
+  "files": {
+    "source.json": "541060753cd470aada7f69d5d3de60c13c71db7ef92e176a736cdc4bbe493e87",
+    "architecture.json": "870fb1afa783a5a1a7039b485e7471b3e436f9a2f8676961910e03092306d541",
+    "README.md": "f5b65c4e47c8378f313f140248342bb085542273863ce8f4a061f879b776a067"
+  }
+}

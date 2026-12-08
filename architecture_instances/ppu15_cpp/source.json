@@ -1,0 +1,3298 @@
+{
+  "schema": "archsearch.archdsl.v1",
+  "id": "ppu15",
+  "description": "GTSim basic profile architecture trial; source device.cfg SHA256 83caa0beaf5d0f5e3435e3d9e7b55d017cfd5f29a330749703543d1f0d6bbfa8. See architectures/ppu15/provenance.json for assumptions and unported behavior.",
+  "templates": {
+    "HBM": {
+      "type": "memory",
+      "capacity_bytes": 154618822656,
+      "bandwidth": {
+        "read": 3200000000000.0,
+        "write": 3200000000000.0,
+        "shared": true,
+        "total": 3200000000000.0
+      },
+      "latency_seconds": 2.3076923076923078e-07
+    },
+    "LLC": {
+      "type": "cache",
+      "capacity_bytes": 33554432,
+      "bandwidth": {
+        "read": 2662400000000.0,
+        "write": 2662400000000.0,
+        "shared": true,
+        "total": 2662400000000.0
+      },
+      "latency_seconds": 7.692307692307692e-08,
+      "hit_policy": "writeback_hit",
+      "miss_policy": "allocate_miss"
+    },
+    "L2": {
+      "type": "cache",
+      "capacity_bytes": 1572864,
+      "bandwidth": {
+        "read": 1331200000000.0,
+        "write": 332800000000.0,
+        "shared": true,
+        "total": 1331200000000.0
+      },
+      "latency_seconds": 2.3076923076923076e-08,
+      "hit_policy": "writethrough_hit",
+      "miss_policy": "writethrough_miss"
+    },
+    "KVD": {
+      "type": "cache",
+      "capacity_bytes": 65536,
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 6.153846153846154e-09,
+      "hit_policy": "writethrough_hit",
+      "miss_policy": "writethrough_miss"
+    },
+    "TSM": {
+      "type": "buffer",
+      "capacity_bytes": 262144,
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 2.3076923076923076e-08
+    },
+    "REGISTER": {
+      "type": "register",
+      "capacity_bytes": 524288,
+      "word_bytes": 4
+    },
+    "CUBE": {
+      "type": "compute",
+      "operations": {
+        "matmul.float32.float32": {
+          "rate": 5324800000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.float16.float32": {
+          "rate": 10649600000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.bfloat16.float32": {
+          "rate": 10649600000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.float8_e4m3.float32": {
+          "rate": 21299200000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.float4_e2m1fn.float32": {
+          "rate": 42598400000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.custom[tfloat32].float32": {
+          "rate": 5324800000000.0,
+          "unit": "FLOP/s"
+        }
+      }
+    },
+    "SIMD": {
+      "type": "compute",
+      "operations": {
+        "add.float16": {
+          "rate": 332800000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.float16": {
+          "rate": 332800000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.float16": {
+          "rate": 332800000000.0,
+          "unit": "element_op/s"
+        },
+        "fma.float16": {
+          "rate": 332800000000.0,
+          "unit": "element_op/s"
+        },
+        "add.float32": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.float32": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.float32": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "fma.float32": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "add.float64": {
+          "rate": 41600000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.float64": {
+          "rate": 41600000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.float64": {
+          "rate": 41600000000.0,
+          "unit": "element_op/s"
+        },
+        "fma.float64": {
+          "rate": 41600000000.0,
+          "unit": "element_op/s"
+        },
+        "add.bfloat16": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.bfloat16": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.bfloat16": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "fma.bfloat16": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "add.custom[tfloat32]": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.custom[tfloat32]": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.custom[tfloat32]": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "cast.bfloat16.custom[tfloat32]": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        },
+        "cast.custom[tfloat32].float32": {
+          "rate": 166400000000.0,
+          "unit": "element_op/s"
+        }
+      }
+    },
+    "SFU": {
+      "type": "compute",
+      "operations": {
+        "exp.float16": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "exp.float32": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "exp2.float16": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "exp2.float32": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "rsqrt.float32": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "rsqrt.float16": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "log2.float32": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        },
+        "log2.float16": {
+          "rate": 20800000000.0,
+          "unit": "element_op/s"
+        }
+      }
+    },
+    "SHFL": {
+      "type": "compute",
+      "operations": {
+        "shuffle_xor.float32": {
+          "rate": 41600000000.0,
+          "unit": "element_op/s"
+        }
+      }
+    },
+    "link": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 2662400000000.0,
+        "write": 2662400000000.0,
+        "shared": true,
+        "total": 2662400000000.0
+      },
+      "latency_seconds": 0
+    },
+    "CU": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "cube",
+          "template": "CUBE"
+        },
+        {
+          "id": "simd",
+          "template": "SIMD"
+        },
+        {
+          "id": "sfu",
+          "template": "SFU"
+        },
+        {
+          "id": "shfl",
+          "template": "SHFL"
+        },
+        {
+          "id": "tsm",
+          "template": "TSM"
+        },
+        {
+          "id": "kvd",
+          "template": "KVD"
+        },
+        {
+          "id": "register",
+          "template": "REGISTER"
+        }
+      ],
+      "ports": {
+        "tsm": "tsm:data",
+        "kvd": "kvd:data",
+        "register": "register:data"
+      },
+      "compute_access": {
+        "cube": [
+          "tsm:data",
+          "register:data"
+        ],
+        "simd": [
+          "register:data"
+        ],
+        "sfu": [
+          "register:data"
+        ],
+        "shfl": [
+          "register:data"
+        ]
+      }
+    },
+    "CE": {
+      "type": "group",
+      "instances": [],
+      "ports": {
+        "l2": "l2:data"
+      },
+      "compute_access": {}
+    }
+  },
+  "instances": [
+    {
+      "id": "hbm",
+      "template": "HBM"
+    },
+    {
+      "id": "llc",
+      "template": "LLC"
+    },
+    {
+      "id": "hbm_to_llc",
+      "template": "link",
+      "attributes": {
+        "src": "hbm:data",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 3200000000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 3200000000000.0
+        },
+        "latency_seconds": 0
+      }
+    },
+    {
+      "id": "llc_to_hbm",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "hbm:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 3200000000000.0,
+          "shared": true,
+          "total": 3200000000000.0
+        },
+        "latency_seconds": 0
+      }
+    },
+    {
+      "id": "ce0",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce0",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce0:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce0",
+      "template": "link",
+      "attributes": {
+        "src": "ce0:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce1",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce1",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce1:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce1",
+      "template": "link",
+      "attributes": {
+        "src": "ce1:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce2",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce2",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce2:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce2",
+      "template": "link",
+      "attributes": {
+        "src": "ce2:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce3",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce3",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce3:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce3",
+      "template": "link",
+      "attributes": {
+        "src": "ce3:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce4",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce4",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce4:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce4",
+      "template": "link",
+      "attributes": {
+        "src": "ce4:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce5",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce5",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce5:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce5",
+      "template": "link",
+      "attributes": {
+        "src": "ce5:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce6",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce6",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce6:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce6",
+      "template": "link",
+      "attributes": {
+        "src": "ce6:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce7",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce7",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce7:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce7",
+      "template": "link",
+      "attributes": {
+        "src": "ce7:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce8",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu3",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu3:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu3_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu3:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce8",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce8:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce8",
+      "template": "link",
+      "attributes": {
+        "src": "ce8:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "ce9",
+      "template": "CE",
+      "attributes": {
+        "instances": [
+          {
+            "id": "l2",
+            "template": "L2"
+          },
+          {
+            "id": "cu0",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu0:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu0_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu0:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu1",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu1:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu1_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu1:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "cu2",
+            "template": "CU"
+          },
+          {
+            "id": "to_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:tsm",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_tsm",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:tsm",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "to_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "l2:data",
+              "dst": "cu2:kvd",
+              "bandwidth": {
+                "read": 1331200000000.0,
+                "write": 0,
+                "shared": true,
+                "total": 1331200000000.0
+              },
+              "latency_seconds": 0
+            }
+          },
+          {
+            "id": "from_cu2_kvd",
+            "template": "link",
+            "attributes": {
+              "src": "cu2:kvd",
+              "dst": "l2:data",
+              "bandwidth": {
+                "read": 0,
+                "write": 332800000000.0,
+                "shared": true,
+                "total": 332800000000.0
+              },
+              "latency_seconds": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "to_ce9",
+      "template": "link",
+      "attributes": {
+        "src": "llc:data",
+        "dst": "ce9:l2",
+        "bandwidth": {
+          "read": 332800000000.0,
+          "write": 0,
+          "shared": true,
+          "total": 332800000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    },
+    {
+      "id": "from_ce9",
+      "template": "link",
+      "attributes": {
+        "src": "ce9:l2",
+        "dst": "llc:data",
+        "bandwidth": {
+          "read": 0,
+          "write": 2662400000000.0,
+          "shared": true,
+          "total": 2662400000000.0
+        },
+        "latency_seconds": 0.0
+      }
+    }
+  ],
+  "compute_access": {},
+  "shared_bandwidth": [
+    {
+      "id": "llc_fabric",
+      "links": [
+        "to_ce0",
+        "from_ce0",
+        "to_ce1",
+        "from_ce1",
+        "to_ce2",
+        "from_ce2",
+        "to_ce3",
+        "from_ce3",
+        "to_ce4",
+        "from_ce4",
+        "to_ce5",
+        "from_ce5",
+        "to_ce6",
+        "from_ce6",
+        "to_ce7",
+        "from_ce7",
+        "to_ce8",
+        "from_ce8",
+        "to_ce9",
+        "from_ce9"
+      ],
+      "bandwidth": {
+        "read": 2662400000000.0,
+        "write": 2662400000000.0,
+        "shared": true,
+        "total": 2662400000000.0
+      }
+    }
+  ]
+}

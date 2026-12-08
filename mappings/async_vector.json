@@ -1,0 +1,49 @@
+{
+  "schema": "archsearch.mapping.v1",
+  "id": "async_vector.single_cluster",
+  "architecture": "synthetic.single_cluster",
+  "workload": "async_vector",
+  "placements": {
+    "A": "memory.main",
+    "B": "memory.main",
+    "stageA": "storage.local.buffer",
+    "stageB": "storage.local.buffer",
+    "scratch": "buffer.scratch"
+  },
+  "partitions": {
+    "storage.local": {
+      "buffer": 8192,
+      "cache": 8192
+    }
+  },
+  "routes": {
+    "load": {
+      "links": [
+        "link.memory_llc",
+        "link.llc_local",
+        "link.local_buffer"
+      ],
+      "access": "read"
+    },
+    "store": {
+      "links": [
+        "link.store"
+      ],
+      "access": "write"
+    }
+  },
+  "bindings": {
+    "load_A": {
+      "route": "load"
+    },
+    "independent": {
+      "component": "compute.vector0"
+    },
+    "add": {
+      "component": "compute.vector0"
+    },
+    "store_B": {
+      "route": "store"
+    }
+  }
+}

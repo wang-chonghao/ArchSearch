@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archsearch"
+version = "0.1.0"
+description = "Composable microarchitecture exploration using tile simulation and Roofline evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+archsearch = "archsearch.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/st"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.setuptools.package-data]
+"archsearch.generator" = ["*.hpp"]

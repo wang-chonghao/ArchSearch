@@ -1,0 +1,184 @@
+{
+  "schema": "archsearch.archdsl.v1",
+  "id": "synthetic.two_ce",
+  "description": "Synthetic hierarchy example; no hardware calibration.",
+  "templates": {
+    "vector": {
+      "type": "compute",
+      "operations": {
+        "add.fp32": {
+          "rate": 128000000000.0,
+          "unit": "element_op/s"
+        }
+      }
+    },
+    "tsm": {
+      "type": "buffer",
+      "capacity_bytes": 65536,
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      }
+    },
+    "l2": {
+      "type": "cache",
+      "capacity_bytes": 1048576,
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      },
+      "hit_policy": "writeback_hit",
+      "miss_policy": "allocate_miss"
+    },
+    "memory": {
+      "type": "memory",
+      "capacity_bytes": 1073741824,
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      }
+    },
+    "link": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      },
+      "latency_seconds": 1e-08
+    },
+    "CU": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "vector",
+          "template": "vector"
+        },
+        {
+          "id": "tsm",
+          "template": "tsm"
+        }
+      ],
+      "ports": {
+        "tsm": "tsm:data",
+        "inputs": "vector:inputs",
+        "outputs": "vector:outputs"
+      },
+      "compute_access": {
+        "vector:inputs": [
+          "tsm:data"
+        ],
+        "vector:outputs": [
+          "tsm:data"
+        ]
+      }
+    },
+    "CE": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "l2",
+          "template": "l2"
+        },
+        {
+          "id": "cu0",
+          "template": "CU"
+        },
+        {
+          "id": "cu1",
+          "template": "CU"
+        },
+        {
+          "id": "down0",
+          "template": "link",
+          "attributes": {
+            "src": "l2:data",
+            "dst": "cu0:tsm"
+          }
+        },
+        {
+          "id": "down1",
+          "template": "link",
+          "attributes": {
+            "src": "l2:data",
+            "dst": "cu1:tsm"
+          }
+        }
+      ],
+      "ports": {
+        "memory": "l2:data",
+        "cu0_tsm": "cu0:tsm",
+        "cu1_tsm": "cu1:tsm"
+      },
+      "compute_access": {},
+      "shared_bandwidth": [
+        {
+          "id": "l2_bus",
+          "links": [
+            "down0",
+            "down1"
+          ],
+          "bandwidth": {
+            "read": 64000000000.0,
+            "write": 32000000000.0,
+            "shared": true,
+            "total": 64000000000.0
+          }
+        }
+      ]
+    }
+  },
+  "instances": [
+    {
+      "id": "memory",
+      "template": "memory"
+    },
+    {
+      "id": "ce0",
+      "template": "CE"
+    },
+    {
+      "id": "ce1",
+      "template": "CE"
+    },
+    {
+      "id": "to_ce0",
+      "template": "link",
+      "attributes": {
+        "src": "memory:data",
+        "dst": "ce0:memory"
+      }
+    },
+    {
+      "id": "to_ce1",
+      "template": "link",
+      "attributes": {
+        "src": "memory:data",
+        "dst": "ce1:memory"
+      }
+    }
+  ],
+  "compute_access": {},
+  "shared_bandwidth": [
+    {
+      "id": "memory_bus",
+      "links": [
+        "to_ce0",
+        "to_ce1"
+      ],
+      "bandwidth": {
+        "read": 64000000000.0,
+        "write": 32000000000.0,
+        "shared": true,
+        "total": 64000000000.0
+      }
+    }
+  ]
+}

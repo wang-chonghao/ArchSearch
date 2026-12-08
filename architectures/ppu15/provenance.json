@@ -1,0 +1,620 @@
+{
+  "schema": "archsearch.ppu15-import.v1",
+  "source_sha256": "83caa0beaf5d0f5e3435e3d9e7b55d017cfd5f29a330749703543d1f0d6bbfa8",
+  "clock_hz": 1300000000.0,
+  "cu_count": 39,
+  "ce_count": 10,
+  "cus_per_ce": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3
+  ],
+  "imported": [
+    {
+      "template": "dram_size_bytes",
+      "source_keys": [
+        "dram_size_bytes",
+        "dram_bandwidth_gbps",
+        "dram_bandwidth_gbps",
+        "dram_latency_cycles"
+      ],
+      "capacity_bytes": 154618822656,
+      "read_Bps": 3200000000000.0,
+      "write_Bps": 3200000000000.0,
+      "total_Bps": 3200000000000.0,
+      "latency_seconds": 2.3076923076923078e-07,
+      "conversion": "B/cycle * core_hz; cycles / core_hz; HBM GB/s * 1e9",
+      "source_latency": "unmeasured_incremental_stage_assumptions"
+    },
+    {
+      "template": "device_cache_bytes",
+      "source_keys": [
+        "device_cache_bytes",
+        "device_cache_bytes_per_cycle",
+        "device_cache_write_bytes_per_cycle",
+        "device_cache_latency_cycles"
+      ],
+      "capacity_bytes": 33554432,
+      "read_Bps": 2662400000000.0,
+      "write_Bps": 2662400000000.0,
+      "total_Bps": 2662400000000.0,
+      "latency_seconds": 7.692307692307692e-08,
+      "conversion": "B/cycle * core_hz; cycles / core_hz; HBM GB/s * 1e9",
+      "source_latency": "unmeasured_incremental_stage_assumptions"
+    },
+    {
+      "template": "local_cache_bytes",
+      "source_keys": [
+        "local_cache_bytes",
+        "local_cache_bytes_per_cycle",
+        "local_cache_write_bytes_per_cycle",
+        "local_cache_latency_cycles"
+      ],
+      "capacity_bytes": 1572864,
+      "read_Bps": 1331200000000.0,
+      "write_Bps": 332800000000.0,
+      "total_Bps": 1331200000000.0,
+      "latency_seconds": 2.3076923076923076e-08,
+      "conversion": "B/cycle * core_hz; cycles / core_hz; HBM GB/s * 1e9",
+      "source_latency": "unmeasured_incremental_stage_assumptions"
+    },
+    {
+      "template": "kvd_bytes",
+      "source_keys": [
+        "kvd_bytes",
+        "kvd_bytes_per_cycle",
+        "kvd_write_bytes_per_cycle",
+        "kvd_latency_cycles"
+      ],
+      "capacity_bytes": 65536,
+      "read_Bps": 166400000000.0,
+      "write_Bps": 166400000000.0,
+      "total_Bps": 166400000000.0,
+      "latency_seconds": 6.153846153846154e-09,
+      "conversion": "B/cycle * core_hz; cycles / core_hz; HBM GB/s * 1e9",
+      "source_latency": "unmeasured_incremental_stage_assumptions"
+    },
+    {
+      "template": "shared_bytes_per_cu",
+      "source_keys": [
+        "shared_bytes_per_cu",
+        "shared_bytes_per_cycle",
+        "shared_bytes_per_cycle",
+        "shared_latency_cycles"
+      ],
+      "capacity_bytes": 262144,
+      "read_Bps": 166400000000.0,
+      "write_Bps": 166400000000.0,
+      "total_Bps": 166400000000.0,
+      "latency_seconds": 2.3076923076923076e-08,
+      "conversion": "B/cycle * core_hz; cycles / core_hz; HBM GB/s * 1e9",
+      "source_latency": "unmeasured_incremental_stage_assumptions"
+    },
+    {
+      "template": "REGISTER",
+      "source_keys": [
+        "register_bytes_per_cu",
+        "register_estimate_word_bytes"
+      ],
+      "capacity_bytes": 524288,
+      "word_bytes": 4,
+      "note": "Logical capacity accounting word, not port width; bandwidth, latency and allocation grain unmodeled"
+    },
+    {
+      "operation": "matmul.float32.float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.float32.float32",
+      "source": "user_shape_peak_assumption",
+      "rate": 5324800000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "matmul.float16.float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.float16.float32",
+      "source": "user_fp16_peak",
+      "rate": 10649600000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "matmul.bfloat16.float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.bfloat16.float32",
+      "source": "bf16_equal_fp16_peak_assumption",
+      "rate": 10649600000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "matmul.float8_e4m3.float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.float8_e4m3.float32",
+      "source": "user_low_precision_shape_peak_assumption",
+      "rate": 21299200000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "matmul.float4_e2m1fn.float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.float4_e2m1fn.float32",
+      "source": "user_low_precision_shape_peak_assumption",
+      "rate": 42598400000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "matmul.custom[tfloat32].float32",
+      "resource": "CUBE",
+      "source_key": "tile_peak.cube.custom[tfloat32].float32",
+      "source": "tf32_borrow_fp32_peak_assumption",
+      "rate": 5324800000000.0,
+      "unit": "FLOP/s"
+    },
+    {
+      "operation": "add.float16",
+      "resource": "VALU",
+      "source_key": "cost.add.float16.*.0",
+      "source": "user_rate_row256_warp32_assumption",
+      "rate": 332800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 256,
+      "lowered_grain": 32,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "sub.float16",
+      "resource": "VALU",
+      "source_key": "cost.sub.float16.*.0",
+      "source": "user_rate_row256_warp32_assumption",
+      "rate": 332800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 256,
+      "lowered_grain": 32,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "mul.float16",
+      "resource": "VALU",
+      "source_key": "cost.mul.float16.*.0",
+      "source": "user_rate_row256_warp32_assumption",
+      "rate": 332800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 256,
+      "lowered_grain": 32,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "fma.float16",
+      "resource": "VALU",
+      "source_key": "cost.fma.float16.*.0",
+      "source": "user_rate_row256_warp32_assumption",
+      "rate": 332800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 2,
+      "logical_grain": 256,
+      "lowered_grain": 32,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "add.float32",
+      "resource": "VALU",
+      "source_key": "cost.add.float32.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "sub.float32",
+      "resource": "VALU",
+      "source_key": "cost.sub.float32.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "mul.float32",
+      "resource": "VALU",
+      "source_key": "cost.mul.float32.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "fma.float32",
+      "resource": "VALU",
+      "source_key": "cost.fma.float32.*.0",
+      "source": "user_chain4_fp32_fma_pasm_pending",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 2,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "add.float64",
+      "resource": "VALU",
+      "source_key": "cost.add.float64.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 41600000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "sub.float64",
+      "resource": "VALU",
+      "source_key": "cost.sub.float64.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 41600000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "mul.float64",
+      "resource": "VALU",
+      "source_key": "cost.mul.float64.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 41600000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "fma.float64",
+      "resource": "VALU",
+      "source_key": "cost.fma.float64.*.0",
+      "source": "user_rate_grain1_assumption",
+      "rate": 41600000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 2,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "exp.float16",
+      "resource": "SFU",
+      "source_key": "cost.exp.float16.*.0",
+      "source": "user_exp_rate_grain1_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "exp.float32",
+      "resource": "SFU",
+      "source_key": "cost.exp.float32.*.0",
+      "source": "user_exp_rate_grain1_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "exp2.float16",
+      "resource": "SFU",
+      "source_key": "cost.exp2.float16.*.0",
+      "source": "exp2_equal_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "exp2.float32",
+      "resource": "SFU",
+      "source_key": "cost.exp2.float32.*.0",
+      "source": "exp2_equal_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "shuffle_xor.float32",
+      "resource": "SHFL",
+      "source_key": "cost.shuffle_xor.float32.*.0",
+      "source": "verified_bfly_chain6_1300mhz",
+      "rate": 41600000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 32,
+      "lowered_grain": 32,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "add.bfloat16",
+      "resource": "VALU",
+      "source_key": "cost.add.bfloat16.*.0",
+      "source": "uncalibrated_bf16_fallback",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "sub.bfloat16",
+      "resource": "VALU",
+      "source_key": "cost.sub.bfloat16.*.0",
+      "source": "uncalibrated_bf16_fallback",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "mul.bfloat16",
+      "resource": "VALU",
+      "source_key": "cost.mul.bfloat16.*.0",
+      "source": "uncalibrated_bf16_fallback",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "fma.bfloat16",
+      "resource": "VALU",
+      "source_key": "cost.fma.bfloat16.*.0",
+      "source": "uncalibrated_bf16_fallback",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 2,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "add.custom[tfloat32]",
+      "resource": "VALU",
+      "source_key": "cost.add.custom[tfloat32].*.0",
+      "source": "tf32_scalar_borrow_fp32_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "sub.custom[tfloat32]",
+      "resource": "VALU",
+      "source_key": "cost.sub.custom[tfloat32].*.0",
+      "source": "tf32_scalar_borrow_fp32_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "mul.custom[tfloat32]",
+      "resource": "VALU",
+      "source_key": "cost.mul.custom[tfloat32].*.0",
+      "source": "tf32_scalar_borrow_fp32_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 1,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "cast.bfloat16.custom[tfloat32]",
+      "resource": "VALU",
+      "source_key": "cost.cast.bfloat16.custom[tfloat32].0",
+      "source": "tf32_conversion_borrow_fp32_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "cast.custom[tfloat32].float32",
+      "resource": "VALU",
+      "source_key": "cost.cast.custom[tfloat32].float32.0",
+      "source": "tf32_conversion_borrow_fp32_assumption",
+      "rate": 166400000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "rsqrt.float32",
+      "resource": "SFU",
+      "source_key": "cost.rsqrt.float32.*.0",
+      "source": "rsqrt_borrow_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "rsqrt.float16",
+      "resource": "SFU",
+      "source_key": "cost.rsqrt.float16.*.0",
+      "source": "rsqrt_borrow_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "log2.float32",
+      "resource": "SFU",
+      "source_key": "cost.log2.float32.*.0",
+      "source": "log2_borrow_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    },
+    {
+      "operation": "log2.float16",
+      "resource": "SFU",
+      "source_key": "cost.log2.float16.*.0",
+      "source": "log2_borrow_exp_assumption",
+      "rate": 20800000000.0,
+      "unit": "element_op/s",
+      "flops_per_element": 0,
+      "logical_grain": 1,
+      "lowered_grain": 1,
+      "note": "Grain/rounding not enforced; tail ignored by source basic model"
+    }
+  ],
+  "ce_return_Bps": 332800000000.0,
+  "ce_write_ceiling_Bps": 2662400000000.0,
+  "link_bandwidth_note": "Unmeasured links inherit endpoint ceilings. Limits are simultaneous, not serial byte charges.",
+  "omitted_operations": [
+    {
+      "source_key": "cost.add.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.sub.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.mul.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.fma.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.max.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.min.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.div.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.idiv.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.imod.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.compare.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.select.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.cast.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.move.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.fill.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.clear.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.abs.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.bitwise.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    },
+    {
+      "source_key": "cost.shift.*.*.0",
+      "reason": "Wildcard dtype/packing dispatch not implemented"
+    }
+  ],
+  "limitations": [
+    "Architecture assembly only: no event simulation or performance equivalence claim.",
+    "One aggregate CUBE per CU; do not multiply its rate by eight TFUs.",
+    "All compute units access Register only; dynamic register allocation remains unimplemented.",
+    "CU topology follows the requested KVD/TSM <-> Register <-> Compute model. Internal links inherit store bandwidth ceilings; extra link latency is assumed zero, not measured.",
+    "KVD is a cache branch from L2; no invented KVD-to-TSM or direct HBM-to-register shortcut.",
+    "Register capacity and logical word size imported; bandwidth, latency and allocation granularity unmodeled.",
+    "CE-equal/equal-ready dynamic fabric arbitration is not implemented; only sharing and ceilings are represented.",
+    "Cache LRU, fills, dirty eviction/drain, cross-cache invalidation and atomic RMW require runtime implementation.",
+    "Write-through decisions describe forwarding and invalidation intent only.",
+    "No AIU component or warp scheduler; asynchronous behavior belongs to workload and mapping.",
+    "Instruction latency, queue/warp limits and barriers are not imported from the source basic model.",
+    "Logical execution grains and all wildcard dtype fallbacks remain unsupported."
+  ],
+  "register_capacity_bytes_per_cu": 524288,
+  "source_fabric_policy": {
+    "fabric_arbitration": "ce_equal",
+    "fabric_direction_policy": "equal_ready"
+  },
+  "unmodeled_atomic": {
+    "atomic_elements_per_cycle": "128",
+    "atomic_tail_cycles": "4",
+    "atomic_source": "llc_rmw_borrow_vector_add_unmeasured"
+  }
+}
