@@ -111,9 +111,9 @@ def build(profile):
         ports={"UB": "UB:data"},
         compute_access={"valu:inputs": ["UB:data"], "valu:outputs": ["UB:data"]},
     )
-    cluster = [instance("aic", "AIC"), instance("aiv0", "AIV"), instance("aiv1", "AIV")]
+    core = [instance("aic", "AIC"), instance("aiv0", "AIV"), instance("aiv1", "AIV")]
     for v in range(2):
-        cluster.extend(
+        core.extend(
             [
                 link("fixpipe" + str(v), "L0C->UB", "aic:L0C", f"aiv{v}:UB"),
                 link("ub_to_l1_" + str(v), "UB->L1", f"aiv{v}:UB", "aic:L1"),
@@ -121,7 +121,7 @@ def build(profile):
         )
     templates["CVPair"] = dict(
         type="group",
-        instances=cluster,
+        instances=core,
         ports={},
         compute_access={},
         shared_bandwidth=[
@@ -129,35 +129,49 @@ def build(profile):
         ],
     )
     instances = [instance("gm", "GM"), instance("l2", "L2")] + [
-        instance(f"cluster{i}", "CVPair") for i in range(aic)
+        instance(f"core{i}", "CVPair") for i in range(aic)
     ]
+    # Physical topology is distinct from the frozen end-to-end service curves.
+    # Unknown hop parameters use explicit nonbinding placeholders, recorded below.
+    pending = {}
+
+    def pending_link(id, src, dst, envelope):
+        pending[id] = dict(
+            status="pending_calibration",
+            bandwidth_Bps=envelope,
+            latency_seconds=0,
+            meaning="Nonbinding topology placeholder; not measured bandwidth",
+        )
+        template = "pending_global_link" if envelope == global_envelope else "pending_local_link"
+        templates.setdefault(template, dict(type="interconnect", bandwidth=bw(envelope), latency_seconds=0))
+        return instance(id, template, src=src, dst=dst)
+
+    instances.extend(
+        [
+            pending_link("gm_to_l2", "gm", "l2", global_envelope),
+            pending_link("l2_to_gm", "l2", "gm", global_envelope),
+        ]
+    )
     pools = {}
-    path_instances = {}
     for i in range(aic):
-        for path, src, dst, unit in [
-            ("GM->L1", "gm", f"cluster{i}.aic:L1", f"cluster{i}.aic"),
-            ("L2->L1", "l2", f"cluster{i}.aic:L1", f"cluster{i}.aic"),
-            ("L0C->GM", f"cluster{i}.aic:L0C", "gm", f"cluster{i}.aic"),
-        ] + [
-            (p, s, d, f"cluster{i}.aiv{v}")
-            for v in range(2)
-            for p, s, d in [
-                ("GM->UB", "gm", f"cluster{i}.aiv{v}:UB"),
-                ("L2->UB", "l2", f"cluster{i}.aiv{v}:UB"),
-                ("UB->GM", f"cluster{i}.aiv{v}:UB", "gm"),
-                ("UB->L2", f"cluster{i}.aiv{v}:UB", "l2"),
-            ]
-        ]:
+        instances.append(pending_link(f"L0C_to_L2_core{i}_aic", f"core{i}.aic:L0C", "l2", local_envelope))
+        services = [("L2->L1", "l2", f"core{i}.aic:L1", f"core{i}.aic")]
+        for v in range(2):
+            services.extend(
+                [
+                    ("L2->UB", "l2", f"core{i}.aiv{v}:UB", f"core{i}.aiv{v}"),
+                    ("UB->L2", f"core{i}.aiv{v}:UB", "l2", f"core{i}.aiv{v}"),
+                ]
+            )
+        for path, src, dst, unit in services:
             id = path.replace("->", "_to_") + "_" + unit.replace(".", "_")
             instances.append(link(id, path, src, dst))
-            path_instances.setdefault(path, []).append(id)
             if path not in pools:
                 p = paths[path]
-                aggregate = p["aggregate_Bps"][str(p["reference_cores"])]
                 pools[path] = dict(
                     id="pool_" + path.replace("->", "_to_"),
                     links=[],
-                    bandwidth=bw(aggregate),
+                    bandwidth=bw(p["aggregate_Bps"][str(p["reference_cores"])]),
                     model=dict(kind="dynamic", units={}),
                 )
             pools[path]["links"].append(id)
@@ -165,7 +179,7 @@ def build(profile):
     document = dict(
         schema="archsearch.archdsl.v1",
         id="NPU950DT_9582",
-        description="TileSim 950DT_9582 exploration profile: 32 AIC + 64 AIV. Link rates: 64 KiB/core reference; borrowed/extrapolated data, not a fully calibrated physical NoC. See docs/npu950dt-9582.md.",
+        description="NPU950DT_9582: GM <-> L2 <-> core0..31 (1 AIC + 2 AIV/core). GM-L2 and L0C-L2 bandwidth/latency are uncalibrated placeholders; topology exploration only. See docs/npu950dt-9582.md.",
         templates=templates,
         instances=instances,
         compute_access={},
@@ -176,22 +190,23 @@ def build(profile):
         clock_hz=hz,
         aiv_clock_hz=vhz,
         bandwidth_reference=paths,
+        pending_link_parameters=pending,
         cube_formula="steady state 2*16*16*k_elements_per_work*clock_hz; excludes startup, tails, K alignment",
         vector_formula="256 bytes / dtype_bytes / computing_cycles * aiv_clock_hz",
         vector_records=vector_records,
         nonbinding_storage_envelopes=dict(local_Bps=local_envelope, global_Bps=global_envelope),
         omitted_paths={
             "UB->UB": "same-buffer copy; no artificial storage self-loop",
-            "L2->GM": "source aliases L0C->GM, represented only once",
+            "GM endpoint curves": "Retained in profile as end-to-end references, not assigned to physical hops",
         },
         limitations=[
-            "GM/L2 curves are alternate source services, not consecutive physical hops. No unsupported GM->L2 link is invented.",
+            "Topology is GM <-> L2 <-> cores. GM-L2 and L0C-L2 parameters remain uncalibrated; placeholders do not establish timing accuracy.",
             "Dynamic per-path pool caps approximate the reference full-chip curve; not exact size/core-count interpolation or cross-path HBM arbitration.",
             "L2 capacity is the SKU 128 MiB, not borrowed SDCM effective capacity. always_miss is an explicit conservative default.",
             "UB is the 248 KiB specification; usable kernel capacity may differ.",
             "Vector instruction timing is inherited from 910B1, not A5 calibrated.",
             "No register capacity was supplied: AIV accesses UB at tile abstraction, no invented register file.",
-            "Zero added link latency avoids double counting startup embedded in effective bandwidth.",
+            "Zero link latency is an uncalibrated model default, not a hardware claim.",
             "Per-path read/write fields are symmetric placeholders on directed links, not independent reverse links.",
         ],
     )

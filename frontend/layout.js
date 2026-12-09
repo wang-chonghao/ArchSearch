@@ -8,12 +8,29 @@
     const start=positions[source],end=positions[target];
     let points;
     const rootIndex=roots.indexOf(source);
+    const x1=start.x+90,y1=start.y+86,x2=end.x+90,y2=end.y;
+    const shortRoute=[[x1,y1],[x1,(y1+y2)/2],[x2,(y1+y2)/2],[x2,y2]];
+    function clearRoute(candidate){
+      return !visible.some(id=>{
+        if(id===a||id===b)return false;
+        const r=positions[id],margin=8;
+        return candidate.slice(1).some((q,i)=>{
+          const p=candidate[i];
+          if(p[0]===q[0])return p[0]>r.x-margin&&p[0]<r.x+180+margin&&Math.max(p[1],q[1])>r.y-margin&&Math.min(p[1],q[1])<r.y+86+margin;
+          return p[1]>r.y-margin&&p[1]<r.y+86+margin&&Math.max(p[0],q[0])>r.x-margin&&Math.min(p[0],q[0])<r.x+180+margin;
+        });
+      });
+    }
     if(Math.abs(start.y-end.y)<86){
       // Same-row neighbors use facing side ports, never bottom-to-top loops.
       const left=start.x<=end.x?start:end,right=start.x<=end.x?end:start;
       const blocked=visible.some(id=>id!==a&&id!==b&&positions[id].x>left.x&&positions[id].x<right.x&&Math.abs(positions[id].y-left.y)<86);
       points=blocked?[[left.x+90,left.y],[left.x+90,Math.min(left.y,right.y)-20],[right.x+90,Math.min(left.y,right.y)-20],[right.x+90,right.y]]:[[left.x+180,left.y+43],[right.x,left.y+43],[right.x,right.y+43]];
       if(start!==left)points.reverse();
+    }else if(clearRoute(shortRoute)){
+      // Use a shortest Manhattan path whenever the intervening space is free.
+      // Being a shared-store endpoint alone does not justify a perimeter detour.
+      points=shortRoute;
     }else if(rootIndex>=0&&roots.length>1){
       // Separate shared-store trunks: connections to the same source may share
       // a rail, but GM and cache traffic must not merge into one anonymous line.

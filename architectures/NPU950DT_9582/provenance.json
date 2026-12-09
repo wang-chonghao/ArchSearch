@@ -163,6 +163,212 @@
       }
     }
   },
+  "pending_link_parameters": {
+    "gm_to_l2": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 130189359519108.34,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "l2_to_gm": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 130189359519108.34,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core0_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core1_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core2_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core3_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core4_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core5_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core6_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core7_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core8_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core9_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core10_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core11_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core12_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core13_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core14_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core15_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core16_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core17_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core18_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core19_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core20_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core21_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core22_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core23_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core24_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core25_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core26_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core27_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core28_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core29_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core30_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    },
+    "L0C_to_L2_core31_aic": {
+      "status": "pending_calibration",
+      "bandwidth_Bps": 7783458363883.8545,
+      "latency_seconds": 0,
+      "meaning": "Nonbinding topology placeholder; not measured bandwidth"
+    }
+  },
   "cube_formula": "steady state 2*16*16*k_elements_per_work*clock_hz; excludes startup, tails, K alignment",
   "vector_formula": "256 bytes / dtype_bytes / computing_cycles * aiv_clock_hz",
   "vector_records": [
@@ -281,16 +487,16 @@
   },
   "omitted_paths": {
     "UB->UB": "same-buffer copy; no artificial storage self-loop",
-    "L2->GM": "source aliases L0C->GM, represented only once"
+    "GM endpoint curves": "Retained in profile as end-to-end references, not assigned to physical hops"
   },
   "limitations": [
-    "GM/L2 curves are alternate source services, not consecutive physical hops. No unsupported GM->L2 link is invented.",
+    "Topology is GM <-> L2 <-> cores. GM-L2 and L0C-L2 parameters remain uncalibrated; placeholders do not establish timing accuracy.",
     "Dynamic per-path pool caps approximate the reference full-chip curve; not exact size/core-count interpolation or cross-path HBM arbitration.",
     "L2 capacity is the SKU 128 MiB, not borrowed SDCM effective capacity. always_miss is an explicit conservative default.",
     "UB is the 248 KiB specification; usable kernel capacity may differ.",
     "Vector instruction timing is inherited from 910B1, not A5 calibrated.",
     "No register capacity was supplied: AIV accesses UB at tile abstraction, no invented register file.",
-    "Zero added link latency avoids double counting startup embedded in effective bandwidth.",
+    "Zero link latency is an uncalibrated model default, not a hardware claim.",
     "Per-path read/write fields are symmetric placeholders on directed links, not independent reverse links."
   ]
 }

@@ -21,9 +21,17 @@ test('shared stores use distinct rails and do not cross intervening cards',()=>{
   const intersect=(a,b,r)=>a[0]===b[0]?a[0]>r.x&&a[0]<r.x+180&&Math.max(a[1],b[1])>r.y&&Math.min(a[1],b[1])<r.y+86:a[1]>r.y&&a[1]<r.y+86&&Math.max(a[0],b[0])>r.x&&Math.min(a[0],b[0])<r.x+180;
   for(const source of ['gm','l2'])for(let i=0;i<32;i++){
     const target='cluster'+i,route=context.ArchSearchLayout.route(source,target,pos,Object.keys(pos),['gm','l2'],1000);
-    assert.equal(route.points[2][0],source==='gm'?18:982);
+
     for(let j=1;j<route.points.length;j++)for(const [id,r] of Object.entries(pos)){
       if(id!==source&&id!==target)assert(!intersect(route.points[j-1],route.points[j],r),`${source}->${target} crosses ${id}`);
     }
   }
+});
+
+test('nearby shared stores take a short route instead of perimeter rails',()=>{
+  const pos={gm:{x:295,y:35},l2:{x:295,y:205}};
+  const r=context.ArchSearchLayout.route('gm','l2',pos,Object.keys(pos),['gm','l2'],1000);
+  assert(r.points.every(p=>p[0]===385));
+  const length=r.points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p[0]-r.points[i][0])+Math.abs(p[1]-r.points[i][1]),0);
+  assert.equal(length,84);
 });

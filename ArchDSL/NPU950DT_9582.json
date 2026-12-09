@@ -1,7 +1,7 @@
 {
   "schema": "archsearch.archdsl.v1",
   "id": "NPU950DT_9582",
-  "description": "TileSim 950DT_9582 exploration profile: 32 AIC + 64 AIV. Link rates: 64 KiB/core reference; borrowed/extrapolated data, not a fully calibrated physical NoC. See docs/npu950dt-9582.md.",
+  "description": "NPU950DT_9582: GM <-> L2 <-> core0..31 (1 AIC + 2 AIV/core). GM-L2 and L0C-L2 bandwidth/latency are uncalibrated placeholders; topology exploration only. See docs/npu950dt-9582.md.",
   "templates": {
     "L1": {
       "type": "buffer",
@@ -395,13 +395,23 @@
         }
       ]
     },
-    "path_GM_to_L1": {
+    "pending_global_link": {
       "type": "interconnect",
       "bandwidth": {
-        "read": 223777327132.9249,
-        "write": 223777327132.9249,
+        "read": 130189359519108.34,
+        "write": 130189359519108.34,
         "shared": true,
-        "total": 223777327132.9249
+        "total": 130189359519108.34
+      },
+      "latency_seconds": 0
+    },
+    "pending_local_link": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
       },
       "latency_seconds": 0
     },
@@ -415,26 +425,6 @@
       },
       "latency_seconds": 0
     },
-    "path_L0C_to_GM": {
-      "type": "interconnect",
-      "bandwidth": {
-        "read": 500805688371.4864,
-        "write": 500805688371.4864,
-        "shared": true,
-        "total": 500805688371.4864
-      },
-      "latency_seconds": 0
-    },
-    "path_GM_to_UB": {
-      "type": "interconnect",
-      "bandwidth": {
-        "read": 208080259706.8264,
-        "write": 208080259706.8264,
-        "shared": true,
-        "total": 208080259706.8264
-      },
-      "latency_seconds": 0
-    },
     "path_L2_to_UB": {
       "type": "interconnect",
       "bandwidth": {
@@ -442,16 +432,6 @@
         "write": 164809427360.74225,
         "shared": true,
         "total": 164809427360.74225
-      },
-      "latency_seconds": 0
-    },
-    "path_UB_to_GM": {
-      "type": "interconnect",
-      "bandwidth": {
-        "read": 92837467591.2888,
-        "write": 92837467591.2888,
-        "shared": true,
-        "total": 92837467591.2888
       },
       "latency_seconds": 0
     },
@@ -476,2946 +456,1682 @@
       "template": "L2"
     },
     {
-      "id": "cluster0",
+      "id": "core0",
       "template": "CVPair"
     },
     {
-      "id": "cluster1",
+      "id": "core1",
       "template": "CVPair"
     },
     {
-      "id": "cluster2",
+      "id": "core2",
       "template": "CVPair"
     },
     {
-      "id": "cluster3",
+      "id": "core3",
       "template": "CVPair"
     },
     {
-      "id": "cluster4",
+      "id": "core4",
       "template": "CVPair"
     },
     {
-      "id": "cluster5",
+      "id": "core5",
       "template": "CVPair"
     },
     {
-      "id": "cluster6",
+      "id": "core6",
       "template": "CVPair"
     },
     {
-      "id": "cluster7",
+      "id": "core7",
       "template": "CVPair"
     },
     {
-      "id": "cluster8",
+      "id": "core8",
       "template": "CVPair"
     },
     {
-      "id": "cluster9",
+      "id": "core9",
       "template": "CVPair"
     },
     {
-      "id": "cluster10",
+      "id": "core10",
       "template": "CVPair"
     },
     {
-      "id": "cluster11",
+      "id": "core11",
       "template": "CVPair"
     },
     {
-      "id": "cluster12",
+      "id": "core12",
       "template": "CVPair"
     },
     {
-      "id": "cluster13",
+      "id": "core13",
       "template": "CVPair"
     },
     {
-      "id": "cluster14",
+      "id": "core14",
       "template": "CVPair"
     },
     {
-      "id": "cluster15",
+      "id": "core15",
       "template": "CVPair"
     },
     {
-      "id": "cluster16",
+      "id": "core16",
       "template": "CVPair"
     },
     {
-      "id": "cluster17",
+      "id": "core17",
       "template": "CVPair"
     },
     {
-      "id": "cluster18",
+      "id": "core18",
       "template": "CVPair"
     },
     {
-      "id": "cluster19",
+      "id": "core19",
       "template": "CVPair"
     },
     {
-      "id": "cluster20",
+      "id": "core20",
       "template": "CVPair"
     },
     {
-      "id": "cluster21",
+      "id": "core21",
       "template": "CVPair"
     },
     {
-      "id": "cluster22",
+      "id": "core22",
       "template": "CVPair"
     },
     {
-      "id": "cluster23",
+      "id": "core23",
       "template": "CVPair"
     },
     {
-      "id": "cluster24",
+      "id": "core24",
       "template": "CVPair"
     },
     {
-      "id": "cluster25",
+      "id": "core25",
       "template": "CVPair"
     },
     {
-      "id": "cluster26",
+      "id": "core26",
       "template": "CVPair"
     },
     {
-      "id": "cluster27",
+      "id": "core27",
       "template": "CVPair"
     },
     {
-      "id": "cluster28",
+      "id": "core28",
       "template": "CVPair"
     },
     {
-      "id": "cluster29",
+      "id": "core29",
       "template": "CVPair"
     },
     {
-      "id": "cluster30",
+      "id": "core30",
       "template": "CVPair"
     },
     {
-      "id": "cluster31",
+      "id": "core31",
       "template": "CVPair"
     },
     {
-      "id": "GM_to_L1_cluster0_aic",
-      "template": "path_GM_to_L1",
+      "id": "gm_to_l2",
+      "template": "pending_global_link",
       "attributes": {
         "src": "gm",
-        "dst": "cluster0.aic:L1"
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster0_aic",
+      "id": "l2_to_gm",
+      "template": "pending_global_link",
+      "attributes": {
+        "src": "l2",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "L0C_to_L2_core0_aic",
+      "template": "pending_local_link",
+      "attributes": {
+        "src": "core0.aic:L0C",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "L2_to_L1_core0_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster0.aic:L1"
+        "dst": "core0.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster0_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster0.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster0_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster0.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster0_aiv0",
+      "id": "L2_to_UB_core0_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster0.aiv0:UB"
+        "dst": "core0.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster0_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster0.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster0_aiv0",
+      "id": "UB_to_L2_core0_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster0.aiv0:UB",
+        "src": "core0.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster0_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster0.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster0_aiv1",
+      "id": "L2_to_UB_core0_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster0.aiv1:UB"
+        "dst": "core0.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster0_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster0.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster0_aiv1",
+      "id": "UB_to_L2_core0_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster0.aiv1:UB",
+        "src": "core0.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster1_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core1_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster1.aic:L1"
+        "src": "core1.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster1_aic",
+      "id": "L2_to_L1_core1_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster1.aic:L1"
+        "dst": "core1.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster1_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster1.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster1_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster1.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster1_aiv0",
+      "id": "L2_to_UB_core1_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster1.aiv0:UB"
+        "dst": "core1.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster1_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster1.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster1_aiv0",
+      "id": "UB_to_L2_core1_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster1.aiv0:UB",
+        "src": "core1.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster1_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster1.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster1_aiv1",
+      "id": "L2_to_UB_core1_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster1.aiv1:UB"
+        "dst": "core1.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster1_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster1.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster1_aiv1",
+      "id": "UB_to_L2_core1_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster1.aiv1:UB",
+        "src": "core1.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster2_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core2_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster2.aic:L1"
+        "src": "core2.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster2_aic",
+      "id": "L2_to_L1_core2_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster2.aic:L1"
+        "dst": "core2.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster2_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster2.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster2_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster2.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster2_aiv0",
+      "id": "L2_to_UB_core2_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster2.aiv0:UB"
+        "dst": "core2.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster2_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster2.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster2_aiv0",
+      "id": "UB_to_L2_core2_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster2.aiv0:UB",
+        "src": "core2.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster2_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster2.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster2_aiv1",
+      "id": "L2_to_UB_core2_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster2.aiv1:UB"
+        "dst": "core2.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster2_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster2.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster2_aiv1",
+      "id": "UB_to_L2_core2_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster2.aiv1:UB",
+        "src": "core2.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster3_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core3_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster3.aic:L1"
+        "src": "core3.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster3_aic",
+      "id": "L2_to_L1_core3_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster3.aic:L1"
+        "dst": "core3.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster3_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster3.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster3_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster3.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster3_aiv0",
+      "id": "L2_to_UB_core3_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster3.aiv0:UB"
+        "dst": "core3.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster3_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster3.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster3_aiv0",
+      "id": "UB_to_L2_core3_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster3.aiv0:UB",
+        "src": "core3.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster3_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster3.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster3_aiv1",
+      "id": "L2_to_UB_core3_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster3.aiv1:UB"
+        "dst": "core3.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster3_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster3.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster3_aiv1",
+      "id": "UB_to_L2_core3_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster3.aiv1:UB",
+        "src": "core3.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster4_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core4_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster4.aic:L1"
+        "src": "core4.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster4_aic",
+      "id": "L2_to_L1_core4_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster4.aic:L1"
+        "dst": "core4.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster4_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster4.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster4_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster4.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster4_aiv0",
+      "id": "L2_to_UB_core4_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster4.aiv0:UB"
+        "dst": "core4.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster4_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster4.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster4_aiv0",
+      "id": "UB_to_L2_core4_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster4.aiv0:UB",
+        "src": "core4.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster4_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster4.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster4_aiv1",
+      "id": "L2_to_UB_core4_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster4.aiv1:UB"
+        "dst": "core4.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster4_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster4.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster4_aiv1",
+      "id": "UB_to_L2_core4_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster4.aiv1:UB",
+        "src": "core4.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster5_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core5_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster5.aic:L1"
+        "src": "core5.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster5_aic",
+      "id": "L2_to_L1_core5_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster5.aic:L1"
+        "dst": "core5.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster5_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster5.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster5_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster5.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster5_aiv0",
+      "id": "L2_to_UB_core5_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster5.aiv0:UB"
+        "dst": "core5.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster5_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster5.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster5_aiv0",
+      "id": "UB_to_L2_core5_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster5.aiv0:UB",
+        "src": "core5.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster5_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster5.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster5_aiv1",
+      "id": "L2_to_UB_core5_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster5.aiv1:UB"
+        "dst": "core5.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster5_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster5.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster5_aiv1",
+      "id": "UB_to_L2_core5_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster5.aiv1:UB",
+        "src": "core5.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster6_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core6_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster6.aic:L1"
+        "src": "core6.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster6_aic",
+      "id": "L2_to_L1_core6_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster6.aic:L1"
+        "dst": "core6.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster6_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster6.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster6_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster6.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster6_aiv0",
+      "id": "L2_to_UB_core6_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster6.aiv0:UB"
+        "dst": "core6.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster6_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster6.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster6_aiv0",
+      "id": "UB_to_L2_core6_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster6.aiv0:UB",
+        "src": "core6.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster6_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster6.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster6_aiv1",
+      "id": "L2_to_UB_core6_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster6.aiv1:UB"
+        "dst": "core6.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster6_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster6.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster6_aiv1",
+      "id": "UB_to_L2_core6_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster6.aiv1:UB",
+        "src": "core6.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster7_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core7_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster7.aic:L1"
+        "src": "core7.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster7_aic",
+      "id": "L2_to_L1_core7_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster7.aic:L1"
+        "dst": "core7.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster7_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster7.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster7_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster7.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster7_aiv0",
+      "id": "L2_to_UB_core7_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster7.aiv0:UB"
+        "dst": "core7.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster7_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster7.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster7_aiv0",
+      "id": "UB_to_L2_core7_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster7.aiv0:UB",
+        "src": "core7.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster7_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster7.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster7_aiv1",
+      "id": "L2_to_UB_core7_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster7.aiv1:UB"
+        "dst": "core7.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster7_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster7.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster7_aiv1",
+      "id": "UB_to_L2_core7_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster7.aiv1:UB",
+        "src": "core7.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster8_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core8_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster8.aic:L1"
+        "src": "core8.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster8_aic",
+      "id": "L2_to_L1_core8_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster8.aic:L1"
+        "dst": "core8.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster8_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster8.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster8_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster8.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster8_aiv0",
+      "id": "L2_to_UB_core8_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster8.aiv0:UB"
+        "dst": "core8.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster8_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster8.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster8_aiv0",
+      "id": "UB_to_L2_core8_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster8.aiv0:UB",
+        "src": "core8.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster8_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster8.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster8_aiv1",
+      "id": "L2_to_UB_core8_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster8.aiv1:UB"
+        "dst": "core8.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster8_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster8.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster8_aiv1",
+      "id": "UB_to_L2_core8_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster8.aiv1:UB",
+        "src": "core8.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster9_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core9_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster9.aic:L1"
+        "src": "core9.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster9_aic",
+      "id": "L2_to_L1_core9_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster9.aic:L1"
+        "dst": "core9.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster9_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster9.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster9_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster9.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster9_aiv0",
+      "id": "L2_to_UB_core9_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster9.aiv0:UB"
+        "dst": "core9.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster9_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster9.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster9_aiv0",
+      "id": "UB_to_L2_core9_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster9.aiv0:UB",
+        "src": "core9.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster9_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster9.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster9_aiv1",
+      "id": "L2_to_UB_core9_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster9.aiv1:UB"
+        "dst": "core9.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster9_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster9.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster9_aiv1",
+      "id": "UB_to_L2_core9_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster9.aiv1:UB",
+        "src": "core9.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster10_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core10_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster10.aic:L1"
+        "src": "core10.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster10_aic",
+      "id": "L2_to_L1_core10_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster10.aic:L1"
+        "dst": "core10.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster10_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster10.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster10_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster10.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster10_aiv0",
+      "id": "L2_to_UB_core10_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster10.aiv0:UB"
+        "dst": "core10.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster10_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster10.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster10_aiv0",
+      "id": "UB_to_L2_core10_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster10.aiv0:UB",
+        "src": "core10.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster10_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster10.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster10_aiv1",
+      "id": "L2_to_UB_core10_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster10.aiv1:UB"
+        "dst": "core10.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster10_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster10.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster10_aiv1",
+      "id": "UB_to_L2_core10_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster10.aiv1:UB",
+        "src": "core10.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster11_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core11_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster11.aic:L1"
+        "src": "core11.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster11_aic",
+      "id": "L2_to_L1_core11_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster11.aic:L1"
+        "dst": "core11.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster11_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster11.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster11_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster11.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster11_aiv0",
+      "id": "L2_to_UB_core11_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster11.aiv0:UB"
+        "dst": "core11.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster11_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster11.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster11_aiv0",
+      "id": "UB_to_L2_core11_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster11.aiv0:UB",
+        "src": "core11.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster11_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster11.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster11_aiv1",
+      "id": "L2_to_UB_core11_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster11.aiv1:UB"
+        "dst": "core11.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster11_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster11.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster11_aiv1",
+      "id": "UB_to_L2_core11_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster11.aiv1:UB",
+        "src": "core11.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster12_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core12_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster12.aic:L1"
+        "src": "core12.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster12_aic",
+      "id": "L2_to_L1_core12_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster12.aic:L1"
+        "dst": "core12.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster12_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster12.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster12_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster12.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster12_aiv0",
+      "id": "L2_to_UB_core12_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster12.aiv0:UB"
+        "dst": "core12.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster12_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster12.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster12_aiv0",
+      "id": "UB_to_L2_core12_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster12.aiv0:UB",
+        "src": "core12.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster12_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster12.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster12_aiv1",
+      "id": "L2_to_UB_core12_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster12.aiv1:UB"
+        "dst": "core12.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster12_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster12.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster12_aiv1",
+      "id": "UB_to_L2_core12_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster12.aiv1:UB",
+        "src": "core12.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster13_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core13_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster13.aic:L1"
+        "src": "core13.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster13_aic",
+      "id": "L2_to_L1_core13_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster13.aic:L1"
+        "dst": "core13.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster13_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster13.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster13_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster13.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster13_aiv0",
+      "id": "L2_to_UB_core13_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster13.aiv0:UB"
+        "dst": "core13.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster13_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster13.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster13_aiv0",
+      "id": "UB_to_L2_core13_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster13.aiv0:UB",
+        "src": "core13.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster13_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster13.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster13_aiv1",
+      "id": "L2_to_UB_core13_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster13.aiv1:UB"
+        "dst": "core13.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster13_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster13.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster13_aiv1",
+      "id": "UB_to_L2_core13_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster13.aiv1:UB",
+        "src": "core13.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster14_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core14_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster14.aic:L1"
+        "src": "core14.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster14_aic",
+      "id": "L2_to_L1_core14_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster14.aic:L1"
+        "dst": "core14.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster14_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster14.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster14_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster14.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster14_aiv0",
+      "id": "L2_to_UB_core14_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster14.aiv0:UB"
+        "dst": "core14.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster14_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster14.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster14_aiv0",
+      "id": "UB_to_L2_core14_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster14.aiv0:UB",
+        "src": "core14.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster14_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster14.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster14_aiv1",
+      "id": "L2_to_UB_core14_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster14.aiv1:UB"
+        "dst": "core14.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster14_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster14.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster14_aiv1",
+      "id": "UB_to_L2_core14_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster14.aiv1:UB",
+        "src": "core14.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster15_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core15_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster15.aic:L1"
+        "src": "core15.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster15_aic",
+      "id": "L2_to_L1_core15_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster15.aic:L1"
+        "dst": "core15.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster15_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster15.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster15_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster15.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster15_aiv0",
+      "id": "L2_to_UB_core15_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster15.aiv0:UB"
+        "dst": "core15.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster15_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster15.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster15_aiv0",
+      "id": "UB_to_L2_core15_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster15.aiv0:UB",
+        "src": "core15.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster15_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster15.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster15_aiv1",
+      "id": "L2_to_UB_core15_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster15.aiv1:UB"
+        "dst": "core15.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster15_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster15.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster15_aiv1",
+      "id": "UB_to_L2_core15_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster15.aiv1:UB",
+        "src": "core15.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster16_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core16_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster16.aic:L1"
+        "src": "core16.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster16_aic",
+      "id": "L2_to_L1_core16_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster16.aic:L1"
+        "dst": "core16.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster16_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster16.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster16_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster16.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster16_aiv0",
+      "id": "L2_to_UB_core16_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster16.aiv0:UB"
+        "dst": "core16.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster16_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster16.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster16_aiv0",
+      "id": "UB_to_L2_core16_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster16.aiv0:UB",
+        "src": "core16.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster16_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster16.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster16_aiv1",
+      "id": "L2_to_UB_core16_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster16.aiv1:UB"
+        "dst": "core16.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster16_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster16.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster16_aiv1",
+      "id": "UB_to_L2_core16_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster16.aiv1:UB",
+        "src": "core16.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster17_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core17_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster17.aic:L1"
+        "src": "core17.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster17_aic",
+      "id": "L2_to_L1_core17_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster17.aic:L1"
+        "dst": "core17.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster17_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster17.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster17_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster17.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster17_aiv0",
+      "id": "L2_to_UB_core17_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster17.aiv0:UB"
+        "dst": "core17.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster17_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster17.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster17_aiv0",
+      "id": "UB_to_L2_core17_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster17.aiv0:UB",
+        "src": "core17.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster17_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster17.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster17_aiv1",
+      "id": "L2_to_UB_core17_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster17.aiv1:UB"
+        "dst": "core17.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster17_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster17.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster17_aiv1",
+      "id": "UB_to_L2_core17_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster17.aiv1:UB",
+        "src": "core17.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster18_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core18_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster18.aic:L1"
+        "src": "core18.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster18_aic",
+      "id": "L2_to_L1_core18_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster18.aic:L1"
+        "dst": "core18.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster18_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster18.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster18_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster18.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster18_aiv0",
+      "id": "L2_to_UB_core18_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster18.aiv0:UB"
+        "dst": "core18.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster18_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster18.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster18_aiv0",
+      "id": "UB_to_L2_core18_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster18.aiv0:UB",
+        "src": "core18.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster18_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster18.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster18_aiv1",
+      "id": "L2_to_UB_core18_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster18.aiv1:UB"
+        "dst": "core18.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster18_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster18.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster18_aiv1",
+      "id": "UB_to_L2_core18_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster18.aiv1:UB",
+        "src": "core18.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster19_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core19_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster19.aic:L1"
+        "src": "core19.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster19_aic",
+      "id": "L2_to_L1_core19_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster19.aic:L1"
+        "dst": "core19.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster19_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster19.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster19_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster19.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster19_aiv0",
+      "id": "L2_to_UB_core19_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster19.aiv0:UB"
+        "dst": "core19.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster19_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster19.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster19_aiv0",
+      "id": "UB_to_L2_core19_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster19.aiv0:UB",
+        "src": "core19.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster19_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster19.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster19_aiv1",
+      "id": "L2_to_UB_core19_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster19.aiv1:UB"
+        "dst": "core19.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster19_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster19.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster19_aiv1",
+      "id": "UB_to_L2_core19_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster19.aiv1:UB",
+        "src": "core19.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster20_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core20_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster20.aic:L1"
+        "src": "core20.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster20_aic",
+      "id": "L2_to_L1_core20_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster20.aic:L1"
+        "dst": "core20.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster20_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster20.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster20_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster20.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster20_aiv0",
+      "id": "L2_to_UB_core20_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster20.aiv0:UB"
+        "dst": "core20.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster20_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster20.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster20_aiv0",
+      "id": "UB_to_L2_core20_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster20.aiv0:UB",
+        "src": "core20.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster20_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster20.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster20_aiv1",
+      "id": "L2_to_UB_core20_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster20.aiv1:UB"
+        "dst": "core20.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster20_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster20.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster20_aiv1",
+      "id": "UB_to_L2_core20_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster20.aiv1:UB",
+        "src": "core20.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster21_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core21_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster21.aic:L1"
+        "src": "core21.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster21_aic",
+      "id": "L2_to_L1_core21_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster21.aic:L1"
+        "dst": "core21.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster21_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster21.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster21_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster21.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster21_aiv0",
+      "id": "L2_to_UB_core21_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster21.aiv0:UB"
+        "dst": "core21.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster21_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster21.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster21_aiv0",
+      "id": "UB_to_L2_core21_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster21.aiv0:UB",
+        "src": "core21.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster21_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster21.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster21_aiv1",
+      "id": "L2_to_UB_core21_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster21.aiv1:UB"
+        "dst": "core21.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster21_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster21.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster21_aiv1",
+      "id": "UB_to_L2_core21_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster21.aiv1:UB",
+        "src": "core21.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster22_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core22_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster22.aic:L1"
+        "src": "core22.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster22_aic",
+      "id": "L2_to_L1_core22_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster22.aic:L1"
+        "dst": "core22.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster22_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster22.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster22_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster22.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster22_aiv0",
+      "id": "L2_to_UB_core22_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster22.aiv0:UB"
+        "dst": "core22.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster22_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster22.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster22_aiv0",
+      "id": "UB_to_L2_core22_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster22.aiv0:UB",
+        "src": "core22.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster22_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster22.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster22_aiv1",
+      "id": "L2_to_UB_core22_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster22.aiv1:UB"
+        "dst": "core22.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster22_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster22.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster22_aiv1",
+      "id": "UB_to_L2_core22_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster22.aiv1:UB",
+        "src": "core22.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster23_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core23_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster23.aic:L1"
+        "src": "core23.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster23_aic",
+      "id": "L2_to_L1_core23_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster23.aic:L1"
+        "dst": "core23.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster23_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster23.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster23_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster23.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster23_aiv0",
+      "id": "L2_to_UB_core23_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster23.aiv0:UB"
+        "dst": "core23.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster23_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster23.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster23_aiv0",
+      "id": "UB_to_L2_core23_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster23.aiv0:UB",
+        "src": "core23.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster23_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster23.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster23_aiv1",
+      "id": "L2_to_UB_core23_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster23.aiv1:UB"
+        "dst": "core23.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster23_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster23.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster23_aiv1",
+      "id": "UB_to_L2_core23_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster23.aiv1:UB",
+        "src": "core23.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster24_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core24_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster24.aic:L1"
+        "src": "core24.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster24_aic",
+      "id": "L2_to_L1_core24_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster24.aic:L1"
+        "dst": "core24.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster24_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster24.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster24_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster24.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster24_aiv0",
+      "id": "L2_to_UB_core24_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster24.aiv0:UB"
+        "dst": "core24.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster24_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster24.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster24_aiv0",
+      "id": "UB_to_L2_core24_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster24.aiv0:UB",
+        "src": "core24.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster24_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster24.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster24_aiv1",
+      "id": "L2_to_UB_core24_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster24.aiv1:UB"
+        "dst": "core24.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster24_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster24.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster24_aiv1",
+      "id": "UB_to_L2_core24_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster24.aiv1:UB",
+        "src": "core24.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster25_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core25_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster25.aic:L1"
+        "src": "core25.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster25_aic",
+      "id": "L2_to_L1_core25_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster25.aic:L1"
+        "dst": "core25.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster25_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster25.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster25_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster25.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster25_aiv0",
+      "id": "L2_to_UB_core25_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster25.aiv0:UB"
+        "dst": "core25.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster25_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster25.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster25_aiv0",
+      "id": "UB_to_L2_core25_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster25.aiv0:UB",
+        "src": "core25.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster25_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster25.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster25_aiv1",
+      "id": "L2_to_UB_core25_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster25.aiv1:UB"
+        "dst": "core25.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster25_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster25.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster25_aiv1",
+      "id": "UB_to_L2_core25_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster25.aiv1:UB",
+        "src": "core25.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster26_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core26_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster26.aic:L1"
+        "src": "core26.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster26_aic",
+      "id": "L2_to_L1_core26_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster26.aic:L1"
+        "dst": "core26.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster26_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster26.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster26_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster26.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster26_aiv0",
+      "id": "L2_to_UB_core26_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster26.aiv0:UB"
+        "dst": "core26.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster26_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster26.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster26_aiv0",
+      "id": "UB_to_L2_core26_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster26.aiv0:UB",
+        "src": "core26.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster26_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster26.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster26_aiv1",
+      "id": "L2_to_UB_core26_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster26.aiv1:UB"
+        "dst": "core26.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster26_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster26.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster26_aiv1",
+      "id": "UB_to_L2_core26_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster26.aiv1:UB",
+        "src": "core26.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster27_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core27_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster27.aic:L1"
+        "src": "core27.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster27_aic",
+      "id": "L2_to_L1_core27_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster27.aic:L1"
+        "dst": "core27.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster27_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster27.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster27_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster27.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster27_aiv0",
+      "id": "L2_to_UB_core27_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster27.aiv0:UB"
+        "dst": "core27.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster27_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster27.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster27_aiv0",
+      "id": "UB_to_L2_core27_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster27.aiv0:UB",
+        "src": "core27.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster27_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster27.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster27_aiv1",
+      "id": "L2_to_UB_core27_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster27.aiv1:UB"
+        "dst": "core27.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster27_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster27.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster27_aiv1",
+      "id": "UB_to_L2_core27_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster27.aiv1:UB",
+        "src": "core27.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster28_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core28_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster28.aic:L1"
+        "src": "core28.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster28_aic",
+      "id": "L2_to_L1_core28_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster28.aic:L1"
+        "dst": "core28.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster28_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster28.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster28_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster28.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster28_aiv0",
+      "id": "L2_to_UB_core28_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster28.aiv0:UB"
+        "dst": "core28.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster28_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster28.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster28_aiv0",
+      "id": "UB_to_L2_core28_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster28.aiv0:UB",
+        "src": "core28.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster28_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster28.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster28_aiv1",
+      "id": "L2_to_UB_core28_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster28.aiv1:UB"
+        "dst": "core28.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster28_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster28.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster28_aiv1",
+      "id": "UB_to_L2_core28_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster28.aiv1:UB",
+        "src": "core28.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster29_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core29_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster29.aic:L1"
+        "src": "core29.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster29_aic",
+      "id": "L2_to_L1_core29_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster29.aic:L1"
+        "dst": "core29.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster29_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster29.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster29_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster29.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster29_aiv0",
+      "id": "L2_to_UB_core29_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster29.aiv0:UB"
+        "dst": "core29.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster29_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster29.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster29_aiv0",
+      "id": "UB_to_L2_core29_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster29.aiv0:UB",
+        "src": "core29.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster29_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster29.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster29_aiv1",
+      "id": "L2_to_UB_core29_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster29.aiv1:UB"
+        "dst": "core29.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster29_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster29.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster29_aiv1",
+      "id": "UB_to_L2_core29_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster29.aiv1:UB",
+        "src": "core29.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster30_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core30_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster30.aic:L1"
+        "src": "core30.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster30_aic",
+      "id": "L2_to_L1_core30_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster30.aic:L1"
+        "dst": "core30.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster30_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster30.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster30_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster30.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster30_aiv0",
+      "id": "L2_to_UB_core30_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster30.aiv0:UB"
+        "dst": "core30.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster30_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster30.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster30_aiv0",
+      "id": "UB_to_L2_core30_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster30.aiv0:UB",
+        "src": "core30.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster30_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster30.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster30_aiv1",
+      "id": "L2_to_UB_core30_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster30.aiv1:UB"
+        "dst": "core30.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster30_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster30.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster30_aiv1",
+      "id": "UB_to_L2_core30_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster30.aiv1:UB",
+        "src": "core30.aiv1:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_L1_cluster31_aic",
-      "template": "path_GM_to_L1",
+      "id": "L0C_to_L2_core31_aic",
+      "template": "pending_local_link",
       "attributes": {
-        "src": "gm",
-        "dst": "cluster31.aic:L1"
+        "src": "core31.aic:L0C",
+        "dst": "l2"
       }
     },
     {
-      "id": "L2_to_L1_cluster31_aic",
+      "id": "L2_to_L1_core31_aic",
       "template": "path_L2_to_L1",
       "attributes": {
         "src": "l2",
-        "dst": "cluster31.aic:L1"
+        "dst": "core31.aic:L1"
       }
     },
     {
-      "id": "L0C_to_GM_cluster31_aic",
-      "template": "path_L0C_to_GM",
-      "attributes": {
-        "src": "cluster31.aic:L0C",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "GM_to_UB_cluster31_aiv0",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster31.aiv0:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster31_aiv0",
+      "id": "L2_to_UB_core31_aiv0",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster31.aiv0:UB"
+        "dst": "core31.aiv0:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster31_aiv0",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster31.aiv0:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster31_aiv0",
+      "id": "UB_to_L2_core31_aiv0",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster31.aiv0:UB",
+        "src": "core31.aiv0:UB",
         "dst": "l2"
       }
     },
     {
-      "id": "GM_to_UB_cluster31_aiv1",
-      "template": "path_GM_to_UB",
-      "attributes": {
-        "src": "gm",
-        "dst": "cluster31.aiv1:UB"
-      }
-    },
-    {
-      "id": "L2_to_UB_cluster31_aiv1",
+      "id": "L2_to_UB_core31_aiv1",
       "template": "path_L2_to_UB",
       "attributes": {
         "src": "l2",
-        "dst": "cluster31.aiv1:UB"
+        "dst": "core31.aiv1:UB"
       }
     },
     {
-      "id": "UB_to_GM_cluster31_aiv1",
-      "template": "path_UB_to_GM",
-      "attributes": {
-        "src": "cluster31.aiv1:UB",
-        "dst": "gm"
-      }
-    },
-    {
-      "id": "UB_to_L2_cluster31_aiv1",
+      "id": "UB_to_L2_core31_aiv1",
       "template": "path_UB_to_L2",
       "attributes": {
-        "src": "cluster31.aiv1:UB",
+        "src": "core31.aiv1:UB",
         "dst": "l2"
       }
     }
@@ -3423,120 +2139,40 @@
   "compute_access": {},
   "shared_bandwidth": [
     {
-      "id": "pool_GM_to_L1",
-      "links": [
-        "GM_to_L1_cluster0_aic",
-        "GM_to_L1_cluster1_aic",
-        "GM_to_L1_cluster2_aic",
-        "GM_to_L1_cluster3_aic",
-        "GM_to_L1_cluster4_aic",
-        "GM_to_L1_cluster5_aic",
-        "GM_to_L1_cluster6_aic",
-        "GM_to_L1_cluster7_aic",
-        "GM_to_L1_cluster8_aic",
-        "GM_to_L1_cluster9_aic",
-        "GM_to_L1_cluster10_aic",
-        "GM_to_L1_cluster11_aic",
-        "GM_to_L1_cluster12_aic",
-        "GM_to_L1_cluster13_aic",
-        "GM_to_L1_cluster14_aic",
-        "GM_to_L1_cluster15_aic",
-        "GM_to_L1_cluster16_aic",
-        "GM_to_L1_cluster17_aic",
-        "GM_to_L1_cluster18_aic",
-        "GM_to_L1_cluster19_aic",
-        "GM_to_L1_cluster20_aic",
-        "GM_to_L1_cluster21_aic",
-        "GM_to_L1_cluster22_aic",
-        "GM_to_L1_cluster23_aic",
-        "GM_to_L1_cluster24_aic",
-        "GM_to_L1_cluster25_aic",
-        "GM_to_L1_cluster26_aic",
-        "GM_to_L1_cluster27_aic",
-        "GM_to_L1_cluster28_aic",
-        "GM_to_L1_cluster29_aic",
-        "GM_to_L1_cluster30_aic",
-        "GM_to_L1_cluster31_aic"
-      ],
-      "bandwidth": {
-        "read": 4344249998967.99,
-        "write": 4344249998967.99,
-        "shared": true,
-        "total": 4344249998967.99
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "GM_to_L1_cluster0_aic": "cluster0.aic",
-          "GM_to_L1_cluster1_aic": "cluster1.aic",
-          "GM_to_L1_cluster2_aic": "cluster2.aic",
-          "GM_to_L1_cluster3_aic": "cluster3.aic",
-          "GM_to_L1_cluster4_aic": "cluster4.aic",
-          "GM_to_L1_cluster5_aic": "cluster5.aic",
-          "GM_to_L1_cluster6_aic": "cluster6.aic",
-          "GM_to_L1_cluster7_aic": "cluster7.aic",
-          "GM_to_L1_cluster8_aic": "cluster8.aic",
-          "GM_to_L1_cluster9_aic": "cluster9.aic",
-          "GM_to_L1_cluster10_aic": "cluster10.aic",
-          "GM_to_L1_cluster11_aic": "cluster11.aic",
-          "GM_to_L1_cluster12_aic": "cluster12.aic",
-          "GM_to_L1_cluster13_aic": "cluster13.aic",
-          "GM_to_L1_cluster14_aic": "cluster14.aic",
-          "GM_to_L1_cluster15_aic": "cluster15.aic",
-          "GM_to_L1_cluster16_aic": "cluster16.aic",
-          "GM_to_L1_cluster17_aic": "cluster17.aic",
-          "GM_to_L1_cluster18_aic": "cluster18.aic",
-          "GM_to_L1_cluster19_aic": "cluster19.aic",
-          "GM_to_L1_cluster20_aic": "cluster20.aic",
-          "GM_to_L1_cluster21_aic": "cluster21.aic",
-          "GM_to_L1_cluster22_aic": "cluster22.aic",
-          "GM_to_L1_cluster23_aic": "cluster23.aic",
-          "GM_to_L1_cluster24_aic": "cluster24.aic",
-          "GM_to_L1_cluster25_aic": "cluster25.aic",
-          "GM_to_L1_cluster26_aic": "cluster26.aic",
-          "GM_to_L1_cluster27_aic": "cluster27.aic",
-          "GM_to_L1_cluster28_aic": "cluster28.aic",
-          "GM_to_L1_cluster29_aic": "cluster29.aic",
-          "GM_to_L1_cluster30_aic": "cluster30.aic",
-          "GM_to_L1_cluster31_aic": "cluster31.aic"
-        }
-      }
-    },
-    {
       "id": "pool_L2_to_L1",
       "links": [
-        "L2_to_L1_cluster0_aic",
-        "L2_to_L1_cluster1_aic",
-        "L2_to_L1_cluster2_aic",
-        "L2_to_L1_cluster3_aic",
-        "L2_to_L1_cluster4_aic",
-        "L2_to_L1_cluster5_aic",
-        "L2_to_L1_cluster6_aic",
-        "L2_to_L1_cluster7_aic",
-        "L2_to_L1_cluster8_aic",
-        "L2_to_L1_cluster9_aic",
-        "L2_to_L1_cluster10_aic",
-        "L2_to_L1_cluster11_aic",
-        "L2_to_L1_cluster12_aic",
-        "L2_to_L1_cluster13_aic",
-        "L2_to_L1_cluster14_aic",
-        "L2_to_L1_cluster15_aic",
-        "L2_to_L1_cluster16_aic",
-        "L2_to_L1_cluster17_aic",
-        "L2_to_L1_cluster18_aic",
-        "L2_to_L1_cluster19_aic",
-        "L2_to_L1_cluster20_aic",
-        "L2_to_L1_cluster21_aic",
-        "L2_to_L1_cluster22_aic",
-        "L2_to_L1_cluster23_aic",
-        "L2_to_L1_cluster24_aic",
-        "L2_to_L1_cluster25_aic",
-        "L2_to_L1_cluster26_aic",
-        "L2_to_L1_cluster27_aic",
-        "L2_to_L1_cluster28_aic",
-        "L2_to_L1_cluster29_aic",
-        "L2_to_L1_cluster30_aic",
-        "L2_to_L1_cluster31_aic"
+        "L2_to_L1_core0_aic",
+        "L2_to_L1_core1_aic",
+        "L2_to_L1_core2_aic",
+        "L2_to_L1_core3_aic",
+        "L2_to_L1_core4_aic",
+        "L2_to_L1_core5_aic",
+        "L2_to_L1_core6_aic",
+        "L2_to_L1_core7_aic",
+        "L2_to_L1_core8_aic",
+        "L2_to_L1_core9_aic",
+        "L2_to_L1_core10_aic",
+        "L2_to_L1_core11_aic",
+        "L2_to_L1_core12_aic",
+        "L2_to_L1_core13_aic",
+        "L2_to_L1_core14_aic",
+        "L2_to_L1_core15_aic",
+        "L2_to_L1_core16_aic",
+        "L2_to_L1_core17_aic",
+        "L2_to_L1_core18_aic",
+        "L2_to_L1_core19_aic",
+        "L2_to_L1_core20_aic",
+        "L2_to_L1_core21_aic",
+        "L2_to_L1_core22_aic",
+        "L2_to_L1_core23_aic",
+        "L2_to_L1_core24_aic",
+        "L2_to_L1_core25_aic",
+        "L2_to_L1_core26_aic",
+        "L2_to_L1_core27_aic",
+        "L2_to_L1_core28_aic",
+        "L2_to_L1_core29_aic",
+        "L2_to_L1_core30_aic",
+        "L2_to_L1_core31_aic"
       ],
       "bandwidth": {
         "read": 5265572686658.207,
@@ -3547,332 +2183,108 @@
       "model": {
         "kind": "dynamic",
         "units": {
-          "L2_to_L1_cluster0_aic": "cluster0.aic",
-          "L2_to_L1_cluster1_aic": "cluster1.aic",
-          "L2_to_L1_cluster2_aic": "cluster2.aic",
-          "L2_to_L1_cluster3_aic": "cluster3.aic",
-          "L2_to_L1_cluster4_aic": "cluster4.aic",
-          "L2_to_L1_cluster5_aic": "cluster5.aic",
-          "L2_to_L1_cluster6_aic": "cluster6.aic",
-          "L2_to_L1_cluster7_aic": "cluster7.aic",
-          "L2_to_L1_cluster8_aic": "cluster8.aic",
-          "L2_to_L1_cluster9_aic": "cluster9.aic",
-          "L2_to_L1_cluster10_aic": "cluster10.aic",
-          "L2_to_L1_cluster11_aic": "cluster11.aic",
-          "L2_to_L1_cluster12_aic": "cluster12.aic",
-          "L2_to_L1_cluster13_aic": "cluster13.aic",
-          "L2_to_L1_cluster14_aic": "cluster14.aic",
-          "L2_to_L1_cluster15_aic": "cluster15.aic",
-          "L2_to_L1_cluster16_aic": "cluster16.aic",
-          "L2_to_L1_cluster17_aic": "cluster17.aic",
-          "L2_to_L1_cluster18_aic": "cluster18.aic",
-          "L2_to_L1_cluster19_aic": "cluster19.aic",
-          "L2_to_L1_cluster20_aic": "cluster20.aic",
-          "L2_to_L1_cluster21_aic": "cluster21.aic",
-          "L2_to_L1_cluster22_aic": "cluster22.aic",
-          "L2_to_L1_cluster23_aic": "cluster23.aic",
-          "L2_to_L1_cluster24_aic": "cluster24.aic",
-          "L2_to_L1_cluster25_aic": "cluster25.aic",
-          "L2_to_L1_cluster26_aic": "cluster26.aic",
-          "L2_to_L1_cluster27_aic": "cluster27.aic",
-          "L2_to_L1_cluster28_aic": "cluster28.aic",
-          "L2_to_L1_cluster29_aic": "cluster29.aic",
-          "L2_to_L1_cluster30_aic": "cluster30.aic",
-          "L2_to_L1_cluster31_aic": "cluster31.aic"
-        }
-      }
-    },
-    {
-      "id": "pool_L0C_to_GM",
-      "links": [
-        "L0C_to_GM_cluster0_aic",
-        "L0C_to_GM_cluster1_aic",
-        "L0C_to_GM_cluster2_aic",
-        "L0C_to_GM_cluster3_aic",
-        "L0C_to_GM_cluster4_aic",
-        "L0C_to_GM_cluster5_aic",
-        "L0C_to_GM_cluster6_aic",
-        "L0C_to_GM_cluster7_aic",
-        "L0C_to_GM_cluster8_aic",
-        "L0C_to_GM_cluster9_aic",
-        "L0C_to_GM_cluster10_aic",
-        "L0C_to_GM_cluster11_aic",
-        "L0C_to_GM_cluster12_aic",
-        "L0C_to_GM_cluster13_aic",
-        "L0C_to_GM_cluster14_aic",
-        "L0C_to_GM_cluster15_aic",
-        "L0C_to_GM_cluster16_aic",
-        "L0C_to_GM_cluster17_aic",
-        "L0C_to_GM_cluster18_aic",
-        "L0C_to_GM_cluster19_aic",
-        "L0C_to_GM_cluster20_aic",
-        "L0C_to_GM_cluster21_aic",
-        "L0C_to_GM_cluster22_aic",
-        "L0C_to_GM_cluster23_aic",
-        "L0C_to_GM_cluster24_aic",
-        "L0C_to_GM_cluster25_aic",
-        "L0C_to_GM_cluster26_aic",
-        "L0C_to_GM_cluster27_aic",
-        "L0C_to_GM_cluster28_aic",
-        "L0C_to_GM_cluster29_aic",
-        "L0C_to_GM_cluster30_aic",
-        "L0C_to_GM_cluster31_aic"
-      ],
-      "bandwidth": {
-        "read": 12655034937293.28,
-        "write": 12655034937293.28,
-        "shared": true,
-        "total": 12655034937293.28
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "L0C_to_GM_cluster0_aic": "cluster0.aic",
-          "L0C_to_GM_cluster1_aic": "cluster1.aic",
-          "L0C_to_GM_cluster2_aic": "cluster2.aic",
-          "L0C_to_GM_cluster3_aic": "cluster3.aic",
-          "L0C_to_GM_cluster4_aic": "cluster4.aic",
-          "L0C_to_GM_cluster5_aic": "cluster5.aic",
-          "L0C_to_GM_cluster6_aic": "cluster6.aic",
-          "L0C_to_GM_cluster7_aic": "cluster7.aic",
-          "L0C_to_GM_cluster8_aic": "cluster8.aic",
-          "L0C_to_GM_cluster9_aic": "cluster9.aic",
-          "L0C_to_GM_cluster10_aic": "cluster10.aic",
-          "L0C_to_GM_cluster11_aic": "cluster11.aic",
-          "L0C_to_GM_cluster12_aic": "cluster12.aic",
-          "L0C_to_GM_cluster13_aic": "cluster13.aic",
-          "L0C_to_GM_cluster14_aic": "cluster14.aic",
-          "L0C_to_GM_cluster15_aic": "cluster15.aic",
-          "L0C_to_GM_cluster16_aic": "cluster16.aic",
-          "L0C_to_GM_cluster17_aic": "cluster17.aic",
-          "L0C_to_GM_cluster18_aic": "cluster18.aic",
-          "L0C_to_GM_cluster19_aic": "cluster19.aic",
-          "L0C_to_GM_cluster20_aic": "cluster20.aic",
-          "L0C_to_GM_cluster21_aic": "cluster21.aic",
-          "L0C_to_GM_cluster22_aic": "cluster22.aic",
-          "L0C_to_GM_cluster23_aic": "cluster23.aic",
-          "L0C_to_GM_cluster24_aic": "cluster24.aic",
-          "L0C_to_GM_cluster25_aic": "cluster25.aic",
-          "L0C_to_GM_cluster26_aic": "cluster26.aic",
-          "L0C_to_GM_cluster27_aic": "cluster27.aic",
-          "L0C_to_GM_cluster28_aic": "cluster28.aic",
-          "L0C_to_GM_cluster29_aic": "cluster29.aic",
-          "L0C_to_GM_cluster30_aic": "cluster30.aic",
-          "L0C_to_GM_cluster31_aic": "cluster31.aic"
-        }
-      }
-    },
-    {
-      "id": "pool_GM_to_UB",
-      "links": [
-        "GM_to_UB_cluster0_aiv0",
-        "GM_to_UB_cluster0_aiv1",
-        "GM_to_UB_cluster1_aiv0",
-        "GM_to_UB_cluster1_aiv1",
-        "GM_to_UB_cluster2_aiv0",
-        "GM_to_UB_cluster2_aiv1",
-        "GM_to_UB_cluster3_aiv0",
-        "GM_to_UB_cluster3_aiv1",
-        "GM_to_UB_cluster4_aiv0",
-        "GM_to_UB_cluster4_aiv1",
-        "GM_to_UB_cluster5_aiv0",
-        "GM_to_UB_cluster5_aiv1",
-        "GM_to_UB_cluster6_aiv0",
-        "GM_to_UB_cluster6_aiv1",
-        "GM_to_UB_cluster7_aiv0",
-        "GM_to_UB_cluster7_aiv1",
-        "GM_to_UB_cluster8_aiv0",
-        "GM_to_UB_cluster8_aiv1",
-        "GM_to_UB_cluster9_aiv0",
-        "GM_to_UB_cluster9_aiv1",
-        "GM_to_UB_cluster10_aiv0",
-        "GM_to_UB_cluster10_aiv1",
-        "GM_to_UB_cluster11_aiv0",
-        "GM_to_UB_cluster11_aiv1",
-        "GM_to_UB_cluster12_aiv0",
-        "GM_to_UB_cluster12_aiv1",
-        "GM_to_UB_cluster13_aiv0",
-        "GM_to_UB_cluster13_aiv1",
-        "GM_to_UB_cluster14_aiv0",
-        "GM_to_UB_cluster14_aiv1",
-        "GM_to_UB_cluster15_aiv0",
-        "GM_to_UB_cluster15_aiv1",
-        "GM_to_UB_cluster16_aiv0",
-        "GM_to_UB_cluster16_aiv1",
-        "GM_to_UB_cluster17_aiv0",
-        "GM_to_UB_cluster17_aiv1",
-        "GM_to_UB_cluster18_aiv0",
-        "GM_to_UB_cluster18_aiv1",
-        "GM_to_UB_cluster19_aiv0",
-        "GM_to_UB_cluster19_aiv1",
-        "GM_to_UB_cluster20_aiv0",
-        "GM_to_UB_cluster20_aiv1",
-        "GM_to_UB_cluster21_aiv0",
-        "GM_to_UB_cluster21_aiv1",
-        "GM_to_UB_cluster22_aiv0",
-        "GM_to_UB_cluster22_aiv1",
-        "GM_to_UB_cluster23_aiv0",
-        "GM_to_UB_cluster23_aiv1",
-        "GM_to_UB_cluster24_aiv0",
-        "GM_to_UB_cluster24_aiv1",
-        "GM_to_UB_cluster25_aiv0",
-        "GM_to_UB_cluster25_aiv1",
-        "GM_to_UB_cluster26_aiv0",
-        "GM_to_UB_cluster26_aiv1",
-        "GM_to_UB_cluster27_aiv0",
-        "GM_to_UB_cluster27_aiv1",
-        "GM_to_UB_cluster28_aiv0",
-        "GM_to_UB_cluster28_aiv1",
-        "GM_to_UB_cluster29_aiv0",
-        "GM_to_UB_cluster29_aiv1",
-        "GM_to_UB_cluster30_aiv0",
-        "GM_to_UB_cluster30_aiv1",
-        "GM_to_UB_cluster31_aiv0",
-        "GM_to_UB_cluster31_aiv1"
-      ],
-      "bandwidth": {
-        "read": 4270617213448.7686,
-        "write": 4270617213448.7686,
-        "shared": true,
-        "total": 4270617213448.7686
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "GM_to_UB_cluster0_aiv0": "cluster0.aiv0",
-          "GM_to_UB_cluster0_aiv1": "cluster0.aiv1",
-          "GM_to_UB_cluster1_aiv0": "cluster1.aiv0",
-          "GM_to_UB_cluster1_aiv1": "cluster1.aiv1",
-          "GM_to_UB_cluster2_aiv0": "cluster2.aiv0",
-          "GM_to_UB_cluster2_aiv1": "cluster2.aiv1",
-          "GM_to_UB_cluster3_aiv0": "cluster3.aiv0",
-          "GM_to_UB_cluster3_aiv1": "cluster3.aiv1",
-          "GM_to_UB_cluster4_aiv0": "cluster4.aiv0",
-          "GM_to_UB_cluster4_aiv1": "cluster4.aiv1",
-          "GM_to_UB_cluster5_aiv0": "cluster5.aiv0",
-          "GM_to_UB_cluster5_aiv1": "cluster5.aiv1",
-          "GM_to_UB_cluster6_aiv0": "cluster6.aiv0",
-          "GM_to_UB_cluster6_aiv1": "cluster6.aiv1",
-          "GM_to_UB_cluster7_aiv0": "cluster7.aiv0",
-          "GM_to_UB_cluster7_aiv1": "cluster7.aiv1",
-          "GM_to_UB_cluster8_aiv0": "cluster8.aiv0",
-          "GM_to_UB_cluster8_aiv1": "cluster8.aiv1",
-          "GM_to_UB_cluster9_aiv0": "cluster9.aiv0",
-          "GM_to_UB_cluster9_aiv1": "cluster9.aiv1",
-          "GM_to_UB_cluster10_aiv0": "cluster10.aiv0",
-          "GM_to_UB_cluster10_aiv1": "cluster10.aiv1",
-          "GM_to_UB_cluster11_aiv0": "cluster11.aiv0",
-          "GM_to_UB_cluster11_aiv1": "cluster11.aiv1",
-          "GM_to_UB_cluster12_aiv0": "cluster12.aiv0",
-          "GM_to_UB_cluster12_aiv1": "cluster12.aiv1",
-          "GM_to_UB_cluster13_aiv0": "cluster13.aiv0",
-          "GM_to_UB_cluster13_aiv1": "cluster13.aiv1",
-          "GM_to_UB_cluster14_aiv0": "cluster14.aiv0",
-          "GM_to_UB_cluster14_aiv1": "cluster14.aiv1",
-          "GM_to_UB_cluster15_aiv0": "cluster15.aiv0",
-          "GM_to_UB_cluster15_aiv1": "cluster15.aiv1",
-          "GM_to_UB_cluster16_aiv0": "cluster16.aiv0",
-          "GM_to_UB_cluster16_aiv1": "cluster16.aiv1",
-          "GM_to_UB_cluster17_aiv0": "cluster17.aiv0",
-          "GM_to_UB_cluster17_aiv1": "cluster17.aiv1",
-          "GM_to_UB_cluster18_aiv0": "cluster18.aiv0",
-          "GM_to_UB_cluster18_aiv1": "cluster18.aiv1",
-          "GM_to_UB_cluster19_aiv0": "cluster19.aiv0",
-          "GM_to_UB_cluster19_aiv1": "cluster19.aiv1",
-          "GM_to_UB_cluster20_aiv0": "cluster20.aiv0",
-          "GM_to_UB_cluster20_aiv1": "cluster20.aiv1",
-          "GM_to_UB_cluster21_aiv0": "cluster21.aiv0",
-          "GM_to_UB_cluster21_aiv1": "cluster21.aiv1",
-          "GM_to_UB_cluster22_aiv0": "cluster22.aiv0",
-          "GM_to_UB_cluster22_aiv1": "cluster22.aiv1",
-          "GM_to_UB_cluster23_aiv0": "cluster23.aiv0",
-          "GM_to_UB_cluster23_aiv1": "cluster23.aiv1",
-          "GM_to_UB_cluster24_aiv0": "cluster24.aiv0",
-          "GM_to_UB_cluster24_aiv1": "cluster24.aiv1",
-          "GM_to_UB_cluster25_aiv0": "cluster25.aiv0",
-          "GM_to_UB_cluster25_aiv1": "cluster25.aiv1",
-          "GM_to_UB_cluster26_aiv0": "cluster26.aiv0",
-          "GM_to_UB_cluster26_aiv1": "cluster26.aiv1",
-          "GM_to_UB_cluster27_aiv0": "cluster27.aiv0",
-          "GM_to_UB_cluster27_aiv1": "cluster27.aiv1",
-          "GM_to_UB_cluster28_aiv0": "cluster28.aiv0",
-          "GM_to_UB_cluster28_aiv1": "cluster28.aiv1",
-          "GM_to_UB_cluster29_aiv0": "cluster29.aiv0",
-          "GM_to_UB_cluster29_aiv1": "cluster29.aiv1",
-          "GM_to_UB_cluster30_aiv0": "cluster30.aiv0",
-          "GM_to_UB_cluster30_aiv1": "cluster30.aiv1",
-          "GM_to_UB_cluster31_aiv0": "cluster31.aiv0",
-          "GM_to_UB_cluster31_aiv1": "cluster31.aiv1"
+          "L2_to_L1_core0_aic": "core0.aic",
+          "L2_to_L1_core1_aic": "core1.aic",
+          "L2_to_L1_core2_aic": "core2.aic",
+          "L2_to_L1_core3_aic": "core3.aic",
+          "L2_to_L1_core4_aic": "core4.aic",
+          "L2_to_L1_core5_aic": "core5.aic",
+          "L2_to_L1_core6_aic": "core6.aic",
+          "L2_to_L1_core7_aic": "core7.aic",
+          "L2_to_L1_core8_aic": "core8.aic",
+          "L2_to_L1_core9_aic": "core9.aic",
+          "L2_to_L1_core10_aic": "core10.aic",
+          "L2_to_L1_core11_aic": "core11.aic",
+          "L2_to_L1_core12_aic": "core12.aic",
+          "L2_to_L1_core13_aic": "core13.aic",
+          "L2_to_L1_core14_aic": "core14.aic",
+          "L2_to_L1_core15_aic": "core15.aic",
+          "L2_to_L1_core16_aic": "core16.aic",
+          "L2_to_L1_core17_aic": "core17.aic",
+          "L2_to_L1_core18_aic": "core18.aic",
+          "L2_to_L1_core19_aic": "core19.aic",
+          "L2_to_L1_core20_aic": "core20.aic",
+          "L2_to_L1_core21_aic": "core21.aic",
+          "L2_to_L1_core22_aic": "core22.aic",
+          "L2_to_L1_core23_aic": "core23.aic",
+          "L2_to_L1_core24_aic": "core24.aic",
+          "L2_to_L1_core25_aic": "core25.aic",
+          "L2_to_L1_core26_aic": "core26.aic",
+          "L2_to_L1_core27_aic": "core27.aic",
+          "L2_to_L1_core28_aic": "core28.aic",
+          "L2_to_L1_core29_aic": "core29.aic",
+          "L2_to_L1_core30_aic": "core30.aic",
+          "L2_to_L1_core31_aic": "core31.aic"
         }
       }
     },
     {
       "id": "pool_L2_to_UB",
       "links": [
-        "L2_to_UB_cluster0_aiv0",
-        "L2_to_UB_cluster0_aiv1",
-        "L2_to_UB_cluster1_aiv0",
-        "L2_to_UB_cluster1_aiv1",
-        "L2_to_UB_cluster2_aiv0",
-        "L2_to_UB_cluster2_aiv1",
-        "L2_to_UB_cluster3_aiv0",
-        "L2_to_UB_cluster3_aiv1",
-        "L2_to_UB_cluster4_aiv0",
-        "L2_to_UB_cluster4_aiv1",
-        "L2_to_UB_cluster5_aiv0",
-        "L2_to_UB_cluster5_aiv1",
-        "L2_to_UB_cluster6_aiv0",
-        "L2_to_UB_cluster6_aiv1",
-        "L2_to_UB_cluster7_aiv0",
-        "L2_to_UB_cluster7_aiv1",
-        "L2_to_UB_cluster8_aiv0",
-        "L2_to_UB_cluster8_aiv1",
-        "L2_to_UB_cluster9_aiv0",
-        "L2_to_UB_cluster9_aiv1",
-        "L2_to_UB_cluster10_aiv0",
-        "L2_to_UB_cluster10_aiv1",
-        "L2_to_UB_cluster11_aiv0",
-        "L2_to_UB_cluster11_aiv1",
-        "L2_to_UB_cluster12_aiv0",
-        "L2_to_UB_cluster12_aiv1",
-        "L2_to_UB_cluster13_aiv0",
-        "L2_to_UB_cluster13_aiv1",
-        "L2_to_UB_cluster14_aiv0",
-        "L2_to_UB_cluster14_aiv1",
-        "L2_to_UB_cluster15_aiv0",
-        "L2_to_UB_cluster15_aiv1",
-        "L2_to_UB_cluster16_aiv0",
-        "L2_to_UB_cluster16_aiv1",
-        "L2_to_UB_cluster17_aiv0",
-        "L2_to_UB_cluster17_aiv1",
-        "L2_to_UB_cluster18_aiv0",
-        "L2_to_UB_cluster18_aiv1",
-        "L2_to_UB_cluster19_aiv0",
-        "L2_to_UB_cluster19_aiv1",
-        "L2_to_UB_cluster20_aiv0",
-        "L2_to_UB_cluster20_aiv1",
-        "L2_to_UB_cluster21_aiv0",
-        "L2_to_UB_cluster21_aiv1",
-        "L2_to_UB_cluster22_aiv0",
-        "L2_to_UB_cluster22_aiv1",
-        "L2_to_UB_cluster23_aiv0",
-        "L2_to_UB_cluster23_aiv1",
-        "L2_to_UB_cluster24_aiv0",
-        "L2_to_UB_cluster24_aiv1",
-        "L2_to_UB_cluster25_aiv0",
-        "L2_to_UB_cluster25_aiv1",
-        "L2_to_UB_cluster26_aiv0",
-        "L2_to_UB_cluster26_aiv1",
-        "L2_to_UB_cluster27_aiv0",
-        "L2_to_UB_cluster27_aiv1",
-        "L2_to_UB_cluster28_aiv0",
-        "L2_to_UB_cluster28_aiv1",
-        "L2_to_UB_cluster29_aiv0",
-        "L2_to_UB_cluster29_aiv1",
-        "L2_to_UB_cluster30_aiv0",
-        "L2_to_UB_cluster30_aiv1",
-        "L2_to_UB_cluster31_aiv0",
-        "L2_to_UB_cluster31_aiv1"
+        "L2_to_UB_core0_aiv0",
+        "L2_to_UB_core0_aiv1",
+        "L2_to_UB_core1_aiv0",
+        "L2_to_UB_core1_aiv1",
+        "L2_to_UB_core2_aiv0",
+        "L2_to_UB_core2_aiv1",
+        "L2_to_UB_core3_aiv0",
+        "L2_to_UB_core3_aiv1",
+        "L2_to_UB_core4_aiv0",
+        "L2_to_UB_core4_aiv1",
+        "L2_to_UB_core5_aiv0",
+        "L2_to_UB_core5_aiv1",
+        "L2_to_UB_core6_aiv0",
+        "L2_to_UB_core6_aiv1",
+        "L2_to_UB_core7_aiv0",
+        "L2_to_UB_core7_aiv1",
+        "L2_to_UB_core8_aiv0",
+        "L2_to_UB_core8_aiv1",
+        "L2_to_UB_core9_aiv0",
+        "L2_to_UB_core9_aiv1",
+        "L2_to_UB_core10_aiv0",
+        "L2_to_UB_core10_aiv1",
+        "L2_to_UB_core11_aiv0",
+        "L2_to_UB_core11_aiv1",
+        "L2_to_UB_core12_aiv0",
+        "L2_to_UB_core12_aiv1",
+        "L2_to_UB_core13_aiv0",
+        "L2_to_UB_core13_aiv1",
+        "L2_to_UB_core14_aiv0",
+        "L2_to_UB_core14_aiv1",
+        "L2_to_UB_core15_aiv0",
+        "L2_to_UB_core15_aiv1",
+        "L2_to_UB_core16_aiv0",
+        "L2_to_UB_core16_aiv1",
+        "L2_to_UB_core17_aiv0",
+        "L2_to_UB_core17_aiv1",
+        "L2_to_UB_core18_aiv0",
+        "L2_to_UB_core18_aiv1",
+        "L2_to_UB_core19_aiv0",
+        "L2_to_UB_core19_aiv1",
+        "L2_to_UB_core20_aiv0",
+        "L2_to_UB_core20_aiv1",
+        "L2_to_UB_core21_aiv0",
+        "L2_to_UB_core21_aiv1",
+        "L2_to_UB_core22_aiv0",
+        "L2_to_UB_core22_aiv1",
+        "L2_to_UB_core23_aiv0",
+        "L2_to_UB_core23_aiv1",
+        "L2_to_UB_core24_aiv0",
+        "L2_to_UB_core24_aiv1",
+        "L2_to_UB_core25_aiv0",
+        "L2_to_UB_core25_aiv1",
+        "L2_to_UB_core26_aiv0",
+        "L2_to_UB_core26_aiv1",
+        "L2_to_UB_core27_aiv0",
+        "L2_to_UB_core27_aiv1",
+        "L2_to_UB_core28_aiv0",
+        "L2_to_UB_core28_aiv1",
+        "L2_to_UB_core29_aiv0",
+        "L2_to_UB_core29_aiv1",
+        "L2_to_UB_core30_aiv0",
+        "L2_to_UB_core30_aiv1",
+        "L2_to_UB_core31_aiv0",
+        "L2_to_UB_core31_aiv1"
       ],
       "bandwidth": {
         "read": 5263261294792.234,
@@ -3883,284 +2295,140 @@
       "model": {
         "kind": "dynamic",
         "units": {
-          "L2_to_UB_cluster0_aiv0": "cluster0.aiv0",
-          "L2_to_UB_cluster0_aiv1": "cluster0.aiv1",
-          "L2_to_UB_cluster1_aiv0": "cluster1.aiv0",
-          "L2_to_UB_cluster1_aiv1": "cluster1.aiv1",
-          "L2_to_UB_cluster2_aiv0": "cluster2.aiv0",
-          "L2_to_UB_cluster2_aiv1": "cluster2.aiv1",
-          "L2_to_UB_cluster3_aiv0": "cluster3.aiv0",
-          "L2_to_UB_cluster3_aiv1": "cluster3.aiv1",
-          "L2_to_UB_cluster4_aiv0": "cluster4.aiv0",
-          "L2_to_UB_cluster4_aiv1": "cluster4.aiv1",
-          "L2_to_UB_cluster5_aiv0": "cluster5.aiv0",
-          "L2_to_UB_cluster5_aiv1": "cluster5.aiv1",
-          "L2_to_UB_cluster6_aiv0": "cluster6.aiv0",
-          "L2_to_UB_cluster6_aiv1": "cluster6.aiv1",
-          "L2_to_UB_cluster7_aiv0": "cluster7.aiv0",
-          "L2_to_UB_cluster7_aiv1": "cluster7.aiv1",
-          "L2_to_UB_cluster8_aiv0": "cluster8.aiv0",
-          "L2_to_UB_cluster8_aiv1": "cluster8.aiv1",
-          "L2_to_UB_cluster9_aiv0": "cluster9.aiv0",
-          "L2_to_UB_cluster9_aiv1": "cluster9.aiv1",
-          "L2_to_UB_cluster10_aiv0": "cluster10.aiv0",
-          "L2_to_UB_cluster10_aiv1": "cluster10.aiv1",
-          "L2_to_UB_cluster11_aiv0": "cluster11.aiv0",
-          "L2_to_UB_cluster11_aiv1": "cluster11.aiv1",
-          "L2_to_UB_cluster12_aiv0": "cluster12.aiv0",
-          "L2_to_UB_cluster12_aiv1": "cluster12.aiv1",
-          "L2_to_UB_cluster13_aiv0": "cluster13.aiv0",
-          "L2_to_UB_cluster13_aiv1": "cluster13.aiv1",
-          "L2_to_UB_cluster14_aiv0": "cluster14.aiv0",
-          "L2_to_UB_cluster14_aiv1": "cluster14.aiv1",
-          "L2_to_UB_cluster15_aiv0": "cluster15.aiv0",
-          "L2_to_UB_cluster15_aiv1": "cluster15.aiv1",
-          "L2_to_UB_cluster16_aiv0": "cluster16.aiv0",
-          "L2_to_UB_cluster16_aiv1": "cluster16.aiv1",
-          "L2_to_UB_cluster17_aiv0": "cluster17.aiv0",
-          "L2_to_UB_cluster17_aiv1": "cluster17.aiv1",
-          "L2_to_UB_cluster18_aiv0": "cluster18.aiv0",
-          "L2_to_UB_cluster18_aiv1": "cluster18.aiv1",
-          "L2_to_UB_cluster19_aiv0": "cluster19.aiv0",
-          "L2_to_UB_cluster19_aiv1": "cluster19.aiv1",
-          "L2_to_UB_cluster20_aiv0": "cluster20.aiv0",
-          "L2_to_UB_cluster20_aiv1": "cluster20.aiv1",
-          "L2_to_UB_cluster21_aiv0": "cluster21.aiv0",
-          "L2_to_UB_cluster21_aiv1": "cluster21.aiv1",
-          "L2_to_UB_cluster22_aiv0": "cluster22.aiv0",
-          "L2_to_UB_cluster22_aiv1": "cluster22.aiv1",
-          "L2_to_UB_cluster23_aiv0": "cluster23.aiv0",
-          "L2_to_UB_cluster23_aiv1": "cluster23.aiv1",
-          "L2_to_UB_cluster24_aiv0": "cluster24.aiv0",
-          "L2_to_UB_cluster24_aiv1": "cluster24.aiv1",
-          "L2_to_UB_cluster25_aiv0": "cluster25.aiv0",
-          "L2_to_UB_cluster25_aiv1": "cluster25.aiv1",
-          "L2_to_UB_cluster26_aiv0": "cluster26.aiv0",
-          "L2_to_UB_cluster26_aiv1": "cluster26.aiv1",
-          "L2_to_UB_cluster27_aiv0": "cluster27.aiv0",
-          "L2_to_UB_cluster27_aiv1": "cluster27.aiv1",
-          "L2_to_UB_cluster28_aiv0": "cluster28.aiv0",
-          "L2_to_UB_cluster28_aiv1": "cluster28.aiv1",
-          "L2_to_UB_cluster29_aiv0": "cluster29.aiv0",
-          "L2_to_UB_cluster29_aiv1": "cluster29.aiv1",
-          "L2_to_UB_cluster30_aiv0": "cluster30.aiv0",
-          "L2_to_UB_cluster30_aiv1": "cluster30.aiv1",
-          "L2_to_UB_cluster31_aiv0": "cluster31.aiv0",
-          "L2_to_UB_cluster31_aiv1": "cluster31.aiv1"
-        }
-      }
-    },
-    {
-      "id": "pool_UB_to_GM",
-      "links": [
-        "UB_to_GM_cluster0_aiv0",
-        "UB_to_GM_cluster0_aiv1",
-        "UB_to_GM_cluster1_aiv0",
-        "UB_to_GM_cluster1_aiv1",
-        "UB_to_GM_cluster2_aiv0",
-        "UB_to_GM_cluster2_aiv1",
-        "UB_to_GM_cluster3_aiv0",
-        "UB_to_GM_cluster3_aiv1",
-        "UB_to_GM_cluster4_aiv0",
-        "UB_to_GM_cluster4_aiv1",
-        "UB_to_GM_cluster5_aiv0",
-        "UB_to_GM_cluster5_aiv1",
-        "UB_to_GM_cluster6_aiv0",
-        "UB_to_GM_cluster6_aiv1",
-        "UB_to_GM_cluster7_aiv0",
-        "UB_to_GM_cluster7_aiv1",
-        "UB_to_GM_cluster8_aiv0",
-        "UB_to_GM_cluster8_aiv1",
-        "UB_to_GM_cluster9_aiv0",
-        "UB_to_GM_cluster9_aiv1",
-        "UB_to_GM_cluster10_aiv0",
-        "UB_to_GM_cluster10_aiv1",
-        "UB_to_GM_cluster11_aiv0",
-        "UB_to_GM_cluster11_aiv1",
-        "UB_to_GM_cluster12_aiv0",
-        "UB_to_GM_cluster12_aiv1",
-        "UB_to_GM_cluster13_aiv0",
-        "UB_to_GM_cluster13_aiv1",
-        "UB_to_GM_cluster14_aiv0",
-        "UB_to_GM_cluster14_aiv1",
-        "UB_to_GM_cluster15_aiv0",
-        "UB_to_GM_cluster15_aiv1",
-        "UB_to_GM_cluster16_aiv0",
-        "UB_to_GM_cluster16_aiv1",
-        "UB_to_GM_cluster17_aiv0",
-        "UB_to_GM_cluster17_aiv1",
-        "UB_to_GM_cluster18_aiv0",
-        "UB_to_GM_cluster18_aiv1",
-        "UB_to_GM_cluster19_aiv0",
-        "UB_to_GM_cluster19_aiv1",
-        "UB_to_GM_cluster20_aiv0",
-        "UB_to_GM_cluster20_aiv1",
-        "UB_to_GM_cluster21_aiv0",
-        "UB_to_GM_cluster21_aiv1",
-        "UB_to_GM_cluster22_aiv0",
-        "UB_to_GM_cluster22_aiv1",
-        "UB_to_GM_cluster23_aiv0",
-        "UB_to_GM_cluster23_aiv1",
-        "UB_to_GM_cluster24_aiv0",
-        "UB_to_GM_cluster24_aiv1",
-        "UB_to_GM_cluster25_aiv0",
-        "UB_to_GM_cluster25_aiv1",
-        "UB_to_GM_cluster26_aiv0",
-        "UB_to_GM_cluster26_aiv1",
-        "UB_to_GM_cluster27_aiv0",
-        "UB_to_GM_cluster27_aiv1",
-        "UB_to_GM_cluster28_aiv0",
-        "UB_to_GM_cluster28_aiv1",
-        "UB_to_GM_cluster29_aiv0",
-        "UB_to_GM_cluster29_aiv1",
-        "UB_to_GM_cluster30_aiv0",
-        "UB_to_GM_cluster30_aiv1",
-        "UB_to_GM_cluster31_aiv0",
-        "UB_to_GM_cluster31_aiv1"
-      ],
-      "bandwidth": {
-        "read": 3853276185387.0815,
-        "write": 3853276185387.0815,
-        "shared": true,
-        "total": 3853276185387.0815
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "UB_to_GM_cluster0_aiv0": "cluster0.aiv0",
-          "UB_to_GM_cluster0_aiv1": "cluster0.aiv1",
-          "UB_to_GM_cluster1_aiv0": "cluster1.aiv0",
-          "UB_to_GM_cluster1_aiv1": "cluster1.aiv1",
-          "UB_to_GM_cluster2_aiv0": "cluster2.aiv0",
-          "UB_to_GM_cluster2_aiv1": "cluster2.aiv1",
-          "UB_to_GM_cluster3_aiv0": "cluster3.aiv0",
-          "UB_to_GM_cluster3_aiv1": "cluster3.aiv1",
-          "UB_to_GM_cluster4_aiv0": "cluster4.aiv0",
-          "UB_to_GM_cluster4_aiv1": "cluster4.aiv1",
-          "UB_to_GM_cluster5_aiv0": "cluster5.aiv0",
-          "UB_to_GM_cluster5_aiv1": "cluster5.aiv1",
-          "UB_to_GM_cluster6_aiv0": "cluster6.aiv0",
-          "UB_to_GM_cluster6_aiv1": "cluster6.aiv1",
-          "UB_to_GM_cluster7_aiv0": "cluster7.aiv0",
-          "UB_to_GM_cluster7_aiv1": "cluster7.aiv1",
-          "UB_to_GM_cluster8_aiv0": "cluster8.aiv0",
-          "UB_to_GM_cluster8_aiv1": "cluster8.aiv1",
-          "UB_to_GM_cluster9_aiv0": "cluster9.aiv0",
-          "UB_to_GM_cluster9_aiv1": "cluster9.aiv1",
-          "UB_to_GM_cluster10_aiv0": "cluster10.aiv0",
-          "UB_to_GM_cluster10_aiv1": "cluster10.aiv1",
-          "UB_to_GM_cluster11_aiv0": "cluster11.aiv0",
-          "UB_to_GM_cluster11_aiv1": "cluster11.aiv1",
-          "UB_to_GM_cluster12_aiv0": "cluster12.aiv0",
-          "UB_to_GM_cluster12_aiv1": "cluster12.aiv1",
-          "UB_to_GM_cluster13_aiv0": "cluster13.aiv0",
-          "UB_to_GM_cluster13_aiv1": "cluster13.aiv1",
-          "UB_to_GM_cluster14_aiv0": "cluster14.aiv0",
-          "UB_to_GM_cluster14_aiv1": "cluster14.aiv1",
-          "UB_to_GM_cluster15_aiv0": "cluster15.aiv0",
-          "UB_to_GM_cluster15_aiv1": "cluster15.aiv1",
-          "UB_to_GM_cluster16_aiv0": "cluster16.aiv0",
-          "UB_to_GM_cluster16_aiv1": "cluster16.aiv1",
-          "UB_to_GM_cluster17_aiv0": "cluster17.aiv0",
-          "UB_to_GM_cluster17_aiv1": "cluster17.aiv1",
-          "UB_to_GM_cluster18_aiv0": "cluster18.aiv0",
-          "UB_to_GM_cluster18_aiv1": "cluster18.aiv1",
-          "UB_to_GM_cluster19_aiv0": "cluster19.aiv0",
-          "UB_to_GM_cluster19_aiv1": "cluster19.aiv1",
-          "UB_to_GM_cluster20_aiv0": "cluster20.aiv0",
-          "UB_to_GM_cluster20_aiv1": "cluster20.aiv1",
-          "UB_to_GM_cluster21_aiv0": "cluster21.aiv0",
-          "UB_to_GM_cluster21_aiv1": "cluster21.aiv1",
-          "UB_to_GM_cluster22_aiv0": "cluster22.aiv0",
-          "UB_to_GM_cluster22_aiv1": "cluster22.aiv1",
-          "UB_to_GM_cluster23_aiv0": "cluster23.aiv0",
-          "UB_to_GM_cluster23_aiv1": "cluster23.aiv1",
-          "UB_to_GM_cluster24_aiv0": "cluster24.aiv0",
-          "UB_to_GM_cluster24_aiv1": "cluster24.aiv1",
-          "UB_to_GM_cluster25_aiv0": "cluster25.aiv0",
-          "UB_to_GM_cluster25_aiv1": "cluster25.aiv1",
-          "UB_to_GM_cluster26_aiv0": "cluster26.aiv0",
-          "UB_to_GM_cluster26_aiv1": "cluster26.aiv1",
-          "UB_to_GM_cluster27_aiv0": "cluster27.aiv0",
-          "UB_to_GM_cluster27_aiv1": "cluster27.aiv1",
-          "UB_to_GM_cluster28_aiv0": "cluster28.aiv0",
-          "UB_to_GM_cluster28_aiv1": "cluster28.aiv1",
-          "UB_to_GM_cluster29_aiv0": "cluster29.aiv0",
-          "UB_to_GM_cluster29_aiv1": "cluster29.aiv1",
-          "UB_to_GM_cluster30_aiv0": "cluster30.aiv0",
-          "UB_to_GM_cluster30_aiv1": "cluster30.aiv1",
-          "UB_to_GM_cluster31_aiv0": "cluster31.aiv0",
-          "UB_to_GM_cluster31_aiv1": "cluster31.aiv1"
+          "L2_to_UB_core0_aiv0": "core0.aiv0",
+          "L2_to_UB_core0_aiv1": "core0.aiv1",
+          "L2_to_UB_core1_aiv0": "core1.aiv0",
+          "L2_to_UB_core1_aiv1": "core1.aiv1",
+          "L2_to_UB_core2_aiv0": "core2.aiv0",
+          "L2_to_UB_core2_aiv1": "core2.aiv1",
+          "L2_to_UB_core3_aiv0": "core3.aiv0",
+          "L2_to_UB_core3_aiv1": "core3.aiv1",
+          "L2_to_UB_core4_aiv0": "core4.aiv0",
+          "L2_to_UB_core4_aiv1": "core4.aiv1",
+          "L2_to_UB_core5_aiv0": "core5.aiv0",
+          "L2_to_UB_core5_aiv1": "core5.aiv1",
+          "L2_to_UB_core6_aiv0": "core6.aiv0",
+          "L2_to_UB_core6_aiv1": "core6.aiv1",
+          "L2_to_UB_core7_aiv0": "core7.aiv0",
+          "L2_to_UB_core7_aiv1": "core7.aiv1",
+          "L2_to_UB_core8_aiv0": "core8.aiv0",
+          "L2_to_UB_core8_aiv1": "core8.aiv1",
+          "L2_to_UB_core9_aiv0": "core9.aiv0",
+          "L2_to_UB_core9_aiv1": "core9.aiv1",
+          "L2_to_UB_core10_aiv0": "core10.aiv0",
+          "L2_to_UB_core10_aiv1": "core10.aiv1",
+          "L2_to_UB_core11_aiv0": "core11.aiv0",
+          "L2_to_UB_core11_aiv1": "core11.aiv1",
+          "L2_to_UB_core12_aiv0": "core12.aiv0",
+          "L2_to_UB_core12_aiv1": "core12.aiv1",
+          "L2_to_UB_core13_aiv0": "core13.aiv0",
+          "L2_to_UB_core13_aiv1": "core13.aiv1",
+          "L2_to_UB_core14_aiv0": "core14.aiv0",
+          "L2_to_UB_core14_aiv1": "core14.aiv1",
+          "L2_to_UB_core15_aiv0": "core15.aiv0",
+          "L2_to_UB_core15_aiv1": "core15.aiv1",
+          "L2_to_UB_core16_aiv0": "core16.aiv0",
+          "L2_to_UB_core16_aiv1": "core16.aiv1",
+          "L2_to_UB_core17_aiv0": "core17.aiv0",
+          "L2_to_UB_core17_aiv1": "core17.aiv1",
+          "L2_to_UB_core18_aiv0": "core18.aiv0",
+          "L2_to_UB_core18_aiv1": "core18.aiv1",
+          "L2_to_UB_core19_aiv0": "core19.aiv0",
+          "L2_to_UB_core19_aiv1": "core19.aiv1",
+          "L2_to_UB_core20_aiv0": "core20.aiv0",
+          "L2_to_UB_core20_aiv1": "core20.aiv1",
+          "L2_to_UB_core21_aiv0": "core21.aiv0",
+          "L2_to_UB_core21_aiv1": "core21.aiv1",
+          "L2_to_UB_core22_aiv0": "core22.aiv0",
+          "L2_to_UB_core22_aiv1": "core22.aiv1",
+          "L2_to_UB_core23_aiv0": "core23.aiv0",
+          "L2_to_UB_core23_aiv1": "core23.aiv1",
+          "L2_to_UB_core24_aiv0": "core24.aiv0",
+          "L2_to_UB_core24_aiv1": "core24.aiv1",
+          "L2_to_UB_core25_aiv0": "core25.aiv0",
+          "L2_to_UB_core25_aiv1": "core25.aiv1",
+          "L2_to_UB_core26_aiv0": "core26.aiv0",
+          "L2_to_UB_core26_aiv1": "core26.aiv1",
+          "L2_to_UB_core27_aiv0": "core27.aiv0",
+          "L2_to_UB_core27_aiv1": "core27.aiv1",
+          "L2_to_UB_core28_aiv0": "core28.aiv0",
+          "L2_to_UB_core28_aiv1": "core28.aiv1",
+          "L2_to_UB_core29_aiv0": "core29.aiv0",
+          "L2_to_UB_core29_aiv1": "core29.aiv1",
+          "L2_to_UB_core30_aiv0": "core30.aiv0",
+          "L2_to_UB_core30_aiv1": "core30.aiv1",
+          "L2_to_UB_core31_aiv0": "core31.aiv0",
+          "L2_to_UB_core31_aiv1": "core31.aiv1"
         }
       }
     },
     {
       "id": "pool_UB_to_L2",
       "links": [
-        "UB_to_L2_cluster0_aiv0",
-        "UB_to_L2_cluster0_aiv1",
-        "UB_to_L2_cluster1_aiv0",
-        "UB_to_L2_cluster1_aiv1",
-        "UB_to_L2_cluster2_aiv0",
-        "UB_to_L2_cluster2_aiv1",
-        "UB_to_L2_cluster3_aiv0",
-        "UB_to_L2_cluster3_aiv1",
-        "UB_to_L2_cluster4_aiv0",
-        "UB_to_L2_cluster4_aiv1",
-        "UB_to_L2_cluster5_aiv0",
-        "UB_to_L2_cluster5_aiv1",
-        "UB_to_L2_cluster6_aiv0",
-        "UB_to_L2_cluster6_aiv1",
-        "UB_to_L2_cluster7_aiv0",
-        "UB_to_L2_cluster7_aiv1",
-        "UB_to_L2_cluster8_aiv0",
-        "UB_to_L2_cluster8_aiv1",
-        "UB_to_L2_cluster9_aiv0",
-        "UB_to_L2_cluster9_aiv1",
-        "UB_to_L2_cluster10_aiv0",
-        "UB_to_L2_cluster10_aiv1",
-        "UB_to_L2_cluster11_aiv0",
-        "UB_to_L2_cluster11_aiv1",
-        "UB_to_L2_cluster12_aiv0",
-        "UB_to_L2_cluster12_aiv1",
-        "UB_to_L2_cluster13_aiv0",
-        "UB_to_L2_cluster13_aiv1",
-        "UB_to_L2_cluster14_aiv0",
-        "UB_to_L2_cluster14_aiv1",
-        "UB_to_L2_cluster15_aiv0",
-        "UB_to_L2_cluster15_aiv1",
-        "UB_to_L2_cluster16_aiv0",
-        "UB_to_L2_cluster16_aiv1",
-        "UB_to_L2_cluster17_aiv0",
-        "UB_to_L2_cluster17_aiv1",
-        "UB_to_L2_cluster18_aiv0",
-        "UB_to_L2_cluster18_aiv1",
-        "UB_to_L2_cluster19_aiv0",
-        "UB_to_L2_cluster19_aiv1",
-        "UB_to_L2_cluster20_aiv0",
-        "UB_to_L2_cluster20_aiv1",
-        "UB_to_L2_cluster21_aiv0",
-        "UB_to_L2_cluster21_aiv1",
-        "UB_to_L2_cluster22_aiv0",
-        "UB_to_L2_cluster22_aiv1",
-        "UB_to_L2_cluster23_aiv0",
-        "UB_to_L2_cluster23_aiv1",
-        "UB_to_L2_cluster24_aiv0",
-        "UB_to_L2_cluster24_aiv1",
-        "UB_to_L2_cluster25_aiv0",
-        "UB_to_L2_cluster25_aiv1",
-        "UB_to_L2_cluster26_aiv0",
-        "UB_to_L2_cluster26_aiv1",
-        "UB_to_L2_cluster27_aiv0",
-        "UB_to_L2_cluster27_aiv1",
-        "UB_to_L2_cluster28_aiv0",
-        "UB_to_L2_cluster28_aiv1",
-        "UB_to_L2_cluster29_aiv0",
-        "UB_to_L2_cluster29_aiv1",
-        "UB_to_L2_cluster30_aiv0",
-        "UB_to_L2_cluster30_aiv1",
-        "UB_to_L2_cluster31_aiv0",
-        "UB_to_L2_cluster31_aiv1"
+        "UB_to_L2_core0_aiv0",
+        "UB_to_L2_core0_aiv1",
+        "UB_to_L2_core1_aiv0",
+        "UB_to_L2_core1_aiv1",
+        "UB_to_L2_core2_aiv0",
+        "UB_to_L2_core2_aiv1",
+        "UB_to_L2_core3_aiv0",
+        "UB_to_L2_core3_aiv1",
+        "UB_to_L2_core4_aiv0",
+        "UB_to_L2_core4_aiv1",
+        "UB_to_L2_core5_aiv0",
+        "UB_to_L2_core5_aiv1",
+        "UB_to_L2_core6_aiv0",
+        "UB_to_L2_core6_aiv1",
+        "UB_to_L2_core7_aiv0",
+        "UB_to_L2_core7_aiv1",
+        "UB_to_L2_core8_aiv0",
+        "UB_to_L2_core8_aiv1",
+        "UB_to_L2_core9_aiv0",
+        "UB_to_L2_core9_aiv1",
+        "UB_to_L2_core10_aiv0",
+        "UB_to_L2_core10_aiv1",
+        "UB_to_L2_core11_aiv0",
+        "UB_to_L2_core11_aiv1",
+        "UB_to_L2_core12_aiv0",
+        "UB_to_L2_core12_aiv1",
+        "UB_to_L2_core13_aiv0",
+        "UB_to_L2_core13_aiv1",
+        "UB_to_L2_core14_aiv0",
+        "UB_to_L2_core14_aiv1",
+        "UB_to_L2_core15_aiv0",
+        "UB_to_L2_core15_aiv1",
+        "UB_to_L2_core16_aiv0",
+        "UB_to_L2_core16_aiv1",
+        "UB_to_L2_core17_aiv0",
+        "UB_to_L2_core17_aiv1",
+        "UB_to_L2_core18_aiv0",
+        "UB_to_L2_core18_aiv1",
+        "UB_to_L2_core19_aiv0",
+        "UB_to_L2_core19_aiv1",
+        "UB_to_L2_core20_aiv0",
+        "UB_to_L2_core20_aiv1",
+        "UB_to_L2_core21_aiv0",
+        "UB_to_L2_core21_aiv1",
+        "UB_to_L2_core22_aiv0",
+        "UB_to_L2_core22_aiv1",
+        "UB_to_L2_core23_aiv0",
+        "UB_to_L2_core23_aiv1",
+        "UB_to_L2_core24_aiv0",
+        "UB_to_L2_core24_aiv1",
+        "UB_to_L2_core25_aiv0",
+        "UB_to_L2_core25_aiv1",
+        "UB_to_L2_core26_aiv0",
+        "UB_to_L2_core26_aiv1",
+        "UB_to_L2_core27_aiv0",
+        "UB_to_L2_core27_aiv1",
+        "UB_to_L2_core28_aiv0",
+        "UB_to_L2_core28_aiv1",
+        "UB_to_L2_core29_aiv0",
+        "UB_to_L2_core29_aiv1",
+        "UB_to_L2_core30_aiv0",
+        "UB_to_L2_core30_aiv1",
+        "UB_to_L2_core31_aiv0",
+        "UB_to_L2_core31_aiv1"
       ],
       "bandwidth": {
         "read": 5309266785106.315,
@@ -4171,70 +2439,70 @@
       "model": {
         "kind": "dynamic",
         "units": {
-          "UB_to_L2_cluster0_aiv0": "cluster0.aiv0",
-          "UB_to_L2_cluster0_aiv1": "cluster0.aiv1",
-          "UB_to_L2_cluster1_aiv0": "cluster1.aiv0",
-          "UB_to_L2_cluster1_aiv1": "cluster1.aiv1",
-          "UB_to_L2_cluster2_aiv0": "cluster2.aiv0",
-          "UB_to_L2_cluster2_aiv1": "cluster2.aiv1",
-          "UB_to_L2_cluster3_aiv0": "cluster3.aiv0",
-          "UB_to_L2_cluster3_aiv1": "cluster3.aiv1",
-          "UB_to_L2_cluster4_aiv0": "cluster4.aiv0",
-          "UB_to_L2_cluster4_aiv1": "cluster4.aiv1",
-          "UB_to_L2_cluster5_aiv0": "cluster5.aiv0",
-          "UB_to_L2_cluster5_aiv1": "cluster5.aiv1",
-          "UB_to_L2_cluster6_aiv0": "cluster6.aiv0",
-          "UB_to_L2_cluster6_aiv1": "cluster6.aiv1",
-          "UB_to_L2_cluster7_aiv0": "cluster7.aiv0",
-          "UB_to_L2_cluster7_aiv1": "cluster7.aiv1",
-          "UB_to_L2_cluster8_aiv0": "cluster8.aiv0",
-          "UB_to_L2_cluster8_aiv1": "cluster8.aiv1",
-          "UB_to_L2_cluster9_aiv0": "cluster9.aiv0",
-          "UB_to_L2_cluster9_aiv1": "cluster9.aiv1",
-          "UB_to_L2_cluster10_aiv0": "cluster10.aiv0",
-          "UB_to_L2_cluster10_aiv1": "cluster10.aiv1",
-          "UB_to_L2_cluster11_aiv0": "cluster11.aiv0",
-          "UB_to_L2_cluster11_aiv1": "cluster11.aiv1",
-          "UB_to_L2_cluster12_aiv0": "cluster12.aiv0",
-          "UB_to_L2_cluster12_aiv1": "cluster12.aiv1",
-          "UB_to_L2_cluster13_aiv0": "cluster13.aiv0",
-          "UB_to_L2_cluster13_aiv1": "cluster13.aiv1",
-          "UB_to_L2_cluster14_aiv0": "cluster14.aiv0",
-          "UB_to_L2_cluster14_aiv1": "cluster14.aiv1",
-          "UB_to_L2_cluster15_aiv0": "cluster15.aiv0",
-          "UB_to_L2_cluster15_aiv1": "cluster15.aiv1",
-          "UB_to_L2_cluster16_aiv0": "cluster16.aiv0",
-          "UB_to_L2_cluster16_aiv1": "cluster16.aiv1",
-          "UB_to_L2_cluster17_aiv0": "cluster17.aiv0",
-          "UB_to_L2_cluster17_aiv1": "cluster17.aiv1",
-          "UB_to_L2_cluster18_aiv0": "cluster18.aiv0",
-          "UB_to_L2_cluster18_aiv1": "cluster18.aiv1",
-          "UB_to_L2_cluster19_aiv0": "cluster19.aiv0",
-          "UB_to_L2_cluster19_aiv1": "cluster19.aiv1",
-          "UB_to_L2_cluster20_aiv0": "cluster20.aiv0",
-          "UB_to_L2_cluster20_aiv1": "cluster20.aiv1",
-          "UB_to_L2_cluster21_aiv0": "cluster21.aiv0",
-          "UB_to_L2_cluster21_aiv1": "cluster21.aiv1",
-          "UB_to_L2_cluster22_aiv0": "cluster22.aiv0",
-          "UB_to_L2_cluster22_aiv1": "cluster22.aiv1",
-          "UB_to_L2_cluster23_aiv0": "cluster23.aiv0",
-          "UB_to_L2_cluster23_aiv1": "cluster23.aiv1",
-          "UB_to_L2_cluster24_aiv0": "cluster24.aiv0",
-          "UB_to_L2_cluster24_aiv1": "cluster24.aiv1",
-          "UB_to_L2_cluster25_aiv0": "cluster25.aiv0",
-          "UB_to_L2_cluster25_aiv1": "cluster25.aiv1",
-          "UB_to_L2_cluster26_aiv0": "cluster26.aiv0",
-          "UB_to_L2_cluster26_aiv1": "cluster26.aiv1",
-          "UB_to_L2_cluster27_aiv0": "cluster27.aiv0",
-          "UB_to_L2_cluster27_aiv1": "cluster27.aiv1",
-          "UB_to_L2_cluster28_aiv0": "cluster28.aiv0",
-          "UB_to_L2_cluster28_aiv1": "cluster28.aiv1",
-          "UB_to_L2_cluster29_aiv0": "cluster29.aiv0",
-          "UB_to_L2_cluster29_aiv1": "cluster29.aiv1",
-          "UB_to_L2_cluster30_aiv0": "cluster30.aiv0",
-          "UB_to_L2_cluster30_aiv1": "cluster30.aiv1",
-          "UB_to_L2_cluster31_aiv0": "cluster31.aiv0",
-          "UB_to_L2_cluster31_aiv1": "cluster31.aiv1"
+          "UB_to_L2_core0_aiv0": "core0.aiv0",
+          "UB_to_L2_core0_aiv1": "core0.aiv1",
+          "UB_to_L2_core1_aiv0": "core1.aiv0",
+          "UB_to_L2_core1_aiv1": "core1.aiv1",
+          "UB_to_L2_core2_aiv0": "core2.aiv0",
+          "UB_to_L2_core2_aiv1": "core2.aiv1",
+          "UB_to_L2_core3_aiv0": "core3.aiv0",
+          "UB_to_L2_core3_aiv1": "core3.aiv1",
+          "UB_to_L2_core4_aiv0": "core4.aiv0",
+          "UB_to_L2_core4_aiv1": "core4.aiv1",
+          "UB_to_L2_core5_aiv0": "core5.aiv0",
+          "UB_to_L2_core5_aiv1": "core5.aiv1",
+          "UB_to_L2_core6_aiv0": "core6.aiv0",
+          "UB_to_L2_core6_aiv1": "core6.aiv1",
+          "UB_to_L2_core7_aiv0": "core7.aiv0",
+          "UB_to_L2_core7_aiv1": "core7.aiv1",
+          "UB_to_L2_core8_aiv0": "core8.aiv0",
+          "UB_to_L2_core8_aiv1": "core8.aiv1",
+          "UB_to_L2_core9_aiv0": "core9.aiv0",
+          "UB_to_L2_core9_aiv1": "core9.aiv1",
+          "UB_to_L2_core10_aiv0": "core10.aiv0",
+          "UB_to_L2_core10_aiv1": "core10.aiv1",
+          "UB_to_L2_core11_aiv0": "core11.aiv0",
+          "UB_to_L2_core11_aiv1": "core11.aiv1",
+          "UB_to_L2_core12_aiv0": "core12.aiv0",
+          "UB_to_L2_core12_aiv1": "core12.aiv1",
+          "UB_to_L2_core13_aiv0": "core13.aiv0",
+          "UB_to_L2_core13_aiv1": "core13.aiv1",
+          "UB_to_L2_core14_aiv0": "core14.aiv0",
+          "UB_to_L2_core14_aiv1": "core14.aiv1",
+          "UB_to_L2_core15_aiv0": "core15.aiv0",
+          "UB_to_L2_core15_aiv1": "core15.aiv1",
+          "UB_to_L2_core16_aiv0": "core16.aiv0",
+          "UB_to_L2_core16_aiv1": "core16.aiv1",
+          "UB_to_L2_core17_aiv0": "core17.aiv0",
+          "UB_to_L2_core17_aiv1": "core17.aiv1",
+          "UB_to_L2_core18_aiv0": "core18.aiv0",
+          "UB_to_L2_core18_aiv1": "core18.aiv1",
+          "UB_to_L2_core19_aiv0": "core19.aiv0",
+          "UB_to_L2_core19_aiv1": "core19.aiv1",
+          "UB_to_L2_core20_aiv0": "core20.aiv0",
+          "UB_to_L2_core20_aiv1": "core20.aiv1",
+          "UB_to_L2_core21_aiv0": "core21.aiv0",
+          "UB_to_L2_core21_aiv1": "core21.aiv1",
+          "UB_to_L2_core22_aiv0": "core22.aiv0",
+          "UB_to_L2_core22_aiv1": "core22.aiv1",
+          "UB_to_L2_core23_aiv0": "core23.aiv0",
+          "UB_to_L2_core23_aiv1": "core23.aiv1",
+          "UB_to_L2_core24_aiv0": "core24.aiv0",
+          "UB_to_L2_core24_aiv1": "core24.aiv1",
+          "UB_to_L2_core25_aiv0": "core25.aiv0",
+          "UB_to_L2_core25_aiv1": "core25.aiv1",
+          "UB_to_L2_core26_aiv0": "core26.aiv0",
+          "UB_to_L2_core26_aiv1": "core26.aiv1",
+          "UB_to_L2_core27_aiv0": "core27.aiv0",
+          "UB_to_L2_core27_aiv1": "core27.aiv1",
+          "UB_to_L2_core28_aiv0": "core28.aiv0",
+          "UB_to_L2_core28_aiv1": "core28.aiv1",
+          "UB_to_L2_core29_aiv0": "core29.aiv0",
+          "UB_to_L2_core29_aiv1": "core29.aiv1",
+          "UB_to_L2_core30_aiv0": "core30.aiv0",
+          "UB_to_L2_core30_aiv1": "core30.aiv1",
+          "UB_to_L2_core31_aiv0": "core31.aiv0",
+          "UB_to_L2_core31_aiv1": "core31.aiv1"
         }
       }
     }
