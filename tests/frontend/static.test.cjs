@@ -52,3 +52,17 @@ test('PPU CE and CU remain explicit navigation levels',()=>{
     assert.deepEqual(Array.from(context.ArchSearchLayout.members(d,id,inline)),Array.from(g.members));
   }
 });
+test('inline peer stores align while AIC flow stays inside its partition',()=>{
+  const d=presets.npu950dt_9582,before=JSON.stringify(d),inline=context.ARCHSEARCH_DATA.presentation.inlineGroupTemplates;
+  const layout=context.ArchSearchLayout.partitions(d,'core0',inline),p=layout.positions;
+  assert.equal(layout.regions.length,3);
+  assert.equal(p['core0.aic.L1'].y,p['core0.aiv0.UB'].y);
+  assert.equal(p['core0.aic.L1'].y,p['core0.aiv1.UB'].y);
+  assert(p['core0.aic.L1'].y<p['core0.aic.L0A'].y);
+  assert(p['core0.aic.L0A'].y<p['core0.aic.cube'].y);
+  assert(p['core0.aic.cube'].y<p['core0.aic.L0C'].y);
+  assert(p['core0.aiv0.UB'].y<p['core0.aiv0.valu'].y);
+  for(let i=1;i<layout.regions.length;i++)assert(layout.regions[i].x>layout.regions[i-1].x+layout.regions[i-1].width);
+  assert.equal(JSON.stringify(d),before);
+  assert.equal(context.ArchSearchLayout.partitions(presets.ppu15,'ce0.cu0',inline).regions.length,0);
+});

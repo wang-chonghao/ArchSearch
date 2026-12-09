@@ -186,14 +186,22 @@ function draw(){
   const columns=Math.min(4,Math.max(1,...[...layers.values()].map(ids=>ids.length)));
   const layoutWidth=columns*230+80;
   const pos=positions[scope||'$root']??={};let layerY=35;
+  const partitioned=ArchSearchLayout.partitions(doc,scope,inlineTemplates());
+  for(const [id,p] of Object.entries(partitioned.positions))pos[id]??=p;
   for(const [rank,ids] of [...layers].sort((a,b)=>a[0]-b[0])){
     ids.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
     ids.forEach((id,i)=>{const row=Math.floor(i/columns),rowSize=Math.min(columns,ids.length-row*columns);pos[id]??={x:(layoutWidth-rowSize*230)/2+25+(i%columns)*230,y:layerY+row*145};});
     layerY+=Math.ceil(ids.length/columns)*145+25;
   }
-  const width=Math.max(650,layoutWidth,...visible.map(id=>pos[id].x+230)),height=Math.max(460,...visible.map(id=>pos[id].y+120));
+  const width=Math.max(650,layoutWidth,partitioned.regions.length?partitioned.width:0,...visible.map(id=>pos[id].x+230)),height=Math.max(460,...visible.map(id=>pos[id].y+120));
   $('canvas').setAttribute('viewBox',`0 0 ${width} ${height}`);
   $('canvas').style.aspectRatio=`${width} / ${height}`;
+  for(const region of partitioned.regions){
+    const ps=region.members.map(id=>pos[id]);
+    const x=Math.min(...ps.map(p=>p.x))-18,y=Math.min(...ps.map(p=>p.y))-38;
+    const w=Math.max(...ps.map(p=>p.x+180))-x+18,h=Math.max(...ps.map(p=>p.y+86))-y+20;
+    $('edges').append(svg('rect',{x,y,width:w,height:h,rx:12,class:'component-region',fill:'#edf3fa','fill-opacity':.55,stroke:'#b5c6d9','stroke-dasharray':'5 4','pointer-events':'none'}),svg('text',{x:x+14,y:y+23,class:'region-label',fill:'#536e88','font-size':13,'font-weight':600,'pointer-events':'none'},region.label));
+  }
   for(const bundle of bundles.values()){
     const {a,b,links,directions,access}=bundle,start=pos[a],end=pos[b];
     const routeInfo=ArchSearchLayout.route(a,b,pos,visible,roots,width);

@@ -61,5 +61,47 @@
     while(scope&&groups[scope]&&inline.has(groups[scope].template))scope=groups[scope].parent;
     return scope||null;
   }
-  root.ArchSearchLayout={route,members,scopeFor};
+  // Inline peer groups receive independent flow layouts. Cross-group transfer
+  // edges do not assign a hierarchy between their local stores.
+  function partitions(document,scope,inlineTemplates=[]){
+    const gs=document.groups||{},cs=new Map(document.components.map(c=>[c.id,c]));
+    const result=[],positions={},inline=new Set(inlineTemplates);let offset=45;
+    function resolve(ref){const seen=new Set();while(document.port_aliases?.[ref]&&!seen.has(ref)){seen.add(ref);ref=document.port_aliases[ref];}return ref.split(':')[0];}
+    for(const gid of gs[scope]?.members||[]){
+      const g=gs[gid];if(!g||!inline.has(g.template))continue;
+      const ids=members(document,gid,inlineTemplates).filter(id=>cs.get(id)?.type!=='interconnect'&&!gs[id]);
+      if(!ids.length)continue;
+      const set=new Set(ids),neighbors=new Map(ids.map(id=>[id,new Set()])),incoming=new Set(),outputs=new Set(),records=[];
+      for(const [ref,stores] of Object.entries(document.compute_access||{})){
+        const unit=resolve(ref);if(!set.has(unit))continue;
+        const port=ref.split(':')[1];
+        for(const store of stores){const id=resolve(store);if(!set.has(id))continue;
+          records.push({unit,id,read:port!=='outputs',write:port!=='inputs'});
+          if(port!=='inputs')outputs.add(id);
+          neighbors.get(unit).add(id);neighbors.get(id).add(unit);
+        }
+      }
+      for(const c of document.components)if(c.type==='interconnect'){
+        const a=resolve(c.src),b=resolve(c.dst);if(!set.has(a)||!set.has(b))continue;
+        neighbors.get(a).add(b);neighbors.get(b).add(a);if(!outputs.has(a))incoming.add(b);
+      }
+      const stores=ids.filter(id=>cs.get(id).type!=='compute');
+      let roots=stores.filter(id=>!incoming.has(id)&&!outputs.has(id));
+      if(!roots.length)roots=stores.slice(0,1);
+      const ranks=new Map(roots.map(id=>[id,0])),queue=[...roots];
+      while(queue.length){const id=queue.shift();for(const next of neighbors.get(id))if(!ranks.has(next)){ranks.set(next,ranks.get(id)+1);queue.push(next);}}
+      for(const id of ids)if(!ranks.has(id))ranks.set(id,0);
+      for(const unit of ids.filter(id=>cs.get(id).type==='compute')){
+        const rs=records.filter(r=>r.unit===unit),writes=new Set(rs.filter(r=>r.write).map(r=>r.id));
+        if(rs.some(r=>r.read&&!writes.has(r.id)))for(const id of writes)ranks.set(id,ranks.get(unit)+1);
+      }
+      const rows=new Map();for(const id of ids){const r=ranks.get(id);if(!rows.has(r))rows.set(r,[]);rows.get(r).push(id);}
+      const columns=Math.max(...[...rows.values()].map(row=>row.length)),width=columns*220+30;
+      for(const [rank,row] of rows){row.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));row.forEach((id,i)=>positions[id]={x:offset+(width-row.length*220)/2+20+i*220,y:75+rank*150});}
+      result.push({id:gid,label:gid.split('.').at(-1).toUpperCase(),members:ids,x:offset,y:30,width,height:Math.max(...ranks.values())*150+155});
+      offset+=width+70;
+    }
+    return {positions,regions:result,width:offset};
+  }
+  root.ArchSearchLayout={route,members,scopeFor,partitions};
 })(typeof window==='undefined'?globalThis:window);
