@@ -47,5 +47,19 @@
     const last=points[points.length-1],prev=points[points.length-2];
     return {route:points.map((p,i)=>(i?'L':'M')+p.join(',')).join(' '),points,source,forward,label:{x:last[0]+(last[0]===prev[0]?16:-20),y:last[1]-9}};
   }
-  root.ArchSearchLayout={route};
+  // Flatten presentation only. Components, group ownership and simulator
+  // resource identities remain unchanged in exported architecture documents.
+  function members(document, scope, inlineTemplates=[]){
+    const groups=document.groups||{},inline=new Set(inlineTemplates);
+    function expand(ids){return ids.flatMap(id=>groups[id]&&inline.has(groups[id].template)?expand(groups[id].members):[id]);}
+    if(scope)return expand(groups[scope]?.members||[]);
+    const owned=new Set(Object.values(groups).flatMap(g=>g.members));
+    return expand([...document.components.map(c=>c.id),...Object.keys(groups)].filter(id=>!owned.has(id)));
+  }
+  function scopeFor(document, scope, inlineTemplates=[]){
+    const groups=document.groups||{},inline=new Set(inlineTemplates);
+    while(scope&&groups[scope]&&inline.has(groups[scope].template))scope=groups[scope].parent;
+    return scope||null;
+  }
+  root.ArchSearchLayout={route,members,scopeFor};
 })(typeof window==='undefined'?globalThis:window);

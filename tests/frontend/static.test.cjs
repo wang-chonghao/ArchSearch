@@ -35,3 +35,20 @@ test('nearby shared stores take a short route instead of perimeter rails',()=>{
   const length=r.points.slice(1).reduce((sum,p,i)=>sum+Math.abs(p[0]-r.points[i][0])+Math.abs(p[1]-r.points[i][1]),0);
   assert.equal(length,84);
 });
+test('NPU core expands 1C2V components without changing model groups',()=>{
+  const d=presets.npu950dt_9582,before=JSON.stringify(d),inline=context.ARCHSEARCH_DATA.presentation.inlineGroupTemplates;
+  const ids=Array.from(context.ArchSearchLayout.members(d,'core0',inline));
+  for(const id of ['aic.L1','aic.L0A','aic.L0B','aic.L0C','aic.cube','aiv0.UB','aiv0.valu','aiv1.UB','aiv1.valu'])assert(ids.includes('core0.'+id));
+  assert(!ids.some(id=>d.groups[id]));
+  assert(ids.includes('core0.fixpipe0'));
+  assert(ids.includes('core0.aic.L1_to_L0A'));
+  assert.equal(context.ArchSearchLayout.scopeFor(d,'core0.aiv0',inline),'core0');
+  assert.equal(JSON.stringify(d),before);
+});
+test('PPU CE and CU remain explicit navigation levels',()=>{
+  const d=presets.ppu15,inline=context.ARCHSEARCH_DATA.presentation.inlineGroupTemplates;
+  for(const [id,g] of Object.entries(d.groups))if(['CE','CU'].includes(g.template)){
+    assert.equal(context.ArchSearchLayout.scopeFor(d,id,inline),id);
+    assert.deepEqual(Array.from(context.ArchSearchLayout.members(d,id,inline)),Array.from(g.members));
+  }
+});
