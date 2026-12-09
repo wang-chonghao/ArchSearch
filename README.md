@@ -4,6 +4,8 @@ ArchSearch 是一个面向**微架构设计与性能探索**的工具。用户�
 
 项目关注的是“改变组件数量、算力、容量、带宽或连接方式会怎样影响性能”。核心计算时间使用工作量 / 吞吐率，搬运时间结合实际路径带宽、延迟、缓存与竞争策略，由事件引擎根据依赖和资源约束推进。它不执行真实张量数值计算，也不是逐指令、逐周期硬件模拟器。
 
+在线微架构编辑器：**https://wang-chonghao.github.io/ArchSearch/**。无需安装即可搭建架构并下载配置，实例生成与仿真在自己的电脑上完成。
+
 ## 当前能力
 
 - **可组合架构**：Compute、Cache、Buffer、Memory、Register、BufferCache 与有向 Interconnect；计算组件按操作和数据类型声明吞吐率，存储/互联支持读写带宽与共享约束。
@@ -12,7 +14,7 @@ ArchSearch 是一个面向**微架构设计与性能探索**的工具。用户�
 - **依赖与调度**：矩形区域覆盖和 RAW/WAR/WAW 自动分析，完整初始化检查；支持固定映射及多 CU 静态/动态派发。
 - **性能模型**：计算与搬运事件、整对象缓存策略、静态均分/动态共享/token bucket 带宽模型。
 - **结果查看**：预测时间、工作量、流量、资源占用、缓存统计，以及可独立分享的内嵌 HTML 流水图。
-- **图形编辑器**：本地浏览器搭建微架构、修改参数、校验与导出实例。
+- **图形编辑器**：纯静态网页搭建微架构、修改参数、基础检查、草稿保存与配置下载。
 - **大负载处理**：紧凑操作模板、按需事件创建与回收；汇总模式避免保存完整流水。
 
 Roofline 评估是项目规划的一部分，**当前尚无完整的独立 Roofline 评估器**。现有资源下界不能等同于 Roofline 或经过实机校准的性能预测。
@@ -64,13 +66,24 @@ python -B simulators/run.py run --instance outputs/quickstart-instance --workloa
 
 `generate` 负责装配架构；`plan` 只生成绑定计划；`run` 才进行时序仿真。换架构时，需要同步检查映射中的组件、路由和架构标识。
 
-### 4. 打开图形化架构编辑器
+### 4. 使用在线架构编辑器
+
+访问 https://wang-chonghao.github.io/ArchSearch/ ，无需安装 Python。编辑数据保存在浏览器，支持项目导入/导出、基础检查与架构配置下载。下载 `architecture.json` 后在本地生成实例：
 
 ```sh
-python -B frontend/server.py --port 8766
+python -m archsearch generate --architecture architecture.json --output architecture_instances/my_design
 ```
 
-浏览器访问 <http://127.0.0.1:8766>。可导入 PPU/合成示例，编辑组件属性、连接与共享带宽策略，校验后生成架构实例。编辑器目前是本地工具，没有多用户托管、自动项目保存或负载执行界面；关闭或刷新前请导出项目。
+网页检查不替代生成器的完整校验；在线版暂不执行仿真。模板 ArchDSL 需先在本地展开，网页直接编辑展开后的架构。草稿不会自动同步到其他设备，请下载项目备份。
+
+本地开发预览：
+
+```sh
+python -B scripts/build_frontend_assets.py
+python -m http.server 8766 --directory frontend
+```
+
+浏览器访问 http://localhost:8766 。发布流程和边界见 [编辑器说明](docs/frontend-prototype.md)。
 
 ## 如何编写负载
 

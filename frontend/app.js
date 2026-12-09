@@ -7,12 +7,15 @@ const accessVisibility=new Map();
 let lastClick={id:null,time:0};
 let doc, positions={}, scope=null, selection=null, catalog={}, history=[], future=[], dragging=null;
 function element(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e; }
-function message(text, ok=false){$('messages').textContent=text;$('validity').textContent=ok?'✓ 校验通过':'待检查';}
-async function api(path, body){const response=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw Error(data.error||response.statusText);return data;}
+function message(text, ok=false){$('messages').textContent=text;$('validity').textContent=ok?'✓ 浏览器基础检查通过':'待检查';}
+const draftKey='archsearch.editor.draft.v1';
+let saveTimer;
+function saveDraft(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(draftKey,JSON.stringify({schema:'archsearch.editor.v1',architecture:doc,layout:positions}));$('draftStatus').textContent='草稿已保存在此浏览器';}catch(e){$('draftStatus').textContent='草稿保存失败，请下载项目备份';}},250);}
+function check(raw){return ArchSearchChecks.validate(raw,catalog);}
 function snapshot(){return clone({doc,positions,scope,selection});}
 function checkpoint(){history.push(snapshot());if(history.length>60)history.shift();future=[];}
-function restore(state){({doc,positions,scope,selection}=clone(state));render();message('已恢复编辑状态，请重新校验。');}
-function changed(){render();message('修改尚未校验。生成实例前将再次执行后端校验。');}
+function restore(state){({doc,positions,scope,selection}=clone(state));render();saveDraft();message('已恢复编辑状态，请重新检查。');}
+function changed(){render();saveDraft();message('修改尚未检查。下载后请用本地 ArchSearch 完整校验、生成实例。');}
 function freshId(prefix){let n=0;const used=new Set([...doc.components.map(c=>c.id),...Object.keys(doc.groups||{}),...(doc.shared_bandwidth||[]).map(p=>p.id)]);while(used.has(prefix+n))n++;return prefix+n;}
 function components(){return new Map(doc.components.map(c=>[c.id,c]));}
 function groups(){return doc.groups||{};}
@@ -175,7 +178,7 @@ function draw(){
   for(const id of visible){const g=groups()[id],c=cs.get(id),type=g?'group':c.type,p=pos[id];const e=svg('g',{class:'node'+(selection?.id===id?' selected':''),transform:`translate(${p.x},${p.y})`,'data-id':id});e.append(svg('rect',{width:180,height:86,rx:11}),svg('rect',{x:12,y:14,width:7,height:17,rx:3,style:`fill:${colors[type]};stroke:none`}),svg('text',{x:27,y:28,class:'label'},id.length>21?id.slice(-21):id),svg('text',{x:15,y:57,class:'sub'},g?`${g.template} · ${g.members.length} 个成员`:labels[type]),svg('circle',{cx:0,cy:43,r:4,fill:'#7990a5'}),svg('circle',{cx:180,cy:43,r:4,fill:'#7990a5'}));e.append(svg('title',{},id));
     e.onpointerdown=event=>{if(event.button!==0)return;const pt=canvasPoint(event);dragging={id,node:e,start:pt,origin:{...p},saved:false};e.setPointerCapture(event.pointerId);};
     e.onpointermove=event=>{if(!dragging||dragging.node!==e)return;const pt=canvasPoint(event);if(Math.hypot(pt.x-dragging.start.x,pt.y-dragging.start.y)>3){if(!dragging.saved){checkpoint();dragging.saved=true;}p.x=Math.max(10,dragging.origin.x+pt.x-dragging.start.x);p.y=Math.max(10,dragging.origin.y+pt.y-dragging.start.y);e.setAttribute('transform',`translate(${p.x},${p.y})`);}};
-    e.onpointerup=()=>{const moved=dragging?.saved;dragging=null;if(moved)render();else{const now=performance.now();if(g&&lastClick.id===id&&now-lastClick.time<400){lastClick={id:null,time:0};setScope(id);}else{lastClick={id,time:now};pick(g?'group':'component',id);}}};e.ondblclick=()=>{if(g)setScope(id);};$('nodes').append(e);
+    e.onpointerup=()=>{const moved=dragging?.saved;dragging=null;if(moved){render();saveDraft();}else{const now=performance.now();if(g&&lastClick.id===id&&now-lastClick.time<400){lastClick={id:null,time:0};setScope(id);}else{lastClick={id,time:now};pick(g?'group':'component',id);}}};e.ondblclick=()=>{if(g)setScope(id);};$('nodes').append(e);
   }
   $('empty').hidden=!!visible.length;
 }
@@ -193,18 +196,20 @@ function render(){
   $('showAccess').checked=accessVisibility.get(scope||'$root')??members().some(id=>components().get(id)?.type==='compute');
   draw();renderInspector();
 }
-async function loadDocument(raw,layout={}){const result=await api('/api/validate',{document:raw});if(doc)checkpoint();doc=result.document;positions=layout;accessVisibility.clear();scope=null;selection=null;render();message('已加载并通过后端结构校验。画布使用展开后的架构实例；模板源文件保持不变。',true);}
+async function loadDocument(raw,layout={},persist=true){const next=check(raw),nextLayout=ArchSearchChecks.layout(layout);if(doc)checkpoint();doc=next;positions=nextLayout;accessVisibility.clear();scope=null;selection=null;render();if(persist)saveDraft();message('浏览器基础检查通过。此检查不替代本地 Python 的完整架构校验。',true);}
 function download(name,value){const a=element('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function wire(id,fn){$(id).onclick=()=>Promise.resolve().then(fn).catch(e=>message(e.message));}
-wire('load',async()=>{if(doc&&!confirm('打开示例会替换当前画布，可通过撤销恢复。继续？'))return;const result=await api('/api/preset/'+$('preset').value);await loadDocument(result.document);});
+wire('load',async()=>{if(doc&&!confirm('打开示例会替换当前画布，可通过撤销恢复。继续？'))return;await loadDocument(ARCHSEARCH_DATA.presets[$('preset').value]);});
 wire('new',()=>loadDocument({schema:'archsearch.architecture.v1',id:'new_architecture',components:[{id:'memory0',type:'memory',...clone(catalog.memory.defaults)}],compute_access:{},shared_bandwidth:[]}));
 wire('undo',()=>{if(history.length){future.push(snapshot());restore(history.pop());}});wire('redo',()=>{if(future.length){history.push(snapshot());restore(future.pop());}});
-wire('validate',async()=>{const checked=JSON.stringify(doc);await api('/api/validate',{document:JSON.parse(checked)});if(checked!==JSON.stringify(doc)){message('校验期间架构已修改，请重新校验。');return;}message('架构校验通过：组件、端口、层级、计算访问与共享带宽引用有效。',true);});
-wire('generate',async()=>{const name=prompt('独立候选实例名称（英文、数字、_、-）','candidate');if(!name)return;const result=await api('/api/generate',{document:doc,candidate:name});message(result.message+'\n'+result.path,true);});
-wire('export',()=>download(doc.id+'-project.json',{schema:'archsearch.editor.v1',architecture:doc,layout:positions}));wire('dsl',()=>download(doc.id+'.json',doc));
-wire('import',()=>$('file').click());$('file').onchange=async()=>{try{const raw=JSON.parse(await $('file').files[0].text());await loadDocument(raw.schema==='archsearch.editor.v1'?raw.architecture:raw,raw.schema==='archsearch.editor.v1'?raw.layout:{});}catch(e){message(e.message);}finally{$('file').value='';}};
-wire('applyRaw',()=>{const next=JSON.parse($('raw').value);if(next.schema!=='archsearch.architecture.v1'||!Array.isArray(next.components)||typeof next.compute_access!=='object')throw Error('请使用展开后的 architecture.v1 格式；模板 DSL 请通过导入。');checkpoint();doc=next;selection=null;changed();});
-wire('up',()=>setScope(groups()[scope]?.parent||null));wire('layout',()=>{checkpoint();delete positions[scope||'$root'];render();});
+wire('validate',()=>{check(doc);message('组件、连接和层级基础检查通过。策略完整语义请在本地 Python 中校验。',true);});
+function exportArchitecture(){const checked=check(doc);download('architecture.json',checked);message('已下载 architecture.json。请在本地运行：\npython -m archsearch generate --architecture architecture.json --output architecture_instances/my_design\n生成器会执行完整校验；随后可用 simulators/run.py 运行负载。',true);}
+wire('generate',exportArchitecture);
+wire('draftDownload',()=>{const saved=localStorage.getItem(draftKey);if(!saved)throw Error('此浏览器没有已保存的草稿。');download('archsearch-draft.json',JSON.parse(saved));});
+wire('export',()=>download(doc.id+'-project.json',{schema:'archsearch.editor.v1',architecture:doc,layout:positions}));wire('dsl',exportArchitecture);
+wire('import',()=>$('file').click());$('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>8*1024*1024)throw Error('导入文件不能超过 8 MiB');const raw=JSON.parse(await file.text());await loadDocument(raw.schema==='archsearch.editor.v1'?raw.architecture:raw,raw.schema==='archsearch.editor.v1'?raw.layout:{});}catch(e){message(e.message);}finally{$('file').value='';}};
+wire('applyRaw',()=>loadDocument(JSON.parse($('raw').value),positions));
+wire('up',()=>setScope(groups()[scope]?.parent||null));wire('layout',()=>{checkpoint();delete positions[scope||'$root'];render();saveDraft();});
 wire('group',()=>{checkpoint();const id=freshId('group');doc.groups??={};doc.groups[id]={template:'Group',parent:scope,members:[]};appendMember(id);selection={kind:'group',id};changed();});
 wire('addPool',()=>{const links=doc.components.filter(c=>c.type==='interconnect');if(!links.length)throw Error('请先创建连线。');checkpoint();doc.shared_bandwidth??=[];const id=freshId('pool');doc.shared_bandwidth.push({id,links:[links[0].id],bandwidth:clone(catalog.interconnect.defaults.bandwidth)});selection={kind:'pool',id};changed();});
 $('search').oninput=()=>render();
@@ -212,4 +217,4 @@ $('showAccess').onchange=()=>{accessVisibility.set(scope||'$root',$('showAccess'
 wire('closeInspector',()=>document.body.classList.remove('inspector-open'));
 wire('focus',()=>{document.body.classList.remove('inspector-open');const focused=document.body.classList.toggle('canvas-focus');$('focus').textContent=focused?'显示编辑面板':'专注画布';});
 window.addEventListener('keydown',event=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if((event.ctrlKey||event.metaKey)&&event.key==='z'){event.preventDefault();$(event.shiftKey?'redo':'undo').click();}});
-(async()=>{try{catalog=await api('/api/catalog');for(const type of Object.keys(catalog)){const b=button(labels[type],()=>addComponent(type),'library-item');const swatch=element('span',undefined,'swatch');swatch.style.background=colors[type];b.prepend(swatch);$('library').append(b);}const result=await api('/api/preset/ppu15');await loadDocument(result.document);}catch(e){message(e.message);}})();
+(async()=>{try{catalog=ARCHSEARCH_DATA.catalog;for(const type of Object.keys(catalog)){const b=button(labels[type],()=>addComponent(type),'library-item');const swatch=element('span',undefined,'swatch');swatch.style.background=colors[type];b.prepend(swatch);$('library').append(b);}let saved;try{saved=localStorage.getItem(draftKey);}catch(e){$('draftStatus').textContent='浏览器存储不可用，请下载项目保存';}if(saved){try{const draft=JSON.parse(saved);await loadDocument(draft.architecture,draft.layout,false);$('draftStatus').textContent='已恢复此浏览器的草稿';return;}catch(e){await loadDocument(ARCHSEARCH_DATA.presets.ppu15,{},false);message('草稿未能加载：'+e.message+'。原草稿尚未覆盖，可点击“下载已有草稿”备份。');return;}}await loadDocument(ARCHSEARCH_DATA.presets.ppu15,{},false);}catch(e){message(e.message);}})();
