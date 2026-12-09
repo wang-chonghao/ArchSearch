@@ -78,3 +78,24 @@ test('NPU partitions place AIC between AIV peers without changing connections',(
   assert.equal(p['core0.aiv1.UB'].y,p['core0.aic.L1'].y);
   assert.equal(JSON.stringify(d),before);
 });
+
+test('L0C transfers terminate on UB side ports in separate left and right corridors',()=>{
+  const d=presets.npu950dt_9582,view=context.ARCHSEARCH_DATA.presentation;
+  const p=context.ArchSearchLayout.partitions(d,'core0',view.inlineGroupTemplates,view.inlineGroupOrder).positions;
+  const c=p['core0.aic.L0C'];
+  for(const [id,left] of [['core0.aiv0.UB',true],['core0.aiv1.UB',false]]){
+    const ub=p[id],r=context.ArchSearchLayout.route('core0.aic.L0C',id,p,Object.keys(p),[],1225);
+    assert.equal(r.forward,false);
+    assert.deepEqual(Array.from(r.points[0]),[ub.x+(left?180:0),ub.y+63]);
+    assert.deepEqual(Array.from(r.points.at(-1)),[c.x+(left?0:180),c.y+63]);
+    const lane=r.points[1][0];
+    assert(left?lane>ub.x+180&&lane<c.x:lane<ub.x&&lane>c.x+180);
+    assert.equal(r.points.length,4);
+    for(let j=1;j<r.points.length;j++)for(const [other,box] of Object.entries(p)){
+      if(other===id||other==='core0.aic.L0C')continue;
+      const a=r.points[j-1],b=r.points[j];
+      const hit=a[0]===b[0]?a[0]>box.x&&a[0]<box.x+180&&Math.max(a[1],b[1])>box.y&&Math.min(a[1],b[1])<box.y+86:a[1]>box.y&&a[1]<box.y+86&&Math.max(a[0],b[0])>box.x&&Math.min(a[0],b[0])<box.x+180;
+      assert(!hit,other);
+    }
+  }
+});

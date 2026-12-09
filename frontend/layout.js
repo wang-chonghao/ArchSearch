@@ -21,12 +21,30 @@
         });
       });
     }
+    // Diagonal connections between columns use facing side ports. Search the
+    // free corridor between cards before falling back to top/bottom routing;
+    // this keeps result-to-peer transfers distinct from vertical compute paths.
+    let sideRoute;
+    if(Math.abs(start.x-end.x)>180&&end.y-start.y>=86){
+      const right=end.x>start.x;
+      const sx=start.x+(right?180:0),ex=end.x+(right?0:180);
+      const low=Math.min(sx,ex),high=Math.max(sx,ex);
+      const lanes=[sx+(right?24:-24),(sx+ex)/2,ex+(right?-24:24),
+        ...visible.flatMap(id=>[positions[id].x-18,positions[id].x+198])];
+      for(const x of lanes){
+        if(x<=low+8||x>=high-8)continue;
+        const candidate=[[sx,start.y+63],[x,start.y+63],[x,end.y+63],[ex,end.y+63]];
+        if(clearRoute(candidate)){sideRoute=candidate;break;}
+      }
+    }
     if(Math.abs(start.y-end.y)<86){
       // Same-row neighbors use facing side ports, never bottom-to-top loops.
       const left=start.x<=end.x?start:end,right=start.x<=end.x?end:start;
       const blocked=visible.some(id=>id!==a&&id!==b&&positions[id].x>left.x&&positions[id].x<right.x&&Math.abs(positions[id].y-left.y)<86);
       points=blocked?[[left.x+90,left.y],[left.x+90,Math.min(left.y,right.y)-20],[right.x+90,Math.min(left.y,right.y)-20],[right.x+90,right.y]]:[[left.x+180,left.y+43],[right.x,left.y+43],[right.x,right.y+43]];
       if(start!==left)points.reverse();
+    }else if(sideRoute){
+      points=sideRoute;
     }else if(clearRoute(shortRoute)){
       // Use a shortest Manhattan path whenever the intervening space is free.
       // Being a shared-store endpoint alone does not justify a perimeter detour.
