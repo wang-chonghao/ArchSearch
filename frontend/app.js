@@ -9,12 +9,12 @@ let doc, positions={}, scope=null, selection=null, catalog={}, history=[], futur
 function element(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e; }
 function message(text, ok=false){$('messages').textContent=text;$('validity').textContent=ok?'✓ 浏览器基础检查通过':'待检查';}
 const draftKey='archsearch.editor.draft.v1';
-let saveTimer;
-function saveDraft(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(draftKey,JSON.stringify({schema:'archsearch.editor.v1',architecture:doc,layout:positions}));$('draftStatus').textContent='草稿已保存在此浏览器';}catch(e){$('draftStatus').textContent='草稿保存失败，请下载项目备份';}},250);}
+let saveTimer, draftWritesAllowed=false;
+function saveDraft(){draftWritesAllowed=true;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem(draftKey,JSON.stringify({schema:'archsearch.editor.v1',architecture:doc,layout:positions}));$('draftStatus').textContent='草稿已保存在此浏览器';}catch(e){$('draftStatus').textContent='草稿保存失败，请下载项目备份';}},250);}
 function check(raw){return ArchSearchChecks.validate(raw,catalog);}
-function snapshot(){return clone({doc,positions,scope,selection});}
+function snapshot(){return clone({doc,positions,scope,selection,manual:[...manualScopes]});}
 function checkpoint(){history.push(snapshot());if(history.length>60)history.shift();future=[];}
-function restore(state){({doc,positions,scope,selection}=clone(state));render();saveDraft();message('已恢复编辑状态，请重新检查。');}
+function restore(state){({doc,positions,scope,selection}=clone(state));manualScopes.clear();for(const key of state.manual||[])manualScopes.add(key);render();saveDraft();message('已恢复编辑状态，请重新检查。');}
 function changed(){render();saveDraft();message('修改尚未检查。下载后请用本地 ArchSearch 完整校验、生成实例。');}
 function freshId(prefix){let n=0;const used=new Set([...doc.components.map(c=>c.id),...Object.keys(doc.groups||{}),...(doc.shared_bandwidth||[]).map(p=>p.id)]);while(used.has(prefix+n))n++;return prefix+n;}
 function components(){return new Map(doc.components.map(c=>[c.id,c]));}
@@ -105,8 +105,22 @@ function addComponent(type){
   doc.components.push(c);appendMember(c.id);if(type==='compute')doc.compute_access[c.id]=[];selection={kind:'component',id:c.id};changed();
 }
 function svg(tag,attrs,text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
-function draw(){
-  $('edges').replaceChildren();$('nodes').replaceChildren();const cs=components(),own=owners();const visible=members().filter(id=>groups()[id]||cs.get(id)?.type!=='interconnect');
+let drawVersion=0;
+const elkCache=new Map(), manualScopes=new Set();
+const layoutWorker=new Worker(new URL('./layout-worker.js',import.meta.url),{type:'module'});
+let layoutRequest=0;
+const pendingLayouts=new Map();
+layoutWorker.onmessage=({data})=>{
+  const pending=pendingLayouts.get(data.id);if(!pending)return;
+  pendingLayouts.delete(data.id);
+  data.error?pending.reject(Error(data.error)):pending.resolve(data.result);
+};
+layoutWorker.onerror=event=>{for(const pending of pendingLayouts.values())pending.reject(Error(event.message||'布局线程不可用'));pendingLayouts.clear();};
+function requestLayout(input){return new Promise((resolve,reject)=>{const id=++layoutRequest;pendingLayouts.set(id,{resolve,reject});layoutWorker.postMessage({id,...input});});}
+async function draw(){
+  const version=++drawVersion;
+  $('canvas').setAttribute('aria-busy','true');
+  const cs=components(),own=owners();const visible=members().filter(id=>groups()[id]||cs.get(id)?.type!=='interconnect');
   const visibleSet=new Set(visible);
   function resolveReference(ref){
     const seen=new Set();
@@ -193,18 +207,45 @@ function draw(){
     ids.forEach((id,i)=>{const row=Math.floor(i/columns),rowSize=Math.min(columns,ids.length-row*columns);pos[id]??={x:(layoutWidth-rowSize*230)/2+25+(i%columns)*230,y:layerY+row*145};});
     layerY+=Math.ceil(ids.length/columns)*145+25;
   }
-  const width=Math.max(650,layoutWidth,partitioned.regions.length?partitioned.width:0,...visible.map(id=>pos[id].x+230)),height=Math.max(460,...visible.map(id=>pos[id].y+120));
-  $('canvas').setAttribute('viewBox',`0 0 ${width} ${height}`);
-  $('canvas').style.aspectRatio=`${width} / ${height}`;
+  let computed;
+  const scopeKey=scope||'$root';
+  const layoutKey=JSON.stringify([doc,scope,$('showAccess').checked]);
+  try{
+    const fixed=manualScopes.has(scopeKey)||partitioned.regions.length>0||visible.length>16;
+    const key=layoutKey+(fixed?JSON.stringify(visible.map(id=>pos[id])):'');
+    if(!elkCache.has(key)){
+      if(elkCache.size>20)elkCache.clear();
+      const seed=structuredClone(pos),list=[...bundles.values()];
+      elkCache.set(key,requestLayout({fixed,visible,bundles:list,positions:seed}));
+    }
+    computed=await elkCache.get(key);
+    if(version!==drawVersion)return;
+    Object.assign(pos,computed.positions);
+    $('layoutStatus').textContent=(manualScopes.has(scopeKey)?'手动位置':fixed?'约束布局':'ELK 布局')+' · libavoid 避障布线';
+    if(draftWritesAllowed)saveDraft();
+  }catch(error){
+    elkCache.clear();
+    if(version!==drawVersion)return;
+    $('layoutStatus').textContent='布线失败 · 临时布局';
+    message('自动布线失败：'+error.message+'。可点击自动排版重试。');
+  }
+  $('edges').replaceChildren();$('nodes').replaceChildren();
+  const width=Math.max(computed?.width||0,650,layoutWidth,partitioned.regions.length?partitioned.width:0,...visible.map(id=>pos[id].x+230)),height=Math.max(computed?.height||0,460,...visible.map(id=>pos[id].y+120));
+  const routePoints=computed?.routes.flatMap(r=>r.points)||[];
+  const minX=Math.min(0,...routePoints.map(p=>p[0]-20)),minY=Math.min(0,...routePoints.map(p=>p[1]-20));
+  const maxX=Math.max(width,...routePoints.map(p=>p[0]+20)),maxY=Math.max(height,...routePoints.map(p=>p[1]+20));
+  $('canvas').setAttribute('viewBox',`${minX} ${minY} ${maxX-minX} ${maxY-minY}`);
+  $('canvas').style.aspectRatio=`${maxX-minX} / ${maxY-minY}`;
   for(const region of partitioned.regions){
     const ps=region.members.map(id=>pos[id]);
     const x=Math.min(...ps.map(p=>p.x))-18,y=Math.min(...ps.map(p=>p.y))-38;
     const w=Math.max(...ps.map(p=>p.x+180))-x+18,h=Math.max(...ps.map(p=>p.y+86))-y+20;
     $('edges').append(svg('rect',{x,y,width:w,height:h,rx:12,class:'component-region',fill:'#edf3fa','fill-opacity':.55,stroke:'#b5c6d9','stroke-dasharray':'5 4','pointer-events':'none'}),svg('text',{x:x+14,y:y+23,class:'region-label',fill:'#536e88','font-size':13,'font-weight':600,'pointer-events':'none'},region.label));
   }
+  let routeIndex=0;
   for(const bundle of bundles.values()){
-    const {a,b,links,directions,access}=bundle,start=pos[a],end=pos[b];
-    const routeInfo=ArchSearchLayout.route(a,b,pos,visible,roots,width);
+    const {a,b,links,directions,access}=bundle;
+    const routeInfo=computed?.routes[routeIndex++]||ArchSearchLayout.route(a,b,pos,visible,roots,width);
     const {route,label,forward}=routeInfo;
     const path=svg('path',{d:route,class:'edge'+(access?' access':'')});
     // Arrow direction follows actual src/dst, independent of layout direction.
@@ -215,15 +256,21 @@ function draw(){
     path.append(svg('title',{},access?'计算访问（点击查看读写关系）':links.join('\n')));
     const open=()=>{if(access){selection={kind:'access',id:`${a} ↔ ${b}`,records:links.map(id=>accessRecords.get(id))};render();revealInspector();}else if(links.length===1)pick('component',links[0]);else{selection={kind:'bundle',id:`${a} ↔ ${b}`,links};render();revealInspector();}};
     const hit=svg('path',{d:route,fill:'none',stroke:'transparent','stroke-width':14,'pointer-events':'stroke',class:'edge-hit'});
-    hit.onclick=open;path.onclick=open;$('edges').append(hit,path);
+    const focus=()=>{path.classList.add('highlight');for(const node of $('nodes').children)node.classList.toggle('dimmed',![a,b].includes(node.dataset.id));};
+    const blur=()=>{path.classList.remove('highlight');for(const node of $('nodes').children)node.classList.remove('dimmed');};
+    hit.onpointerenter=focus;hit.onpointerleave=blur;path.onpointerenter=focus;path.onpointerleave=blur;
+    // A background stroke makes crossings read as crossings, not junctions.
+    const halo=svg('path',{d:route,class:'edge-halo','pointer-events':'none'});
+    hit.onclick=open;path.onclick=open;$('edges').append(halo,hit,path);
     if(links.length>1){const badge=svg('text',{x:label.x,y:label.y,class:'edge-count','text-anchor':'middle'},`×${links.length}`);badge.onclick=open;badge.append(svg('title',{},'点击选择具体连接'));$('edges').append(badge);}
   }
-  for(const id of visible){const g=groups()[id],c=cs.get(id),type=g?'group':c.type,p=pos[id];const e=svg('g',{class:'node'+(selection?.id===id?' selected':''),transform:`translate(${p.x},${p.y})`,'data-id':id});e.append(svg('rect',{width:180,height:86,rx:11}),svg('rect',{x:12,y:14,width:7,height:17,rx:3,style:`fill:${colors[type]};stroke:none`}),svg('text',{x:27,y:28,class:'label'},id.length>21?id.slice(-21):id),svg('text',{x:15,y:57,class:'sub'},g?`${g.template} · ${g.members.length} 个成员`:labels[type]),svg('circle',{cx:0,cy:43,r:4,fill:'#7990a5'}),svg('circle',{cx:180,cy:43,r:4,fill:'#7990a5'}));e.append(svg('title',{},id));
+  for(const id of visible){const g=groups()[id],c=cs.get(id),type=g?'group':c.type,p=pos[id];const e=svg('g',{class:'node'+(selection?.id===id?' selected':''),transform:`translate(${p.x},${p.y})`,'data-id':id});e.append(svg('rect',{width:180,height:86,rx:11}),svg('rect',{x:12,y:14,width:7,height:17,rx:3,style:`fill:${colors[type]};stroke:none`}),svg('text',{x:27,y:28,class:'label'},id.length>21?id.slice(-21):id),svg('text',{x:15,y:57,class:'sub'},g?`${g.template} · ${g.members.length} 个成员`:labels[type]));e.append(svg('title',{},id));
     e.onpointerdown=event=>{if(event.button!==0)return;const pt=canvasPoint(event);dragging={id,node:e,start:pt,origin:{...p},saved:false};e.setPointerCapture(event.pointerId);};
     e.onpointermove=event=>{if(!dragging||dragging.node!==e)return;const pt=canvasPoint(event);if(Math.hypot(pt.x-dragging.start.x,pt.y-dragging.start.y)>3){if(!dragging.saved){checkpoint();dragging.saved=true;}p.x=Math.max(10,dragging.origin.x+pt.x-dragging.start.x);p.y=Math.max(10,dragging.origin.y+pt.y-dragging.start.y);e.setAttribute('transform',`translate(${p.x},${p.y})`);}};
-    e.onpointerup=()=>{const moved=dragging?.saved;dragging=null;if(moved){render();saveDraft();}else{const now=performance.now();if(g&&lastClick.id===id&&now-lastClick.time<400){lastClick={id:null,time:0};setScope(id);}else{lastClick={id,time:now};pick(g?'group':'component',id);}}};e.ondblclick=()=>{if(g)setScope(id);};$('nodes').append(e);
+    e.onpointerup=()=>{const moved=dragging?.saved;dragging=null;if(moved){manualScopes.add(scopeKey);render();saveDraft();}else{const now=performance.now();if(g&&lastClick.id===id&&now-lastClick.time<400){lastClick={id:null,time:0};setScope(id);}else{lastClick={id,time:now};pick(g?'group':'component',id);}}};e.ondblclick=()=>{if(g)setScope(id);};$('nodes').append(e);
   }
   $('empty').hidden=!!visible.length;
+  $('canvas').setAttribute('aria-busy','false');
 }
 function canvasPoint(event){return new DOMPoint(event.clientX,event.clientY).matrixTransform($('canvas').getScreenCTM().inverse());}
 function render(){
@@ -239,7 +286,7 @@ function render(){
   $('showAccess').checked=accessVisibility.get(scope||'$root')??members().some(id=>components().get(id)?.type==='compute');
   draw();renderInspector();
 }
-async function loadDocument(raw,layout={},persist=true){const next=check(raw),nextLayout=ArchSearchChecks.layout(layout);if(doc)checkpoint();doc=next;positions=nextLayout;accessVisibility.clear();scope=null;selection=null;render();if(persist)saveDraft();message('浏览器基础检查通过。此检查不替代本地 Python 的完整架构校验。',true);}
+async function loadDocument(raw,layout={},persist=true){const next=check(raw),nextLayout=ArchSearchChecks.layout(layout);if(doc)checkpoint();doc=next;positions=nextLayout;draftWritesAllowed=persist;elkCache.clear();manualScopes.clear();for(const key of Object.keys(nextLayout))manualScopes.add(key);accessVisibility.clear();scope=null;selection=null;render();if(persist)saveDraft();message('浏览器基础检查通过。此检查不替代本地 Python 的完整架构校验。',true);}
 function download(name,value){const a=element('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function wire(id,fn){$(id).onclick=()=>Promise.resolve().then(fn).catch(e=>message(e.message));}
 wire('load',async()=>{if(doc&&!confirm('打开示例会替换当前画布，可通过撤销恢复。继续？'))return;await loadDocument(ARCHSEARCH_DATA.presets[$('preset').value]);});
@@ -252,7 +299,7 @@ wire('draftDownload',()=>{const saved=localStorage.getItem(draftKey);if(!saved)t
 wire('export',()=>download(doc.id+'-project.json',{schema:'archsearch.editor.v1',architecture:doc,layout:positions}));wire('dsl',exportArchitecture);
 wire('import',()=>$('file').click());$('file').onchange=async()=>{try{const file=$('file').files[0];if(!file)return;if(file.size>8*1024*1024)throw Error('导入文件不能超过 8 MiB');const raw=JSON.parse(await file.text());await loadDocument(raw.schema==='archsearch.editor.v1'?raw.architecture:raw,raw.schema==='archsearch.editor.v1'?raw.layout:{});}catch(e){message(e.message);}finally{$('file').value='';}};
 wire('applyRaw',()=>loadDocument(JSON.parse($('raw').value),positions));
-wire('up',()=>setScope(groups()[scope]?.parent||null));wire('layout',()=>{checkpoint();delete positions[scope||'$root'];render();saveDraft();});
+wire('up',()=>setScope(groups()[scope]?.parent||null));wire('layout',()=>{checkpoint();delete positions[scope||'$root'];manualScopes.delete(scope||'$root');elkCache.clear();render();saveDraft();});
 wire('group',()=>{checkpoint();const id=freshId('group');doc.groups??={};doc.groups[id]={template:'Group',parent:scope,members:[]};appendMember(id);selection={kind:'group',id};changed();});
 wire('addPool',()=>{const links=doc.components.filter(c=>c.type==='interconnect');if(!links.length)throw Error('请先创建连线。');checkpoint();doc.shared_bandwidth??=[];const id=freshId('pool');doc.shared_bandwidth.push({id,links:[links[0].id],bandwidth:clone(catalog.interconnect.defaults.bandwidth)});selection={kind:'pool',id};changed();});
 $('search').oninput=()=>render();

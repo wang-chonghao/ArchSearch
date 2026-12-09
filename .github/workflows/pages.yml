@@ -22,9 +22,9 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -B scripts/build_frontend_assets.py
-      - run: node --test tests/frontend/static.test.cjs
+      - run: node --test tests/frontend/*.test.cjs
       - uses: actions/configure-pages@v5
-      - run: mkdir -p dist && cp frontend/index.html frontend/style.css frontend/app.js frontend/checks.js frontend/data.js frontend/layout.js dist/
+      - run: mkdir -p dist && cp frontend/index.html frontend/style.css frontend/app.js frontend/checks.js frontend/data.js frontend/layout.js frontend/elk-layout.js frontend/routing.js frontend/layout-worker.js dist/ && cp -r frontend/vendor dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
