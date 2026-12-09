@@ -6,3 +6,24 @@ test('invalid references and values are rejected',()=>{for(const mutate of [d=>d
 test('template imports are explicitly redirected to local generation',()=>assert.throws(()=>check({schema:'archsearch.archdsl.v1'}),/本地/));
 test('layout validation rejects invalid coordinates and prototype keys',()=>{assert.throws(()=>context.ArchSearchChecks.layout({root:{x:{x:Infinity,y:0}}}));assert.throws(()=>context.ArchSearchChecks.layout(JSON.parse('{"__proto__":{}}')));});
 test('static editor uses relative scripts and no backend fetch',()=>{const html=fs.readFileSync(path.join(root,'frontend/index.html'),'utf8');const js=fs.readFileSync(path.join(root,'frontend/app.js'),'utf8');assert(!/\bfetch\s*\(|\/api\//.test(js));assert(!/(src|href)="\//.test(html));for(const file of ['data.js','checks.js','app.js','style.css'])assert(html.includes('./'+file));assert(js.includes('localStorage.setItem'));});
+
+vm.runInContext(fs.readFileSync(path.join(root,'frontend/layout.js'),'utf8'),context);
+test('same-row routing uses side ports and retains semantic direction',()=>{
+  const pos={a:{x:50,y:35},b:{x:280,y:35}};
+  const route=context.ArchSearchLayout.route('b','a',pos,Object.keys(pos),[],650);
+  assert.equal(route.forward,false);
+  assert.deepEqual(Array.from(route.points[0]),[230,78]);
+  assert.deepEqual(Array.from(route.points.at(-1)),[280,78]);
+});
+test('shared stores use distinct rails and do not cross intervening cards',()=>{
+  const pos={gm:{x:295,y:35},l2:{x:525,y:35}};
+  for(let i=0;i<32;i++)pos['cluster'+i]={x:65+(i%4)*230,y:205+Math.floor(i/4)*145};
+  const intersect=(a,b,r)=>a[0]===b[0]?a[0]>r.x&&a[0]<r.x+180&&Math.max(a[1],b[1])>r.y&&Math.min(a[1],b[1])<r.y+86:a[1]>r.y&&a[1]<r.y+86&&Math.max(a[0],b[0])>r.x&&Math.min(a[0],b[0])<r.x+180;
+  for(const source of ['gm','l2'])for(let i=0;i<32;i++){
+    const target='cluster'+i,route=context.ArchSearchLayout.route(source,target,pos,Object.keys(pos),['gm','l2'],1000);
+    assert.equal(route.points[2][0],source==='gm'?18:982);
+    for(let j=1;j<route.points.length;j++)for(const [id,r] of Object.entries(pos)){
+      if(id!==source&&id!==target)assert(!intersect(route.points[j-1],route.points[j],r),`${source}->${target} crosses ${id}`);
+    }
+  }
+});

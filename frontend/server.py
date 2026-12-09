@@ -97,11 +97,11 @@ class Handler(BaseHTTPRequestHandler):
                     {"ppu15":"ArchDSL/ppu15.json", "synthetic":"architectures/synthetic.json", "npu950dt_9582":"ArchDSL/NPU950DT_9582.json"}[self.path.rsplit("/",1)[-1]]
                 )
                 self.reply(200, validate(json.loads(source.read_text(encoding="utf-8"))))
-            elif self.path in ("/", "/app.js", "/style.css", "/checks.js", "/data.js"):
+            elif self.path in ("/", "/app.js", "/style.css", "/checks.js", "/data.js", "/layout.js"):
                 name = "index.html" if self.path == "/" else self.path[1:]
                 payload = (Path(__file__).parent / name).read_bytes()
                 self.send_response(200)
-                mime = {"index.html": "text/html", "app.js": "text/javascript", "style.css": "text/css", "checks.js": "text/javascript", "data.js": "text/javascript"}[name]
+                mime = {"index.html": "text/html", "app.js": "text/javascript", "style.css": "text/css", "checks.js": "text/javascript", "data.js": "text/javascript", "layout.js": "text/javascript"}[name]
                 self.send_header("Content-Type", mime + "; charset=utf-8")
                 self.send_header("Content-Length", str(len(payload)))
                 self.send_header("Cache-Control", "no-store")

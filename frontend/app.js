@@ -137,14 +137,48 @@ function draw(){
   const neighbors=new Map(visible.map(id=>[id,new Set()]));
   for(const b of bundles.values()){neighbors.get(b.a).add(b.b);neighbors.get(b.b).add(b.a);}
   const ranks=new Map(),queue=[];
-  let roots=visible.filter(id=>cs.get(id)?.type==='memory');
+  // Find shared-store routing origins separately from their display levels.
+  // Effective miss-service paths may bypass a cache in the performance graph.
+  const overview=visible.some(id=>groups()[id])&&!visible.some(id=>cs.get(id)?.type==='compute');
+  let roots=visible.filter(id=>cs.get(id)?.type==='memory'||(overview&&['cache','buffer_cache'].includes(cs.get(id)?.type)));
+
   if(!roots.length){const stores=visible.filter(id=>['cache','buffer_cache','buffer','register'].includes(cs.get(id)?.type));
-    if(visible.some(id=>cs.get(id)?.type==='compute'))roots=stores.filter(id=>cs.get(id)?.type!=='register');
+    if(visible.some(id=>cs.get(id)?.type==='compute')){
+      // Start at upstream stores; accumulator/output stores must not become
+      // additional roots. Compute access remains a separate, directed overlay.
+      const outputs=new Set([...accessRecords.values()].filter(r=>r.write).map(r=>endpointOwner(r.storage)));
+      const incoming=new Set();
+      for(const c of doc.components)if(c.type==='interconnect'){
+        const a=endpointOwner(c.src),b=endpointOwner(c.dst);
+        if(a&&b&&a!==b&&!outputs.has(a))incoming.add(b);
+      }
+      roots=stores.filter(id=>!incoming.has(id)&&!outputs.has(id)&&cs.get(id)?.type!=='register');
+    }
     if(!roots.length&&stores.length)roots=[stores.sort((a,b)=>neighbors.get(b).size-neighbors.get(a).size)[0]];}
   function walk(root,rank){ranks.set(root,rank);queue.push(root);while(queue.length){const a=queue.shift();for(const b of neighbors.get(a))if(!ranks.has(b)){ranks.set(b,ranks.get(a)+1);queue.push(b);}}}
   for(const id of roots){ranks.set(id,0);queue.push(id);}
   while(queue.length){const a=queue.shift();for(const b of neighbors.get(a))if(!ranks.has(b)){ranks.set(b,ranks.get(a)+1);queue.push(b);}}
   for(const id of visible)if(!ranks.has(id))walk(id,0);
+  if(overview){
+    const memories=visible.filter(id=>cs.get(id)?.type==='memory');
+    const caches=visible.filter(id=>['cache','buffer_cache'].includes(cs.get(id)?.type));
+    if(memories.length&&caches.length){
+      for(const id of visible){
+        if(memories.includes(id))ranks.set(id,0);
+        else if(caches.includes(id))ranks.set(id,1);
+        else ranks.set(id,Math.max(2,ranks.get(id)+1));
+      }
+    }
+  }
+  // Place a distinct result store after its compute unit. A shared register/UB
+  // used for all operands remains beside its compute unit rather than creating
+  // a fictitious additional stage.
+  for(const unit of visible.filter(id=>cs.get(id)?.type==='compute')){
+    const records=[...accessRecords.values()].filter(r=>endpointOwner(r.unit)===unit);
+    const writes=new Set(records.filter(r=>r.write).map(r=>endpointOwner(r.storage)));
+    const hasSeparateInput=records.some(r=>r.read&&!writes.has(endpointOwner(r.storage)));
+    if(hasSeparateInput)for(const id of writes)if(id&&id!==unit)ranks.set(id,Math.max(ranks.get(id),ranks.get(unit)+1));
+  }
   const layers=new Map();for(const id of visible){const rank=ranks.get(id);if(!layers.has(rank))layers.set(rank,[]);layers.get(rank).push(id);}
   const columns=Math.min(4,Math.max(1,...[...layers.values()].map(ids=>ids.length)));
   const layoutWidth=columns*230+80;
@@ -159,21 +193,19 @@ function draw(){
   $('canvas').style.aspectRatio=`${width} / ${height}`;
   for(const bundle of bundles.values()){
     const {a,b,links,directions,access}=bundle,start=pos[a],end=pos[b];
-    const downward=end.y>=start.y;
-    const upper=downward?start:end,lower=downward?end:start;
-    const x1=upper.x+90,y1=upper.y+86,x2=lower.x+90,y2=lower.y;
-    const lane=y2-28;
-    // Route long branches outside intervening rows, not through their components.
-    const longBranch=y2-y1>120;
-    const route=longBranch?`M${x1},${y1} V${y1+22} H${width-25} V${lane} H${x2} V${y2}`:`M${x1},${y1} V${lane} H${x2} V${y2}`;
+    const routeInfo=ArchSearchLayout.route(a,b,pos,visible,roots,width);
+    const {route,label,forward}=routeInfo;
     const path=svg('path',{d:route,class:'edge'+(access?' access':'')});
-    if(directions.has(downward?'forward':'reverse'))path.setAttribute('marker-end','url(#arrow)');
-    if(directions.has(downward?'reverse':'forward'))path.setAttribute('marker-start','url(#arrow)');
+    // Arrow direction follows actual src/dst, independent of layout direction.
+    if(directions.has(forward?'forward':'reverse'))path.setAttribute('marker-end','url(#arrow)');
+    if(directions.has(forward?'reverse':'forward'))path.setAttribute('marker-start','url(#arrow)');
+    const rootIndex=roots.indexOf(routeInfo.source);
+    if(rootIndex>=0&&roots.length>1)path.style.stroke=['#4389a9','#ba8640','#7e72b3','#459b81'][rootIndex%4];
     path.append(svg('title',{},access?'计算访问（点击查看读写关系）':links.join('\n')));
     const open=()=>{if(access){selection={kind:'access',id:`${a} ↔ ${b}`,records:links.map(id=>accessRecords.get(id))};render();revealInspector();}else if(links.length===1)pick('component',links[0]);else{selection={kind:'bundle',id:`${a} ↔ ${b}`,links};render();revealInspector();}};
     const hit=svg('path',{d:route,fill:'none',stroke:'transparent','stroke-width':14,'pointer-events':'stroke',class:'edge-hit'});
     hit.onclick=open;path.onclick=open;$('edges').append(hit,path);
-    if(links.length>1){const badge=svg('text',{x:x2+20,y:y2-9,class:'edge-count','text-anchor':'middle'},`×${links.length}`);badge.onclick=open;badge.append(svg('title',{},'点击选择具体连接'));$('edges').append(badge);}
+    if(links.length>1){const badge=svg('text',{x:label.x,y:label.y,class:'edge-count','text-anchor':'middle'},`×${links.length}`);badge.onclick=open;badge.append(svg('title',{},'点击选择具体连接'));$('edges').append(badge);}
   }
   for(const id of visible){const g=groups()[id],c=cs.get(id),type=g?'group':c.type,p=pos[id];const e=svg('g',{class:'node'+(selection?.id===id?' selected':''),transform:`translate(${p.x},${p.y})`,'data-id':id});e.append(svg('rect',{width:180,height:86,rx:11}),svg('rect',{x:12,y:14,width:7,height:17,rx:3,style:`fill:${colors[type]};stroke:none`}),svg('text',{x:27,y:28,class:'label'},id.length>21?id.slice(-21):id),svg('text',{x:15,y:57,class:'sub'},g?`${g.template} · ${g.members.length} 个成员`:labels[type]),svg('circle',{cx:0,cy:43,r:4,fill:'#7990a5'}),svg('circle',{cx:180,cy:43,r:4,fill:'#7990a5'}));e.append(svg('title',{},id));
     e.onpointerdown=event=>{if(event.button!==0)return;const pt=canvasPoint(event);dragging={id,node:e,start:pt,origin:{...p},saved:false};e.setPointerCapture(event.pointerId);};
