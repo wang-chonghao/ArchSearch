@@ -66,3 +66,15 @@ test('inline peer stores align while AIC flow stays inside its partition',()=>{
   assert.equal(JSON.stringify(d),before);
   assert.equal(context.ArchSearchLayout.partitions(presets.ppu15,'ce0.cu0',inline).regions.length,0);
 });
+
+test('NPU partitions place AIC between AIV peers without changing connections',()=>{
+  const d=presets.npu950dt_9582,before=JSON.stringify(d),presentation=context.ARCHSEARCH_DATA.presentation;
+  const layout=context.ArchSearchLayout.partitions(d,'core0',presentation.inlineGroupTemplates,presentation.inlineGroupOrder);
+  assert.deepEqual(Array.from(layout.regions,r=>r.id),['core0.aiv0','core0.aic','core0.aiv1']);
+  const p=layout.positions;
+  assert(p['core0.aiv0.UB'].x<p['core0.aic.L1'].x);
+  assert(p['core0.aic.L1'].x<p['core0.aiv1.UB'].x);
+  assert.equal(p['core0.aiv0.UB'].y,p['core0.aic.L1'].y);
+  assert.equal(p['core0.aiv1.UB'].y,p['core0.aic.L1'].y);
+  assert.equal(JSON.stringify(d),before);
+});

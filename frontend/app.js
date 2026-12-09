@@ -186,7 +186,7 @@ function draw(){
   const columns=Math.min(4,Math.max(1,...[...layers.values()].map(ids=>ids.length)));
   const layoutWidth=columns*230+80;
   const pos=positions[scope||'$root']??={};let layerY=35;
-  const partitioned=ArchSearchLayout.partitions(doc,scope,inlineTemplates());
+  const partitioned=ArchSearchLayout.partitions(doc,scope,inlineTemplates(),ARCHSEARCH_DATA.presentation?.inlineGroupOrder);
   for(const [id,p] of Object.entries(partitioned.positions))pos[id]??=p;
   for(const [rank,ids] of [...layers].sort((a,b)=>a[0]-b[0])){
     ids.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));

@@ -63,11 +63,18 @@
   }
   // Inline peer groups receive independent flow layouts. Cross-group transfer
   // edges do not assign a hierarchy between their local stores.
-  function partitions(document,scope,inlineTemplates=[]){
+  function partitions(document,scope,inlineTemplates=[],groupOrder={}){
     const gs=document.groups||{},cs=new Map(document.components.map(c=>[c.id,c]));
     const result=[],positions={},inline=new Set(inlineTemplates);let offset=45;
     function resolve(ref){const seen=new Set();while(document.port_aliases?.[ref]&&!seen.has(ref)){seen.add(ref);ref=document.port_aliases[ref];}return ref.split(':')[0];}
-    for(const gid of gs[scope]?.members||[]){
+    // Presentation order is configurable independently of architecture IDs and
+    // membership. Repeated template names consume successive peer instances.
+    const remaining=[...(gs[scope]?.members||[])],ordered=[];
+    for(const template of groupOrder[gs[scope]?.template]||[]){
+      const index=remaining.findIndex(id=>gs[id]?.template===template);
+      if(index>=0)ordered.push(...remaining.splice(index,1));
+    }
+    for(const gid of [...ordered,...remaining]){
       const g=gs[gid];if(!g||!inline.has(g.template))continue;
       const ids=members(document,gid,inlineTemplates).filter(id=>cs.get(id)?.type!=='interconnect'&&!gs[id]);
       if(!ids.length)continue;
