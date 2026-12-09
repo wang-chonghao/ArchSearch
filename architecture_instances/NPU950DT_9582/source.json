@@ -1,0 +1,4242 @@
+{
+  "schema": "archsearch.archdsl.v1",
+  "id": "NPU950DT_9582",
+  "description": "TileSim 950DT_9582 exploration profile: 32 AIC + 64 AIV. Link rates: 64 KiB/core reference; borrowed/extrapolated data, not a fully calibrated physical NoC. See docs/npu950dt-9582.md.",
+  "templates": {
+    "L1": {
+      "type": "buffer",
+      "capacity_bytes": 524288,
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
+      }
+    },
+    "UB": {
+      "type": "buffer",
+      "capacity_bytes": 253952,
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
+      }
+    },
+    "L0A": {
+      "type": "buffer",
+      "capacity_bytes": 65536,
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
+      }
+    },
+    "L0B": {
+      "type": "buffer",
+      "capacity_bytes": 65536,
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
+      }
+    },
+    "L0C": {
+      "type": "buffer",
+      "capacity_bytes": 262144,
+      "bandwidth": {
+        "read": 7783458363883.8545,
+        "write": 7783458363883.8545,
+        "shared": true,
+        "total": 7783458363883.8545
+      }
+    },
+    "GM": {
+      "type": "memory",
+      "capacity_bytes": 103079215104,
+      "bandwidth": {
+        "read": 130189359519108.34,
+        "write": 130189359519108.34,
+        "shared": true,
+        "total": 130189359519108.34
+      }
+    },
+    "L2": {
+      "type": "cache",
+      "capacity_bytes": 134217728,
+      "bandwidth": {
+        "read": 130189359519108.34,
+        "write": 130189359519108.34,
+        "shared": true,
+        "total": 130189359519108.34
+      },
+      "hit_policy": "writethrough_hit",
+      "miss_policy": "writethrough_miss",
+      "replacement_policy": "always_miss"
+    },
+    "Cube": {
+      "type": "compute",
+      "operations": {
+        "matmul.fp8": {
+          "rate": 27033600000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.fp16": {
+          "rate": 13516800000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.bf16": {
+          "rate": 13516800000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.int8": {
+          "rate": 27033600000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.fp32": {
+          "rate": 844800000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul.hf32": {
+          "rate": 6758400000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul_mx.fp4": {
+          "rate": 54067200000000.0,
+          "unit": "FLOP/s"
+        },
+        "matmul_mx.fp8": {
+          "rate": 27033600000000.0,
+          "unit": "FLOP/s"
+        }
+      }
+    },
+    "Vector": {
+      "type": "compute",
+      "operations": {
+        "sub.fp16": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        },
+        "sub.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "sqrt.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "sqrt.fp16": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.fp16": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        },
+        "mul.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "min.fp16": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        },
+        "min.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "max.fp16": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        },
+        "max.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "exp.fp16": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "exp.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "div.fp16": {
+          "rate": 26400000000.0,
+          "unit": "element_op/s"
+        },
+        "div.fp32": {
+          "rate": 26400000000.0,
+          "unit": "element_op/s"
+        },
+        "add.fp16": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        },
+        "add.fp32": {
+          "rate": 52800000000.0,
+          "unit": "element_op/s"
+        },
+        "abs.fp16": {
+          "rate": 211200000000.0,
+          "unit": "element_op/s"
+        },
+        "abs.fp32": {
+          "rate": 105600000000.0,
+          "unit": "element_op/s"
+        }
+      }
+    },
+    "AIC": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "L1",
+          "template": "L1"
+        },
+        {
+          "id": "L0A",
+          "template": "L0A"
+        },
+        {
+          "id": "L0B",
+          "template": "L0B"
+        },
+        {
+          "id": "L0C",
+          "template": "L0C"
+        },
+        {
+          "id": "cube",
+          "template": "Cube"
+        },
+        {
+          "id": "L1_to_L0A",
+          "template": "path_L1_to_L0A",
+          "attributes": {
+            "src": "L1",
+            "dst": "L0A"
+          }
+        },
+        {
+          "id": "L1_to_L0B",
+          "template": "path_L1_to_L0B",
+          "attributes": {
+            "src": "L1",
+            "dst": "L0B"
+          }
+        },
+        {
+          "id": "L0C_to_L1",
+          "template": "path_L0C_to_L1",
+          "attributes": {
+            "src": "L0C",
+            "dst": "L1"
+          }
+        }
+      ],
+      "ports": {
+        "L1": "L1:data",
+        "L0A": "L0A:data",
+        "L0B": "L0B:data",
+        "L0C": "L0C:data"
+      },
+      "compute_access": {
+        "cube:inputs": [
+          "L0A:data",
+          "L0B:data",
+          "L0C:data"
+        ],
+        "cube:outputs": [
+          "L0C:data"
+        ]
+      }
+    },
+    "path_L1_to_L0A": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 416967756906.1279,
+        "write": 416967756906.1279,
+        "shared": true,
+        "total": 416967756906.1279
+      },
+      "latency_seconds": 0
+    },
+    "path_L1_to_L0B": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 416967756906.1279,
+        "write": 416967756906.1279,
+        "shared": true,
+        "total": 416967756906.1279
+      },
+      "latency_seconds": 0
+    },
+    "path_L0C_to_L1": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 210023442053.38013,
+        "write": 210023442053.38013,
+        "shared": true,
+        "total": 210023442053.38013
+      },
+      "latency_seconds": 0
+    },
+    "AIV": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "UB",
+          "template": "UB"
+        },
+        {
+          "id": "valu",
+          "template": "Vector"
+        }
+      ],
+      "ports": {
+        "UB": "UB:data"
+      },
+      "compute_access": {
+        "valu:inputs": [
+          "UB:data"
+        ],
+        "valu:outputs": [
+          "UB:data"
+        ]
+      }
+    },
+    "path_L0C_to_UB": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 209638503702.3752,
+        "write": 209638503702.3752,
+        "shared": true,
+        "total": 209638503702.3752
+      },
+      "latency_seconds": 0
+    },
+    "path_UB_to_L1": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 210854324505.79303,
+        "write": 210854324505.79303,
+        "shared": true,
+        "total": 210854324505.79303
+      },
+      "latency_seconds": 0
+    },
+    "CVPair": {
+      "type": "group",
+      "instances": [
+        {
+          "id": "aic",
+          "template": "AIC"
+        },
+        {
+          "id": "aiv0",
+          "template": "AIV"
+        },
+        {
+          "id": "aiv1",
+          "template": "AIV"
+        },
+        {
+          "id": "fixpipe0",
+          "template": "path_L0C_to_UB",
+          "attributes": {
+            "src": "aic:L0C",
+            "dst": "aiv0:UB"
+          }
+        },
+        {
+          "id": "ub_to_l1_0",
+          "template": "path_UB_to_L1",
+          "attributes": {
+            "src": "aiv0:UB",
+            "dst": "aic:L1"
+          }
+        },
+        {
+          "id": "fixpipe1",
+          "template": "path_L0C_to_UB",
+          "attributes": {
+            "src": "aic:L0C",
+            "dst": "aiv1:UB"
+          }
+        },
+        {
+          "id": "ub_to_l1_1",
+          "template": "path_UB_to_L1",
+          "attributes": {
+            "src": "aiv1:UB",
+            "dst": "aic:L1"
+          }
+        }
+      ],
+      "ports": {},
+      "compute_access": {},
+      "shared_bandwidth": [
+        {
+          "id": "fixpipe_shared",
+          "links": [
+            "fixpipe0",
+            "fixpipe1"
+          ],
+          "bandwidth": {
+            "read": 209638503702.3752,
+            "write": 209638503702.3752,
+            "shared": true,
+            "total": 209638503702.3752
+          }
+        }
+      ]
+    },
+    "path_GM_to_L1": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 223777327132.9249,
+        "write": 223777327132.9249,
+        "shared": true,
+        "total": 223777327132.9249
+      },
+      "latency_seconds": 0
+    },
+    "path_L2_to_L1": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 164549146458.06897,
+        "write": 164549146458.06897,
+        "shared": true,
+        "total": 164549146458.06897
+      },
+      "latency_seconds": 0
+    },
+    "path_L0C_to_GM": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 500805688371.4864,
+        "write": 500805688371.4864,
+        "shared": true,
+        "total": 500805688371.4864
+      },
+      "latency_seconds": 0
+    },
+    "path_GM_to_UB": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 208080259706.8264,
+        "write": 208080259706.8264,
+        "shared": true,
+        "total": 208080259706.8264
+      },
+      "latency_seconds": 0
+    },
+    "path_L2_to_UB": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 164809427360.74225,
+        "write": 164809427360.74225,
+        "shared": true,
+        "total": 164809427360.74225
+      },
+      "latency_seconds": 0
+    },
+    "path_UB_to_GM": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 92837467591.2888,
+        "write": 92837467591.2888,
+        "shared": true,
+        "total": 92837467591.2888
+      },
+      "latency_seconds": 0
+    },
+    "path_UB_to_L2": {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 212811611537.57928,
+        "write": 212811611537.57928,
+        "shared": true,
+        "total": 212811611537.57928
+      },
+      "latency_seconds": 0
+    }
+  },
+  "instances": [
+    {
+      "id": "gm",
+      "template": "GM"
+    },
+    {
+      "id": "l2",
+      "template": "L2"
+    },
+    {
+      "id": "cluster0",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster1",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster2",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster3",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster4",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster5",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster6",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster7",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster8",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster9",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster10",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster11",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster12",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster13",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster14",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster15",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster16",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster17",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster18",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster19",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster20",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster21",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster22",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster23",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster24",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster25",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster26",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster27",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster28",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster29",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster30",
+      "template": "CVPair"
+    },
+    {
+      "id": "cluster31",
+      "template": "CVPair"
+    },
+    {
+      "id": "GM_to_L1_cluster0_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster0.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster0_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster0.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster0_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster0.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster0_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster0.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster0_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster0.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster0_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster0.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster0_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster0.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster0_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster0.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster0_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster0.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster0_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster0.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster0_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster0.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster1_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster1.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster1_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster1.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster1_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster1.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster1_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster1.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster1_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster1.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster1_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster1.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster1_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster1.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster1_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster1.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster1_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster1.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster1_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster1.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster1_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster1.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster2_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster2.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster2_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster2.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster2_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster2.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster2_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster2.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster2_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster2.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster2_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster2.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster2_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster2.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster2_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster2.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster2_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster2.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster2_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster2.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster2_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster2.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster3_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster3.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster3_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster3.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster3_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster3.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster3_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster3.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster3_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster3.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster3_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster3.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster3_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster3.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster3_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster3.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster3_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster3.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster3_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster3.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster3_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster3.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster4_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster4.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster4_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster4.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster4_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster4.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster4_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster4.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster4_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster4.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster4_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster4.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster4_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster4.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster4_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster4.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster4_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster4.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster4_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster4.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster4_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster4.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster5_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster5.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster5_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster5.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster5_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster5.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster5_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster5.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster5_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster5.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster5_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster5.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster5_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster5.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster5_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster5.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster5_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster5.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster5_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster5.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster5_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster5.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster6_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster6.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster6_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster6.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster6_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster6.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster6_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster6.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster6_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster6.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster6_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster6.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster6_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster6.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster6_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster6.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster6_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster6.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster6_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster6.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster6_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster6.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster7_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster7.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster7_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster7.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster7_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster7.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster7_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster7.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster7_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster7.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster7_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster7.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster7_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster7.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster7_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster7.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster7_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster7.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster7_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster7.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster7_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster7.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster8_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster8.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster8_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster8.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster8_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster8.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster8_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster8.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster8_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster8.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster8_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster8.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster8_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster8.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster8_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster8.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster8_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster8.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster8_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster8.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster8_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster8.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster9_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster9.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster9_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster9.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster9_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster9.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster9_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster9.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster9_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster9.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster9_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster9.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster9_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster9.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster9_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster9.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster9_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster9.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster9_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster9.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster9_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster9.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster10_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster10.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster10_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster10.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster10_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster10.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster10_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster10.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster10_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster10.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster10_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster10.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster10_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster10.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster10_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster10.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster10_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster10.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster10_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster10.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster10_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster10.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster11_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster11.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster11_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster11.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster11_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster11.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster11_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster11.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster11_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster11.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster11_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster11.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster11_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster11.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster11_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster11.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster11_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster11.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster11_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster11.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster11_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster11.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster12_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster12.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster12_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster12.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster12_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster12.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster12_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster12.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster12_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster12.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster12_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster12.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster12_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster12.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster12_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster12.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster12_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster12.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster12_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster12.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster12_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster12.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster13_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster13.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster13_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster13.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster13_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster13.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster13_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster13.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster13_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster13.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster13_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster13.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster13_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster13.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster13_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster13.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster13_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster13.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster13_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster13.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster13_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster13.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster14_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster14.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster14_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster14.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster14_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster14.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster14_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster14.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster14_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster14.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster14_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster14.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster14_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster14.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster14_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster14.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster14_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster14.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster14_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster14.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster14_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster14.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster15_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster15.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster15_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster15.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster15_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster15.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster15_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster15.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster15_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster15.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster15_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster15.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster15_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster15.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster15_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster15.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster15_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster15.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster15_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster15.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster15_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster15.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster16_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster16.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster16_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster16.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster16_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster16.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster16_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster16.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster16_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster16.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster16_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster16.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster16_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster16.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster16_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster16.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster16_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster16.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster16_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster16.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster16_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster16.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster17_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster17.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster17_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster17.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster17_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster17.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster17_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster17.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster17_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster17.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster17_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster17.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster17_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster17.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster17_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster17.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster17_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster17.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster17_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster17.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster17_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster17.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster18_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster18.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster18_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster18.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster18_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster18.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster18_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster18.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster18_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster18.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster18_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster18.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster18_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster18.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster18_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster18.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster18_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster18.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster18_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster18.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster18_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster18.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster19_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster19.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster19_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster19.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster19_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster19.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster19_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster19.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster19_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster19.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster19_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster19.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster19_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster19.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster19_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster19.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster19_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster19.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster19_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster19.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster19_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster19.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster20_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster20.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster20_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster20.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster20_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster20.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster20_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster20.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster20_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster20.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster20_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster20.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster20_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster20.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster20_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster20.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster20_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster20.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster20_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster20.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster20_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster20.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster21_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster21.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster21_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster21.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster21_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster21.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster21_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster21.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster21_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster21.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster21_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster21.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster21_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster21.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster21_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster21.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster21_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster21.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster21_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster21.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster21_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster21.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster22_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster22.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster22_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster22.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster22_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster22.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster22_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster22.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster22_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster22.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster22_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster22.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster22_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster22.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster22_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster22.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster22_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster22.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster22_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster22.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster22_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster22.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster23_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster23.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster23_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster23.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster23_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster23.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster23_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster23.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster23_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster23.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster23_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster23.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster23_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster23.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster23_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster23.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster23_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster23.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster23_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster23.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster23_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster23.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster24_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster24.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster24_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster24.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster24_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster24.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster24_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster24.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster24_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster24.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster24_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster24.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster24_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster24.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster24_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster24.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster24_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster24.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster24_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster24.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster24_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster24.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster25_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster25.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster25_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster25.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster25_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster25.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster25_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster25.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster25_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster25.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster25_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster25.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster25_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster25.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster25_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster25.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster25_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster25.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster25_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster25.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster25_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster25.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster26_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster26.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster26_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster26.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster26_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster26.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster26_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster26.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster26_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster26.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster26_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster26.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster26_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster26.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster26_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster26.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster26_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster26.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster26_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster26.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster26_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster26.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster27_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster27.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster27_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster27.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster27_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster27.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster27_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster27.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster27_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster27.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster27_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster27.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster27_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster27.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster27_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster27.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster27_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster27.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster27_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster27.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster27_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster27.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster28_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster28.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster28_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster28.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster28_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster28.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster28_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster28.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster28_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster28.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster28_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster28.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster28_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster28.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster28_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster28.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster28_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster28.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster28_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster28.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster28_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster28.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster29_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster29.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster29_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster29.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster29_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster29.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster29_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster29.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster29_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster29.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster29_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster29.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster29_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster29.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster29_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster29.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster29_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster29.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster29_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster29.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster29_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster29.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster30_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster30.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster30_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster30.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster30_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster30.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster30_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster30.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster30_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster30.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster30_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster30.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster30_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster30.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster30_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster30.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster30_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster30.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster30_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster30.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster30_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster30.aiv1:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_L1_cluster31_aic",
+      "template": "path_GM_to_L1",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster31.aic:L1"
+      }
+    },
+    {
+      "id": "L2_to_L1_cluster31_aic",
+      "template": "path_L2_to_L1",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster31.aic:L1"
+      }
+    },
+    {
+      "id": "L0C_to_GM_cluster31_aic",
+      "template": "path_L0C_to_GM",
+      "attributes": {
+        "src": "cluster31.aic:L0C",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster31_aiv0",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster31.aiv0:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster31_aiv0",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster31.aiv0:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster31_aiv0",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster31.aiv0:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster31_aiv0",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster31.aiv0:UB",
+        "dst": "l2"
+      }
+    },
+    {
+      "id": "GM_to_UB_cluster31_aiv1",
+      "template": "path_GM_to_UB",
+      "attributes": {
+        "src": "gm",
+        "dst": "cluster31.aiv1:UB"
+      }
+    },
+    {
+      "id": "L2_to_UB_cluster31_aiv1",
+      "template": "path_L2_to_UB",
+      "attributes": {
+        "src": "l2",
+        "dst": "cluster31.aiv1:UB"
+      }
+    },
+    {
+      "id": "UB_to_GM_cluster31_aiv1",
+      "template": "path_UB_to_GM",
+      "attributes": {
+        "src": "cluster31.aiv1:UB",
+        "dst": "gm"
+      }
+    },
+    {
+      "id": "UB_to_L2_cluster31_aiv1",
+      "template": "path_UB_to_L2",
+      "attributes": {
+        "src": "cluster31.aiv1:UB",
+        "dst": "l2"
+      }
+    }
+  ],
+  "compute_access": {},
+  "shared_bandwidth": [
+    {
+      "id": "pool_GM_to_L1",
+      "links": [
+        "GM_to_L1_cluster0_aic",
+        "GM_to_L1_cluster1_aic",
+        "GM_to_L1_cluster2_aic",
+        "GM_to_L1_cluster3_aic",
+        "GM_to_L1_cluster4_aic",
+        "GM_to_L1_cluster5_aic",
+        "GM_to_L1_cluster6_aic",
+        "GM_to_L1_cluster7_aic",
+        "GM_to_L1_cluster8_aic",
+        "GM_to_L1_cluster9_aic",
+        "GM_to_L1_cluster10_aic",
+        "GM_to_L1_cluster11_aic",
+        "GM_to_L1_cluster12_aic",
+        "GM_to_L1_cluster13_aic",
+        "GM_to_L1_cluster14_aic",
+        "GM_to_L1_cluster15_aic",
+        "GM_to_L1_cluster16_aic",
+        "GM_to_L1_cluster17_aic",
+        "GM_to_L1_cluster18_aic",
+        "GM_to_L1_cluster19_aic",
+        "GM_to_L1_cluster20_aic",
+        "GM_to_L1_cluster21_aic",
+        "GM_to_L1_cluster22_aic",
+        "GM_to_L1_cluster23_aic",
+        "GM_to_L1_cluster24_aic",
+        "GM_to_L1_cluster25_aic",
+        "GM_to_L1_cluster26_aic",
+        "GM_to_L1_cluster27_aic",
+        "GM_to_L1_cluster28_aic",
+        "GM_to_L1_cluster29_aic",
+        "GM_to_L1_cluster30_aic",
+        "GM_to_L1_cluster31_aic"
+      ],
+      "bandwidth": {
+        "read": 4344249998967.99,
+        "write": 4344249998967.99,
+        "shared": true,
+        "total": 4344249998967.99
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "GM_to_L1_cluster0_aic": "cluster0.aic",
+          "GM_to_L1_cluster1_aic": "cluster1.aic",
+          "GM_to_L1_cluster2_aic": "cluster2.aic",
+          "GM_to_L1_cluster3_aic": "cluster3.aic",
+          "GM_to_L1_cluster4_aic": "cluster4.aic",
+          "GM_to_L1_cluster5_aic": "cluster5.aic",
+          "GM_to_L1_cluster6_aic": "cluster6.aic",
+          "GM_to_L1_cluster7_aic": "cluster7.aic",
+          "GM_to_L1_cluster8_aic": "cluster8.aic",
+          "GM_to_L1_cluster9_aic": "cluster9.aic",
+          "GM_to_L1_cluster10_aic": "cluster10.aic",
+          "GM_to_L1_cluster11_aic": "cluster11.aic",
+          "GM_to_L1_cluster12_aic": "cluster12.aic",
+          "GM_to_L1_cluster13_aic": "cluster13.aic",
+          "GM_to_L1_cluster14_aic": "cluster14.aic",
+          "GM_to_L1_cluster15_aic": "cluster15.aic",
+          "GM_to_L1_cluster16_aic": "cluster16.aic",
+          "GM_to_L1_cluster17_aic": "cluster17.aic",
+          "GM_to_L1_cluster18_aic": "cluster18.aic",
+          "GM_to_L1_cluster19_aic": "cluster19.aic",
+          "GM_to_L1_cluster20_aic": "cluster20.aic",
+          "GM_to_L1_cluster21_aic": "cluster21.aic",
+          "GM_to_L1_cluster22_aic": "cluster22.aic",
+          "GM_to_L1_cluster23_aic": "cluster23.aic",
+          "GM_to_L1_cluster24_aic": "cluster24.aic",
+          "GM_to_L1_cluster25_aic": "cluster25.aic",
+          "GM_to_L1_cluster26_aic": "cluster26.aic",
+          "GM_to_L1_cluster27_aic": "cluster27.aic",
+          "GM_to_L1_cluster28_aic": "cluster28.aic",
+          "GM_to_L1_cluster29_aic": "cluster29.aic",
+          "GM_to_L1_cluster30_aic": "cluster30.aic",
+          "GM_to_L1_cluster31_aic": "cluster31.aic"
+        }
+      }
+    },
+    {
+      "id": "pool_L2_to_L1",
+      "links": [
+        "L2_to_L1_cluster0_aic",
+        "L2_to_L1_cluster1_aic",
+        "L2_to_L1_cluster2_aic",
+        "L2_to_L1_cluster3_aic",
+        "L2_to_L1_cluster4_aic",
+        "L2_to_L1_cluster5_aic",
+        "L2_to_L1_cluster6_aic",
+        "L2_to_L1_cluster7_aic",
+        "L2_to_L1_cluster8_aic",
+        "L2_to_L1_cluster9_aic",
+        "L2_to_L1_cluster10_aic",
+        "L2_to_L1_cluster11_aic",
+        "L2_to_L1_cluster12_aic",
+        "L2_to_L1_cluster13_aic",
+        "L2_to_L1_cluster14_aic",
+        "L2_to_L1_cluster15_aic",
+        "L2_to_L1_cluster16_aic",
+        "L2_to_L1_cluster17_aic",
+        "L2_to_L1_cluster18_aic",
+        "L2_to_L1_cluster19_aic",
+        "L2_to_L1_cluster20_aic",
+        "L2_to_L1_cluster21_aic",
+        "L2_to_L1_cluster22_aic",
+        "L2_to_L1_cluster23_aic",
+        "L2_to_L1_cluster24_aic",
+        "L2_to_L1_cluster25_aic",
+        "L2_to_L1_cluster26_aic",
+        "L2_to_L1_cluster27_aic",
+        "L2_to_L1_cluster28_aic",
+        "L2_to_L1_cluster29_aic",
+        "L2_to_L1_cluster30_aic",
+        "L2_to_L1_cluster31_aic"
+      ],
+      "bandwidth": {
+        "read": 5265572686658.207,
+        "write": 5265572686658.207,
+        "shared": true,
+        "total": 5265572686658.207
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "L2_to_L1_cluster0_aic": "cluster0.aic",
+          "L2_to_L1_cluster1_aic": "cluster1.aic",
+          "L2_to_L1_cluster2_aic": "cluster2.aic",
+          "L2_to_L1_cluster3_aic": "cluster3.aic",
+          "L2_to_L1_cluster4_aic": "cluster4.aic",
+          "L2_to_L1_cluster5_aic": "cluster5.aic",
+          "L2_to_L1_cluster6_aic": "cluster6.aic",
+          "L2_to_L1_cluster7_aic": "cluster7.aic",
+          "L2_to_L1_cluster8_aic": "cluster8.aic",
+          "L2_to_L1_cluster9_aic": "cluster9.aic",
+          "L2_to_L1_cluster10_aic": "cluster10.aic",
+          "L2_to_L1_cluster11_aic": "cluster11.aic",
+          "L2_to_L1_cluster12_aic": "cluster12.aic",
+          "L2_to_L1_cluster13_aic": "cluster13.aic",
+          "L2_to_L1_cluster14_aic": "cluster14.aic",
+          "L2_to_L1_cluster15_aic": "cluster15.aic",
+          "L2_to_L1_cluster16_aic": "cluster16.aic",
+          "L2_to_L1_cluster17_aic": "cluster17.aic",
+          "L2_to_L1_cluster18_aic": "cluster18.aic",
+          "L2_to_L1_cluster19_aic": "cluster19.aic",
+          "L2_to_L1_cluster20_aic": "cluster20.aic",
+          "L2_to_L1_cluster21_aic": "cluster21.aic",
+          "L2_to_L1_cluster22_aic": "cluster22.aic",
+          "L2_to_L1_cluster23_aic": "cluster23.aic",
+          "L2_to_L1_cluster24_aic": "cluster24.aic",
+          "L2_to_L1_cluster25_aic": "cluster25.aic",
+          "L2_to_L1_cluster26_aic": "cluster26.aic",
+          "L2_to_L1_cluster27_aic": "cluster27.aic",
+          "L2_to_L1_cluster28_aic": "cluster28.aic",
+          "L2_to_L1_cluster29_aic": "cluster29.aic",
+          "L2_to_L1_cluster30_aic": "cluster30.aic",
+          "L2_to_L1_cluster31_aic": "cluster31.aic"
+        }
+      }
+    },
+    {
+      "id": "pool_L0C_to_GM",
+      "links": [
+        "L0C_to_GM_cluster0_aic",
+        "L0C_to_GM_cluster1_aic",
+        "L0C_to_GM_cluster2_aic",
+        "L0C_to_GM_cluster3_aic",
+        "L0C_to_GM_cluster4_aic",
+        "L0C_to_GM_cluster5_aic",
+        "L0C_to_GM_cluster6_aic",
+        "L0C_to_GM_cluster7_aic",
+        "L0C_to_GM_cluster8_aic",
+        "L0C_to_GM_cluster9_aic",
+        "L0C_to_GM_cluster10_aic",
+        "L0C_to_GM_cluster11_aic",
+        "L0C_to_GM_cluster12_aic",
+        "L0C_to_GM_cluster13_aic",
+        "L0C_to_GM_cluster14_aic",
+        "L0C_to_GM_cluster15_aic",
+        "L0C_to_GM_cluster16_aic",
+        "L0C_to_GM_cluster17_aic",
+        "L0C_to_GM_cluster18_aic",
+        "L0C_to_GM_cluster19_aic",
+        "L0C_to_GM_cluster20_aic",
+        "L0C_to_GM_cluster21_aic",
+        "L0C_to_GM_cluster22_aic",
+        "L0C_to_GM_cluster23_aic",
+        "L0C_to_GM_cluster24_aic",
+        "L0C_to_GM_cluster25_aic",
+        "L0C_to_GM_cluster26_aic",
+        "L0C_to_GM_cluster27_aic",
+        "L0C_to_GM_cluster28_aic",
+        "L0C_to_GM_cluster29_aic",
+        "L0C_to_GM_cluster30_aic",
+        "L0C_to_GM_cluster31_aic"
+      ],
+      "bandwidth": {
+        "read": 12655034937293.28,
+        "write": 12655034937293.28,
+        "shared": true,
+        "total": 12655034937293.28
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "L0C_to_GM_cluster0_aic": "cluster0.aic",
+          "L0C_to_GM_cluster1_aic": "cluster1.aic",
+          "L0C_to_GM_cluster2_aic": "cluster2.aic",
+          "L0C_to_GM_cluster3_aic": "cluster3.aic",
+          "L0C_to_GM_cluster4_aic": "cluster4.aic",
+          "L0C_to_GM_cluster5_aic": "cluster5.aic",
+          "L0C_to_GM_cluster6_aic": "cluster6.aic",
+          "L0C_to_GM_cluster7_aic": "cluster7.aic",
+          "L0C_to_GM_cluster8_aic": "cluster8.aic",
+          "L0C_to_GM_cluster9_aic": "cluster9.aic",
+          "L0C_to_GM_cluster10_aic": "cluster10.aic",
+          "L0C_to_GM_cluster11_aic": "cluster11.aic",
+          "L0C_to_GM_cluster12_aic": "cluster12.aic",
+          "L0C_to_GM_cluster13_aic": "cluster13.aic",
+          "L0C_to_GM_cluster14_aic": "cluster14.aic",
+          "L0C_to_GM_cluster15_aic": "cluster15.aic",
+          "L0C_to_GM_cluster16_aic": "cluster16.aic",
+          "L0C_to_GM_cluster17_aic": "cluster17.aic",
+          "L0C_to_GM_cluster18_aic": "cluster18.aic",
+          "L0C_to_GM_cluster19_aic": "cluster19.aic",
+          "L0C_to_GM_cluster20_aic": "cluster20.aic",
+          "L0C_to_GM_cluster21_aic": "cluster21.aic",
+          "L0C_to_GM_cluster22_aic": "cluster22.aic",
+          "L0C_to_GM_cluster23_aic": "cluster23.aic",
+          "L0C_to_GM_cluster24_aic": "cluster24.aic",
+          "L0C_to_GM_cluster25_aic": "cluster25.aic",
+          "L0C_to_GM_cluster26_aic": "cluster26.aic",
+          "L0C_to_GM_cluster27_aic": "cluster27.aic",
+          "L0C_to_GM_cluster28_aic": "cluster28.aic",
+          "L0C_to_GM_cluster29_aic": "cluster29.aic",
+          "L0C_to_GM_cluster30_aic": "cluster30.aic",
+          "L0C_to_GM_cluster31_aic": "cluster31.aic"
+        }
+      }
+    },
+    {
+      "id": "pool_GM_to_UB",
+      "links": [
+        "GM_to_UB_cluster0_aiv0",
+        "GM_to_UB_cluster0_aiv1",
+        "GM_to_UB_cluster1_aiv0",
+        "GM_to_UB_cluster1_aiv1",
+        "GM_to_UB_cluster2_aiv0",
+        "GM_to_UB_cluster2_aiv1",
+        "GM_to_UB_cluster3_aiv0",
+        "GM_to_UB_cluster3_aiv1",
+        "GM_to_UB_cluster4_aiv0",
+        "GM_to_UB_cluster4_aiv1",
+        "GM_to_UB_cluster5_aiv0",
+        "GM_to_UB_cluster5_aiv1",
+        "GM_to_UB_cluster6_aiv0",
+        "GM_to_UB_cluster6_aiv1",
+        "GM_to_UB_cluster7_aiv0",
+        "GM_to_UB_cluster7_aiv1",
+        "GM_to_UB_cluster8_aiv0",
+        "GM_to_UB_cluster8_aiv1",
+        "GM_to_UB_cluster9_aiv0",
+        "GM_to_UB_cluster9_aiv1",
+        "GM_to_UB_cluster10_aiv0",
+        "GM_to_UB_cluster10_aiv1",
+        "GM_to_UB_cluster11_aiv0",
+        "GM_to_UB_cluster11_aiv1",
+        "GM_to_UB_cluster12_aiv0",
+        "GM_to_UB_cluster12_aiv1",
+        "GM_to_UB_cluster13_aiv0",
+        "GM_to_UB_cluster13_aiv1",
+        "GM_to_UB_cluster14_aiv0",
+        "GM_to_UB_cluster14_aiv1",
+        "GM_to_UB_cluster15_aiv0",
+        "GM_to_UB_cluster15_aiv1",
+        "GM_to_UB_cluster16_aiv0",
+        "GM_to_UB_cluster16_aiv1",
+        "GM_to_UB_cluster17_aiv0",
+        "GM_to_UB_cluster17_aiv1",
+        "GM_to_UB_cluster18_aiv0",
+        "GM_to_UB_cluster18_aiv1",
+        "GM_to_UB_cluster19_aiv0",
+        "GM_to_UB_cluster19_aiv1",
+        "GM_to_UB_cluster20_aiv0",
+        "GM_to_UB_cluster20_aiv1",
+        "GM_to_UB_cluster21_aiv0",
+        "GM_to_UB_cluster21_aiv1",
+        "GM_to_UB_cluster22_aiv0",
+        "GM_to_UB_cluster22_aiv1",
+        "GM_to_UB_cluster23_aiv0",
+        "GM_to_UB_cluster23_aiv1",
+        "GM_to_UB_cluster24_aiv0",
+        "GM_to_UB_cluster24_aiv1",
+        "GM_to_UB_cluster25_aiv0",
+        "GM_to_UB_cluster25_aiv1",
+        "GM_to_UB_cluster26_aiv0",
+        "GM_to_UB_cluster26_aiv1",
+        "GM_to_UB_cluster27_aiv0",
+        "GM_to_UB_cluster27_aiv1",
+        "GM_to_UB_cluster28_aiv0",
+        "GM_to_UB_cluster28_aiv1",
+        "GM_to_UB_cluster29_aiv0",
+        "GM_to_UB_cluster29_aiv1",
+        "GM_to_UB_cluster30_aiv0",
+        "GM_to_UB_cluster30_aiv1",
+        "GM_to_UB_cluster31_aiv0",
+        "GM_to_UB_cluster31_aiv1"
+      ],
+      "bandwidth": {
+        "read": 4270617213448.7686,
+        "write": 4270617213448.7686,
+        "shared": true,
+        "total": 4270617213448.7686
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "GM_to_UB_cluster0_aiv0": "cluster0.aiv0",
+          "GM_to_UB_cluster0_aiv1": "cluster0.aiv1",
+          "GM_to_UB_cluster1_aiv0": "cluster1.aiv0",
+          "GM_to_UB_cluster1_aiv1": "cluster1.aiv1",
+          "GM_to_UB_cluster2_aiv0": "cluster2.aiv0",
+          "GM_to_UB_cluster2_aiv1": "cluster2.aiv1",
+          "GM_to_UB_cluster3_aiv0": "cluster3.aiv0",
+          "GM_to_UB_cluster3_aiv1": "cluster3.aiv1",
+          "GM_to_UB_cluster4_aiv0": "cluster4.aiv0",
+          "GM_to_UB_cluster4_aiv1": "cluster4.aiv1",
+          "GM_to_UB_cluster5_aiv0": "cluster5.aiv0",
+          "GM_to_UB_cluster5_aiv1": "cluster5.aiv1",
+          "GM_to_UB_cluster6_aiv0": "cluster6.aiv0",
+          "GM_to_UB_cluster6_aiv1": "cluster6.aiv1",
+          "GM_to_UB_cluster7_aiv0": "cluster7.aiv0",
+          "GM_to_UB_cluster7_aiv1": "cluster7.aiv1",
+          "GM_to_UB_cluster8_aiv0": "cluster8.aiv0",
+          "GM_to_UB_cluster8_aiv1": "cluster8.aiv1",
+          "GM_to_UB_cluster9_aiv0": "cluster9.aiv0",
+          "GM_to_UB_cluster9_aiv1": "cluster9.aiv1",
+          "GM_to_UB_cluster10_aiv0": "cluster10.aiv0",
+          "GM_to_UB_cluster10_aiv1": "cluster10.aiv1",
+          "GM_to_UB_cluster11_aiv0": "cluster11.aiv0",
+          "GM_to_UB_cluster11_aiv1": "cluster11.aiv1",
+          "GM_to_UB_cluster12_aiv0": "cluster12.aiv0",
+          "GM_to_UB_cluster12_aiv1": "cluster12.aiv1",
+          "GM_to_UB_cluster13_aiv0": "cluster13.aiv0",
+          "GM_to_UB_cluster13_aiv1": "cluster13.aiv1",
+          "GM_to_UB_cluster14_aiv0": "cluster14.aiv0",
+          "GM_to_UB_cluster14_aiv1": "cluster14.aiv1",
+          "GM_to_UB_cluster15_aiv0": "cluster15.aiv0",
+          "GM_to_UB_cluster15_aiv1": "cluster15.aiv1",
+          "GM_to_UB_cluster16_aiv0": "cluster16.aiv0",
+          "GM_to_UB_cluster16_aiv1": "cluster16.aiv1",
+          "GM_to_UB_cluster17_aiv0": "cluster17.aiv0",
+          "GM_to_UB_cluster17_aiv1": "cluster17.aiv1",
+          "GM_to_UB_cluster18_aiv0": "cluster18.aiv0",
+          "GM_to_UB_cluster18_aiv1": "cluster18.aiv1",
+          "GM_to_UB_cluster19_aiv0": "cluster19.aiv0",
+          "GM_to_UB_cluster19_aiv1": "cluster19.aiv1",
+          "GM_to_UB_cluster20_aiv0": "cluster20.aiv0",
+          "GM_to_UB_cluster20_aiv1": "cluster20.aiv1",
+          "GM_to_UB_cluster21_aiv0": "cluster21.aiv0",
+          "GM_to_UB_cluster21_aiv1": "cluster21.aiv1",
+          "GM_to_UB_cluster22_aiv0": "cluster22.aiv0",
+          "GM_to_UB_cluster22_aiv1": "cluster22.aiv1",
+          "GM_to_UB_cluster23_aiv0": "cluster23.aiv0",
+          "GM_to_UB_cluster23_aiv1": "cluster23.aiv1",
+          "GM_to_UB_cluster24_aiv0": "cluster24.aiv0",
+          "GM_to_UB_cluster24_aiv1": "cluster24.aiv1",
+          "GM_to_UB_cluster25_aiv0": "cluster25.aiv0",
+          "GM_to_UB_cluster25_aiv1": "cluster25.aiv1",
+          "GM_to_UB_cluster26_aiv0": "cluster26.aiv0",
+          "GM_to_UB_cluster26_aiv1": "cluster26.aiv1",
+          "GM_to_UB_cluster27_aiv0": "cluster27.aiv0",
+          "GM_to_UB_cluster27_aiv1": "cluster27.aiv1",
+          "GM_to_UB_cluster28_aiv0": "cluster28.aiv0",
+          "GM_to_UB_cluster28_aiv1": "cluster28.aiv1",
+          "GM_to_UB_cluster29_aiv0": "cluster29.aiv0",
+          "GM_to_UB_cluster29_aiv1": "cluster29.aiv1",
+          "GM_to_UB_cluster30_aiv0": "cluster30.aiv0",
+          "GM_to_UB_cluster30_aiv1": "cluster30.aiv1",
+          "GM_to_UB_cluster31_aiv0": "cluster31.aiv0",
+          "GM_to_UB_cluster31_aiv1": "cluster31.aiv1"
+        }
+      }
+    },
+    {
+      "id": "pool_L2_to_UB",
+      "links": [
+        "L2_to_UB_cluster0_aiv0",
+        "L2_to_UB_cluster0_aiv1",
+        "L2_to_UB_cluster1_aiv0",
+        "L2_to_UB_cluster1_aiv1",
+        "L2_to_UB_cluster2_aiv0",
+        "L2_to_UB_cluster2_aiv1",
+        "L2_to_UB_cluster3_aiv0",
+        "L2_to_UB_cluster3_aiv1",
+        "L2_to_UB_cluster4_aiv0",
+        "L2_to_UB_cluster4_aiv1",
+        "L2_to_UB_cluster5_aiv0",
+        "L2_to_UB_cluster5_aiv1",
+        "L2_to_UB_cluster6_aiv0",
+        "L2_to_UB_cluster6_aiv1",
+        "L2_to_UB_cluster7_aiv0",
+        "L2_to_UB_cluster7_aiv1",
+        "L2_to_UB_cluster8_aiv0",
+        "L2_to_UB_cluster8_aiv1",
+        "L2_to_UB_cluster9_aiv0",
+        "L2_to_UB_cluster9_aiv1",
+        "L2_to_UB_cluster10_aiv0",
+        "L2_to_UB_cluster10_aiv1",
+        "L2_to_UB_cluster11_aiv0",
+        "L2_to_UB_cluster11_aiv1",
+        "L2_to_UB_cluster12_aiv0",
+        "L2_to_UB_cluster12_aiv1",
+        "L2_to_UB_cluster13_aiv0",
+        "L2_to_UB_cluster13_aiv1",
+        "L2_to_UB_cluster14_aiv0",
+        "L2_to_UB_cluster14_aiv1",
+        "L2_to_UB_cluster15_aiv0",
+        "L2_to_UB_cluster15_aiv1",
+        "L2_to_UB_cluster16_aiv0",
+        "L2_to_UB_cluster16_aiv1",
+        "L2_to_UB_cluster17_aiv0",
+        "L2_to_UB_cluster17_aiv1",
+        "L2_to_UB_cluster18_aiv0",
+        "L2_to_UB_cluster18_aiv1",
+        "L2_to_UB_cluster19_aiv0",
+        "L2_to_UB_cluster19_aiv1",
+        "L2_to_UB_cluster20_aiv0",
+        "L2_to_UB_cluster20_aiv1",
+        "L2_to_UB_cluster21_aiv0",
+        "L2_to_UB_cluster21_aiv1",
+        "L2_to_UB_cluster22_aiv0",
+        "L2_to_UB_cluster22_aiv1",
+        "L2_to_UB_cluster23_aiv0",
+        "L2_to_UB_cluster23_aiv1",
+        "L2_to_UB_cluster24_aiv0",
+        "L2_to_UB_cluster24_aiv1",
+        "L2_to_UB_cluster25_aiv0",
+        "L2_to_UB_cluster25_aiv1",
+        "L2_to_UB_cluster26_aiv0",
+        "L2_to_UB_cluster26_aiv1",
+        "L2_to_UB_cluster27_aiv0",
+        "L2_to_UB_cluster27_aiv1",
+        "L2_to_UB_cluster28_aiv0",
+        "L2_to_UB_cluster28_aiv1",
+        "L2_to_UB_cluster29_aiv0",
+        "L2_to_UB_cluster29_aiv1",
+        "L2_to_UB_cluster30_aiv0",
+        "L2_to_UB_cluster30_aiv1",
+        "L2_to_UB_cluster31_aiv0",
+        "L2_to_UB_cluster31_aiv1"
+      ],
+      "bandwidth": {
+        "read": 5263261294792.234,
+        "write": 5263261294792.234,
+        "shared": true,
+        "total": 5263261294792.234
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "L2_to_UB_cluster0_aiv0": "cluster0.aiv0",
+          "L2_to_UB_cluster0_aiv1": "cluster0.aiv1",
+          "L2_to_UB_cluster1_aiv0": "cluster1.aiv0",
+          "L2_to_UB_cluster1_aiv1": "cluster1.aiv1",
+          "L2_to_UB_cluster2_aiv0": "cluster2.aiv0",
+          "L2_to_UB_cluster2_aiv1": "cluster2.aiv1",
+          "L2_to_UB_cluster3_aiv0": "cluster3.aiv0",
+          "L2_to_UB_cluster3_aiv1": "cluster3.aiv1",
+          "L2_to_UB_cluster4_aiv0": "cluster4.aiv0",
+          "L2_to_UB_cluster4_aiv1": "cluster4.aiv1",
+          "L2_to_UB_cluster5_aiv0": "cluster5.aiv0",
+          "L2_to_UB_cluster5_aiv1": "cluster5.aiv1",
+          "L2_to_UB_cluster6_aiv0": "cluster6.aiv0",
+          "L2_to_UB_cluster6_aiv1": "cluster6.aiv1",
+          "L2_to_UB_cluster7_aiv0": "cluster7.aiv0",
+          "L2_to_UB_cluster7_aiv1": "cluster7.aiv1",
+          "L2_to_UB_cluster8_aiv0": "cluster8.aiv0",
+          "L2_to_UB_cluster8_aiv1": "cluster8.aiv1",
+          "L2_to_UB_cluster9_aiv0": "cluster9.aiv0",
+          "L2_to_UB_cluster9_aiv1": "cluster9.aiv1",
+          "L2_to_UB_cluster10_aiv0": "cluster10.aiv0",
+          "L2_to_UB_cluster10_aiv1": "cluster10.aiv1",
+          "L2_to_UB_cluster11_aiv0": "cluster11.aiv0",
+          "L2_to_UB_cluster11_aiv1": "cluster11.aiv1",
+          "L2_to_UB_cluster12_aiv0": "cluster12.aiv0",
+          "L2_to_UB_cluster12_aiv1": "cluster12.aiv1",
+          "L2_to_UB_cluster13_aiv0": "cluster13.aiv0",
+          "L2_to_UB_cluster13_aiv1": "cluster13.aiv1",
+          "L2_to_UB_cluster14_aiv0": "cluster14.aiv0",
+          "L2_to_UB_cluster14_aiv1": "cluster14.aiv1",
+          "L2_to_UB_cluster15_aiv0": "cluster15.aiv0",
+          "L2_to_UB_cluster15_aiv1": "cluster15.aiv1",
+          "L2_to_UB_cluster16_aiv0": "cluster16.aiv0",
+          "L2_to_UB_cluster16_aiv1": "cluster16.aiv1",
+          "L2_to_UB_cluster17_aiv0": "cluster17.aiv0",
+          "L2_to_UB_cluster17_aiv1": "cluster17.aiv1",
+          "L2_to_UB_cluster18_aiv0": "cluster18.aiv0",
+          "L2_to_UB_cluster18_aiv1": "cluster18.aiv1",
+          "L2_to_UB_cluster19_aiv0": "cluster19.aiv0",
+          "L2_to_UB_cluster19_aiv1": "cluster19.aiv1",
+          "L2_to_UB_cluster20_aiv0": "cluster20.aiv0",
+          "L2_to_UB_cluster20_aiv1": "cluster20.aiv1",
+          "L2_to_UB_cluster21_aiv0": "cluster21.aiv0",
+          "L2_to_UB_cluster21_aiv1": "cluster21.aiv1",
+          "L2_to_UB_cluster22_aiv0": "cluster22.aiv0",
+          "L2_to_UB_cluster22_aiv1": "cluster22.aiv1",
+          "L2_to_UB_cluster23_aiv0": "cluster23.aiv0",
+          "L2_to_UB_cluster23_aiv1": "cluster23.aiv1",
+          "L2_to_UB_cluster24_aiv0": "cluster24.aiv0",
+          "L2_to_UB_cluster24_aiv1": "cluster24.aiv1",
+          "L2_to_UB_cluster25_aiv0": "cluster25.aiv0",
+          "L2_to_UB_cluster25_aiv1": "cluster25.aiv1",
+          "L2_to_UB_cluster26_aiv0": "cluster26.aiv0",
+          "L2_to_UB_cluster26_aiv1": "cluster26.aiv1",
+          "L2_to_UB_cluster27_aiv0": "cluster27.aiv0",
+          "L2_to_UB_cluster27_aiv1": "cluster27.aiv1",
+          "L2_to_UB_cluster28_aiv0": "cluster28.aiv0",
+          "L2_to_UB_cluster28_aiv1": "cluster28.aiv1",
+          "L2_to_UB_cluster29_aiv0": "cluster29.aiv0",
+          "L2_to_UB_cluster29_aiv1": "cluster29.aiv1",
+          "L2_to_UB_cluster30_aiv0": "cluster30.aiv0",
+          "L2_to_UB_cluster30_aiv1": "cluster30.aiv1",
+          "L2_to_UB_cluster31_aiv0": "cluster31.aiv0",
+          "L2_to_UB_cluster31_aiv1": "cluster31.aiv1"
+        }
+      }
+    },
+    {
+      "id": "pool_UB_to_GM",
+      "links": [
+        "UB_to_GM_cluster0_aiv0",
+        "UB_to_GM_cluster0_aiv1",
+        "UB_to_GM_cluster1_aiv0",
+        "UB_to_GM_cluster1_aiv1",
+        "UB_to_GM_cluster2_aiv0",
+        "UB_to_GM_cluster2_aiv1",
+        "UB_to_GM_cluster3_aiv0",
+        "UB_to_GM_cluster3_aiv1",
+        "UB_to_GM_cluster4_aiv0",
+        "UB_to_GM_cluster4_aiv1",
+        "UB_to_GM_cluster5_aiv0",
+        "UB_to_GM_cluster5_aiv1",
+        "UB_to_GM_cluster6_aiv0",
+        "UB_to_GM_cluster6_aiv1",
+        "UB_to_GM_cluster7_aiv0",
+        "UB_to_GM_cluster7_aiv1",
+        "UB_to_GM_cluster8_aiv0",
+        "UB_to_GM_cluster8_aiv1",
+        "UB_to_GM_cluster9_aiv0",
+        "UB_to_GM_cluster9_aiv1",
+        "UB_to_GM_cluster10_aiv0",
+        "UB_to_GM_cluster10_aiv1",
+        "UB_to_GM_cluster11_aiv0",
+        "UB_to_GM_cluster11_aiv1",
+        "UB_to_GM_cluster12_aiv0",
+        "UB_to_GM_cluster12_aiv1",
+        "UB_to_GM_cluster13_aiv0",
+        "UB_to_GM_cluster13_aiv1",
+        "UB_to_GM_cluster14_aiv0",
+        "UB_to_GM_cluster14_aiv1",
+        "UB_to_GM_cluster15_aiv0",
+        "UB_to_GM_cluster15_aiv1",
+        "UB_to_GM_cluster16_aiv0",
+        "UB_to_GM_cluster16_aiv1",
+        "UB_to_GM_cluster17_aiv0",
+        "UB_to_GM_cluster17_aiv1",
+        "UB_to_GM_cluster18_aiv0",
+        "UB_to_GM_cluster18_aiv1",
+        "UB_to_GM_cluster19_aiv0",
+        "UB_to_GM_cluster19_aiv1",
+        "UB_to_GM_cluster20_aiv0",
+        "UB_to_GM_cluster20_aiv1",
+        "UB_to_GM_cluster21_aiv0",
+        "UB_to_GM_cluster21_aiv1",
+        "UB_to_GM_cluster22_aiv0",
+        "UB_to_GM_cluster22_aiv1",
+        "UB_to_GM_cluster23_aiv0",
+        "UB_to_GM_cluster23_aiv1",
+        "UB_to_GM_cluster24_aiv0",
+        "UB_to_GM_cluster24_aiv1",
+        "UB_to_GM_cluster25_aiv0",
+        "UB_to_GM_cluster25_aiv1",
+        "UB_to_GM_cluster26_aiv0",
+        "UB_to_GM_cluster26_aiv1",
+        "UB_to_GM_cluster27_aiv0",
+        "UB_to_GM_cluster27_aiv1",
+        "UB_to_GM_cluster28_aiv0",
+        "UB_to_GM_cluster28_aiv1",
+        "UB_to_GM_cluster29_aiv0",
+        "UB_to_GM_cluster29_aiv1",
+        "UB_to_GM_cluster30_aiv0",
+        "UB_to_GM_cluster30_aiv1",
+        "UB_to_GM_cluster31_aiv0",
+        "UB_to_GM_cluster31_aiv1"
+      ],
+      "bandwidth": {
+        "read": 3853276185387.0815,
+        "write": 3853276185387.0815,
+        "shared": true,
+        "total": 3853276185387.0815
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "UB_to_GM_cluster0_aiv0": "cluster0.aiv0",
+          "UB_to_GM_cluster0_aiv1": "cluster0.aiv1",
+          "UB_to_GM_cluster1_aiv0": "cluster1.aiv0",
+          "UB_to_GM_cluster1_aiv1": "cluster1.aiv1",
+          "UB_to_GM_cluster2_aiv0": "cluster2.aiv0",
+          "UB_to_GM_cluster2_aiv1": "cluster2.aiv1",
+          "UB_to_GM_cluster3_aiv0": "cluster3.aiv0",
+          "UB_to_GM_cluster3_aiv1": "cluster3.aiv1",
+          "UB_to_GM_cluster4_aiv0": "cluster4.aiv0",
+          "UB_to_GM_cluster4_aiv1": "cluster4.aiv1",
+          "UB_to_GM_cluster5_aiv0": "cluster5.aiv0",
+          "UB_to_GM_cluster5_aiv1": "cluster5.aiv1",
+          "UB_to_GM_cluster6_aiv0": "cluster6.aiv0",
+          "UB_to_GM_cluster6_aiv1": "cluster6.aiv1",
+          "UB_to_GM_cluster7_aiv0": "cluster7.aiv0",
+          "UB_to_GM_cluster7_aiv1": "cluster7.aiv1",
+          "UB_to_GM_cluster8_aiv0": "cluster8.aiv0",
+          "UB_to_GM_cluster8_aiv1": "cluster8.aiv1",
+          "UB_to_GM_cluster9_aiv0": "cluster9.aiv0",
+          "UB_to_GM_cluster9_aiv1": "cluster9.aiv1",
+          "UB_to_GM_cluster10_aiv0": "cluster10.aiv0",
+          "UB_to_GM_cluster10_aiv1": "cluster10.aiv1",
+          "UB_to_GM_cluster11_aiv0": "cluster11.aiv0",
+          "UB_to_GM_cluster11_aiv1": "cluster11.aiv1",
+          "UB_to_GM_cluster12_aiv0": "cluster12.aiv0",
+          "UB_to_GM_cluster12_aiv1": "cluster12.aiv1",
+          "UB_to_GM_cluster13_aiv0": "cluster13.aiv0",
+          "UB_to_GM_cluster13_aiv1": "cluster13.aiv1",
+          "UB_to_GM_cluster14_aiv0": "cluster14.aiv0",
+          "UB_to_GM_cluster14_aiv1": "cluster14.aiv1",
+          "UB_to_GM_cluster15_aiv0": "cluster15.aiv0",
+          "UB_to_GM_cluster15_aiv1": "cluster15.aiv1",
+          "UB_to_GM_cluster16_aiv0": "cluster16.aiv0",
+          "UB_to_GM_cluster16_aiv1": "cluster16.aiv1",
+          "UB_to_GM_cluster17_aiv0": "cluster17.aiv0",
+          "UB_to_GM_cluster17_aiv1": "cluster17.aiv1",
+          "UB_to_GM_cluster18_aiv0": "cluster18.aiv0",
+          "UB_to_GM_cluster18_aiv1": "cluster18.aiv1",
+          "UB_to_GM_cluster19_aiv0": "cluster19.aiv0",
+          "UB_to_GM_cluster19_aiv1": "cluster19.aiv1",
+          "UB_to_GM_cluster20_aiv0": "cluster20.aiv0",
+          "UB_to_GM_cluster20_aiv1": "cluster20.aiv1",
+          "UB_to_GM_cluster21_aiv0": "cluster21.aiv0",
+          "UB_to_GM_cluster21_aiv1": "cluster21.aiv1",
+          "UB_to_GM_cluster22_aiv0": "cluster22.aiv0",
+          "UB_to_GM_cluster22_aiv1": "cluster22.aiv1",
+          "UB_to_GM_cluster23_aiv0": "cluster23.aiv0",
+          "UB_to_GM_cluster23_aiv1": "cluster23.aiv1",
+          "UB_to_GM_cluster24_aiv0": "cluster24.aiv0",
+          "UB_to_GM_cluster24_aiv1": "cluster24.aiv1",
+          "UB_to_GM_cluster25_aiv0": "cluster25.aiv0",
+          "UB_to_GM_cluster25_aiv1": "cluster25.aiv1",
+          "UB_to_GM_cluster26_aiv0": "cluster26.aiv0",
+          "UB_to_GM_cluster26_aiv1": "cluster26.aiv1",
+          "UB_to_GM_cluster27_aiv0": "cluster27.aiv0",
+          "UB_to_GM_cluster27_aiv1": "cluster27.aiv1",
+          "UB_to_GM_cluster28_aiv0": "cluster28.aiv0",
+          "UB_to_GM_cluster28_aiv1": "cluster28.aiv1",
+          "UB_to_GM_cluster29_aiv0": "cluster29.aiv0",
+          "UB_to_GM_cluster29_aiv1": "cluster29.aiv1",
+          "UB_to_GM_cluster30_aiv0": "cluster30.aiv0",
+          "UB_to_GM_cluster30_aiv1": "cluster30.aiv1",
+          "UB_to_GM_cluster31_aiv0": "cluster31.aiv0",
+          "UB_to_GM_cluster31_aiv1": "cluster31.aiv1"
+        }
+      }
+    },
+    {
+      "id": "pool_UB_to_L2",
+      "links": [
+        "UB_to_L2_cluster0_aiv0",
+        "UB_to_L2_cluster0_aiv1",
+        "UB_to_L2_cluster1_aiv0",
+        "UB_to_L2_cluster1_aiv1",
+        "UB_to_L2_cluster2_aiv0",
+        "UB_to_L2_cluster2_aiv1",
+        "UB_to_L2_cluster3_aiv0",
+        "UB_to_L2_cluster3_aiv1",
+        "UB_to_L2_cluster4_aiv0",
+        "UB_to_L2_cluster4_aiv1",
+        "UB_to_L2_cluster5_aiv0",
+        "UB_to_L2_cluster5_aiv1",
+        "UB_to_L2_cluster6_aiv0",
+        "UB_to_L2_cluster6_aiv1",
+        "UB_to_L2_cluster7_aiv0",
+        "UB_to_L2_cluster7_aiv1",
+        "UB_to_L2_cluster8_aiv0",
+        "UB_to_L2_cluster8_aiv1",
+        "UB_to_L2_cluster9_aiv0",
+        "UB_to_L2_cluster9_aiv1",
+        "UB_to_L2_cluster10_aiv0",
+        "UB_to_L2_cluster10_aiv1",
+        "UB_to_L2_cluster11_aiv0",
+        "UB_to_L2_cluster11_aiv1",
+        "UB_to_L2_cluster12_aiv0",
+        "UB_to_L2_cluster12_aiv1",
+        "UB_to_L2_cluster13_aiv0",
+        "UB_to_L2_cluster13_aiv1",
+        "UB_to_L2_cluster14_aiv0",
+        "UB_to_L2_cluster14_aiv1",
+        "UB_to_L2_cluster15_aiv0",
+        "UB_to_L2_cluster15_aiv1",
+        "UB_to_L2_cluster16_aiv0",
+        "UB_to_L2_cluster16_aiv1",
+        "UB_to_L2_cluster17_aiv0",
+        "UB_to_L2_cluster17_aiv1",
+        "UB_to_L2_cluster18_aiv0",
+        "UB_to_L2_cluster18_aiv1",
+        "UB_to_L2_cluster19_aiv0",
+        "UB_to_L2_cluster19_aiv1",
+        "UB_to_L2_cluster20_aiv0",
+        "UB_to_L2_cluster20_aiv1",
+        "UB_to_L2_cluster21_aiv0",
+        "UB_to_L2_cluster21_aiv1",
+        "UB_to_L2_cluster22_aiv0",
+        "UB_to_L2_cluster22_aiv1",
+        "UB_to_L2_cluster23_aiv0",
+        "UB_to_L2_cluster23_aiv1",
+        "UB_to_L2_cluster24_aiv0",
+        "UB_to_L2_cluster24_aiv1",
+        "UB_to_L2_cluster25_aiv0",
+        "UB_to_L2_cluster25_aiv1",
+        "UB_to_L2_cluster26_aiv0",
+        "UB_to_L2_cluster26_aiv1",
+        "UB_to_L2_cluster27_aiv0",
+        "UB_to_L2_cluster27_aiv1",
+        "UB_to_L2_cluster28_aiv0",
+        "UB_to_L2_cluster28_aiv1",
+        "UB_to_L2_cluster29_aiv0",
+        "UB_to_L2_cluster29_aiv1",
+        "UB_to_L2_cluster30_aiv0",
+        "UB_to_L2_cluster30_aiv1",
+        "UB_to_L2_cluster31_aiv0",
+        "UB_to_L2_cluster31_aiv1"
+      ],
+      "bandwidth": {
+        "read": 5309266785106.315,
+        "write": 5309266785106.315,
+        "shared": true,
+        "total": 5309266785106.315
+      },
+      "model": {
+        "kind": "dynamic",
+        "units": {
+          "UB_to_L2_cluster0_aiv0": "cluster0.aiv0",
+          "UB_to_L2_cluster0_aiv1": "cluster0.aiv1",
+          "UB_to_L2_cluster1_aiv0": "cluster1.aiv0",
+          "UB_to_L2_cluster1_aiv1": "cluster1.aiv1",
+          "UB_to_L2_cluster2_aiv0": "cluster2.aiv0",
+          "UB_to_L2_cluster2_aiv1": "cluster2.aiv1",
+          "UB_to_L2_cluster3_aiv0": "cluster3.aiv0",
+          "UB_to_L2_cluster3_aiv1": "cluster3.aiv1",
+          "UB_to_L2_cluster4_aiv0": "cluster4.aiv0",
+          "UB_to_L2_cluster4_aiv1": "cluster4.aiv1",
+          "UB_to_L2_cluster5_aiv0": "cluster5.aiv0",
+          "UB_to_L2_cluster5_aiv1": "cluster5.aiv1",
+          "UB_to_L2_cluster6_aiv0": "cluster6.aiv0",
+          "UB_to_L2_cluster6_aiv1": "cluster6.aiv1",
+          "UB_to_L2_cluster7_aiv0": "cluster7.aiv0",
+          "UB_to_L2_cluster7_aiv1": "cluster7.aiv1",
+          "UB_to_L2_cluster8_aiv0": "cluster8.aiv0",
+          "UB_to_L2_cluster8_aiv1": "cluster8.aiv1",
+          "UB_to_L2_cluster9_aiv0": "cluster9.aiv0",
+          "UB_to_L2_cluster9_aiv1": "cluster9.aiv1",
+          "UB_to_L2_cluster10_aiv0": "cluster10.aiv0",
+          "UB_to_L2_cluster10_aiv1": "cluster10.aiv1",
+          "UB_to_L2_cluster11_aiv0": "cluster11.aiv0",
+          "UB_to_L2_cluster11_aiv1": "cluster11.aiv1",
+          "UB_to_L2_cluster12_aiv0": "cluster12.aiv0",
+          "UB_to_L2_cluster12_aiv1": "cluster12.aiv1",
+          "UB_to_L2_cluster13_aiv0": "cluster13.aiv0",
+          "UB_to_L2_cluster13_aiv1": "cluster13.aiv1",
+          "UB_to_L2_cluster14_aiv0": "cluster14.aiv0",
+          "UB_to_L2_cluster14_aiv1": "cluster14.aiv1",
+          "UB_to_L2_cluster15_aiv0": "cluster15.aiv0",
+          "UB_to_L2_cluster15_aiv1": "cluster15.aiv1",
+          "UB_to_L2_cluster16_aiv0": "cluster16.aiv0",
+          "UB_to_L2_cluster16_aiv1": "cluster16.aiv1",
+          "UB_to_L2_cluster17_aiv0": "cluster17.aiv0",
+          "UB_to_L2_cluster17_aiv1": "cluster17.aiv1",
+          "UB_to_L2_cluster18_aiv0": "cluster18.aiv0",
+          "UB_to_L2_cluster18_aiv1": "cluster18.aiv1",
+          "UB_to_L2_cluster19_aiv0": "cluster19.aiv0",
+          "UB_to_L2_cluster19_aiv1": "cluster19.aiv1",
+          "UB_to_L2_cluster20_aiv0": "cluster20.aiv0",
+          "UB_to_L2_cluster20_aiv1": "cluster20.aiv1",
+          "UB_to_L2_cluster21_aiv0": "cluster21.aiv0",
+          "UB_to_L2_cluster21_aiv1": "cluster21.aiv1",
+          "UB_to_L2_cluster22_aiv0": "cluster22.aiv0",
+          "UB_to_L2_cluster22_aiv1": "cluster22.aiv1",
+          "UB_to_L2_cluster23_aiv0": "cluster23.aiv0",
+          "UB_to_L2_cluster23_aiv1": "cluster23.aiv1",
+          "UB_to_L2_cluster24_aiv0": "cluster24.aiv0",
+          "UB_to_L2_cluster24_aiv1": "cluster24.aiv1",
+          "UB_to_L2_cluster25_aiv0": "cluster25.aiv0",
+          "UB_to_L2_cluster25_aiv1": "cluster25.aiv1",
+          "UB_to_L2_cluster26_aiv0": "cluster26.aiv0",
+          "UB_to_L2_cluster26_aiv1": "cluster26.aiv1",
+          "UB_to_L2_cluster27_aiv0": "cluster27.aiv0",
+          "UB_to_L2_cluster27_aiv1": "cluster27.aiv1",
+          "UB_to_L2_cluster28_aiv0": "cluster28.aiv0",
+          "UB_to_L2_cluster28_aiv1": "cluster28.aiv1",
+          "UB_to_L2_cluster29_aiv0": "cluster29.aiv0",
+          "UB_to_L2_cluster29_aiv1": "cluster29.aiv1",
+          "UB_to_L2_cluster30_aiv0": "cluster30.aiv0",
+          "UB_to_L2_cluster30_aiv1": "cluster30.aiv1",
+          "UB_to_L2_cluster31_aiv0": "cluster31.aiv0",
+          "UB_to_L2_cluster31_aiv1": "cluster31.aiv1"
+        }
+      }
+    }
+  ]
+}

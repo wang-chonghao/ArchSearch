@@ -1,0 +1,296 @@
+{
+  "source": {
+    "repository": "TileSim local checkout tilesim-master",
+    "commit": "597bc5aa7b08a66527ad91dd341ca6adb4461cd2",
+    "files": [
+      {
+        "path": "core/config/arc_config/950DT_9582/950DT_9582.yaml",
+        "sha256": "85efe4cc71e513b6bc638e556724a2e36d907e1c02dadfd0be11c7254de2ee78"
+      },
+      {
+        "path": "core/config/arc_config/950DT_9582/performance_950DT_9582.yaml",
+        "sha256": "5d299bcb226656b27afefda1f142420d725f461378a4a8d8c575b57faed9fad7"
+      },
+      {
+        "path": "core/config/arc_config/950DT_9582/cube_950DT_9582.yaml",
+        "sha256": "b353ae52fda827e9df14081bb67df384c50364fe857101716e186b2f462a2096"
+      },
+      {
+        "path": "core/config/arc_config/950DT_9582/ARCH_MODEL_SOURCE.md",
+        "sha256": "b6125f2d6cf9fa5c031518b1e2096e64e0c82b059f408c0701678636daf60700"
+      },
+      {
+        "path": "core/config/arc_config/910B1/vec_cycle_910B1.csv",
+        "sha256": "da916f035019521be41bf54dc09c318fdf2f1b98e17fb3097588a1b3e17957a9"
+      },
+      {
+        "path": "core/arch/performance/bandwidth.py",
+        "sha256": "5b67d33883515a81f335bbfb42140776444d19d07fb35f3c1b3efcb4bd73271f"
+      },
+      {
+        "path": "core/arch/performance/cube.py",
+        "sha256": "7c11d3ac02a3e00cab4f00cf99c38198f76ce41c4828c541fb7badaa044e3a7a"
+      }
+    ]
+  },
+  "clock_hz": 1650000000.0,
+  "aiv_clock_hz": 1650000000.0,
+  "bandwidth_reference": {
+    "GM->UB": {
+      "model": "percore_uniform_curve_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 208080259706.8264,
+        "64": 4270617213448.7686
+      }
+    },
+    "GM->L1": {
+      "model": "percore_uniform_curve_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 223777327132.9249,
+        "32": 4344249998967.99
+      }
+    },
+    "L2->L1": {
+      "model": "percore_quantized_bandwidth_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 164549146458.06897,
+        "32": 5265572686658.207
+      }
+    },
+    "UB->UB": {
+      "model": "percore_inverse_power_saturation_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 358800781337.71985,
+        "64": 22963250005614.07
+      }
+    },
+    "UB->L1": {
+      "model": "percore_quantized_bandwidth_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 210854324505.79303,
+        "64": 13494676768370.754
+      }
+    },
+    "L1->L0A": {
+      "model": "percore_inverse_power_saturation_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 416967756906.1279,
+        "32": 13342968220996.094
+      }
+    },
+    "L1->L0B": {
+      "model": "percore_inverse_power_saturation_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 416967756906.1279,
+        "32": 13342968220996.094
+      }
+    },
+    "L0C->L1": {
+      "model": "percore_inverse_power_saturation_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 210023442053.38013,
+        "32": 6720750145708.164
+      }
+    },
+    "L0C->UB": {
+      "model": "percore_short_linear_quantized_completion_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 209638503702.3752,
+        "32": 6708432118476.007
+      }
+    },
+    "L2->GM": {
+      "model": "percore_alignment_latency_dual_ceiling_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 500805688371.4864,
+        "32": 12655034937293.28
+      }
+    },
+    "L2->UB": {
+      "model": "percore_uniform_curve_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 164809427360.74225,
+        "64": 5263261294792.234
+      }
+    },
+    "UB->GM": {
+      "model": "percore_uniform_curve_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 92837467591.2888,
+        "64": 3853276185387.0815
+      }
+    },
+    "UB->L2": {
+      "model": "percore_uniform_curve_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 64,
+      "aggregate_Bps": {
+        "1": 212811611537.57928,
+        "64": 5309266785106.315
+      }
+    },
+    "L0C->GM": {
+      "model": "percore_alignment_latency_dual_ceiling_v1",
+      "reference_bytes_per_core": 65536,
+      "reference_cores": 32,
+      "aggregate_Bps": {
+        "1": 500805688371.4864,
+        "32": 12655034937293.28
+      }
+    }
+  },
+  "cube_formula": "steady state 2*16*16*k_elements_per_work*clock_hz; excludes startup, tails, K alignment",
+  "vector_formula": "256 bytes / dtype_bytes / computing_cycles * aiv_clock_hz",
+  "vector_records": [
+    {
+      "operation": "sub.fp16",
+      "intrinsic": "VSUB",
+      "computing_cycles": 2.0,
+      "rate": 105600000000.0
+    },
+    {
+      "operation": "sub.fp32",
+      "intrinsic": "VSUB",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "sqrt.fp32",
+      "intrinsic": "VSQRT",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "sqrt.fp16",
+      "intrinsic": "VSQRT",
+      "computing_cycles": 4.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "mul.fp16",
+      "intrinsic": "VMUL",
+      "computing_cycles": 2.0,
+      "rate": 105600000000.0
+    },
+    {
+      "operation": "mul.fp32",
+      "intrinsic": "VMUL",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "min.fp16",
+      "intrinsic": "VMIN",
+      "computing_cycles": 2.0,
+      "rate": 105600000000.0
+    },
+    {
+      "operation": "min.fp32",
+      "intrinsic": "VMIN",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "max.fp16",
+      "intrinsic": "VMAX",
+      "computing_cycles": 2.0,
+      "rate": 105600000000.0
+    },
+    {
+      "operation": "max.fp32",
+      "intrinsic": "VMAX",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "exp.fp16",
+      "intrinsic": "VEXP",
+      "computing_cycles": 4.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "exp.fp32",
+      "intrinsic": "VEXP",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "div.fp16",
+      "intrinsic": "VDIV",
+      "computing_cycles": 8.0,
+      "rate": 26400000000.0
+    },
+    {
+      "operation": "div.fp32",
+      "intrinsic": "VDIV",
+      "computing_cycles": 4.0,
+      "rate": 26400000000.0
+    },
+    {
+      "operation": "add.fp16",
+      "intrinsic": "VADD",
+      "computing_cycles": 2.0,
+      "rate": 105600000000.0
+    },
+    {
+      "operation": "add.fp32",
+      "intrinsic": "VADD",
+      "computing_cycles": 2.0,
+      "rate": 52800000000.0
+    },
+    {
+      "operation": "abs.fp16",
+      "intrinsic": "VABS",
+      "computing_cycles": 1.0,
+      "rate": 211200000000.0
+    },
+    {
+      "operation": "abs.fp32",
+      "intrinsic": "VABS",
+      "computing_cycles": 1.0,
+      "rate": 105600000000.0
+    }
+  ],
+  "nonbinding_storage_envelopes": {
+    "local_Bps": 7783458363883.8545,
+    "global_Bps": 130189359519108.34
+  },
+  "omitted_paths": {
+    "UB->UB": "same-buffer copy; no artificial storage self-loop",
+    "L2->GM": "source aliases L0C->GM, represented only once"
+  },
+  "limitations": [
+    "GM/L2 curves are alternate source services, not consecutive physical hops. No unsupported GM->L2 link is invented.",
+    "Dynamic per-path pool caps approximate the reference full-chip curve; not exact size/core-count interpolation or cross-path HBM arbitration.",
+    "L2 capacity is the SKU 128 MiB, not borrowed SDCM effective capacity. always_miss is an explicit conservative default.",
+    "UB is the 248 KiB specification; usable kernel capacity may differ.",
+    "Vector instruction timing is inherited from 910B1, not A5 calibrated.",
+    "No register capacity was supplied: AIV accesses UB at tile abstraction, no invented register file.",
+    "Zero added link latency avoids double counting startup embedded in effective bandwidth.",
+    "Per-path read/write fields are symmetric placeholders on directed links, not independent reverse links."
+  ]
+}

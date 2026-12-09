@@ -92,9 +92,9 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if self.path == "/api/catalog":
                 self.reply(200, catalog())
-            elif self.path in ("/api/preset/ppu15", "/api/preset/synthetic"):
+            elif self.path in ("/api/preset/ppu15", "/api/preset/synthetic", "/api/preset/npu950dt_9582"):
                 source = ROOT / (
-                    "ArchDSL/ppu15.json" if self.path.endswith("ppu15") else "architectures/synthetic.json"
+                    {"ppu15":"ArchDSL/ppu15.json", "synthetic":"architectures/synthetic.json", "npu950dt_9582":"ArchDSL/NPU950DT_9582.json"}[self.path.rsplit("/",1)[-1]]
                 )
                 self.reply(200, validate(json.loads(source.read_text(encoding="utf-8"))))
             elif self.path in ("/", "/app.js", "/style.css", "/checks.js", "/data.js"):

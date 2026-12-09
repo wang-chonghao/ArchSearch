@@ -1,0 +1,12 @@
+{
+  "schema": "archsearch.architecture-instance.v1",
+  "architecture": "NPU950DT_9582",
+  "backend": "json",
+  "model_api": "archsearch.architecture.v1",
+  "status": "assembled",
+  "files": {
+    "README.md": "f64fcbce6d45cadd457b256b4386f254329465d5a72e58ec435eabfacbf2142c",
+    "architecture.json": "8fb225fe44030e9902a7aa3282beb6e318b5e39e46c3a99431fbc835363af309",
+    "source.json": "087ffd801da66c332647a5ba6f02039f29f909f132b5f248d9be8541ca649149"
+  }
+}
