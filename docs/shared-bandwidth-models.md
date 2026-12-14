@@ -3,7 +3,9 @@
 # Shared bandwidth models
 
 Point-to-point links retain bandwidth and latency. Shared bandwidth pools optionally select
-one of three models. A missing model preserves the existing exclusive-service simulator.
+one of three models. New configurations should use [storage bandwidth ports](storage-bandwidth-ports.md).
+All plans now use the same event engine; adding a policy does not switch unrelated timing rules.
+A missing model uses the engine's default request sharing under aggregate bandwidth limits.
 
 ```json
 {

@@ -8,7 +8,7 @@ from archsearch.components.bandwidth import Bandwidth
 from archsearch.components.models import BufferCache, Compute, Interconnect, Storage, parse_component
 from archsearch.components.ports import Port
 from archsearch.models.cache.strategies import default_policies
-from archsearch.validation import ancestors, fields, name, names, require, sequence, unique
+from archsearch.validation import ancestors, fields, name, names, number, require, sequence, unique
 
 
 @dataclass(frozen=True)
@@ -25,6 +25,7 @@ class ComponentGroup:
     template: str
     parent: str | None
     members: tuple[str, ...]
+    max_resident_tasks: int | None = None
 
 
 @dataclass(frozen=True)
@@ -39,6 +40,7 @@ class Architecture:
     link_ports: Mapping[str, tuple[str, str]]
     compute_port_access: Mapping[str, tuple[str, ...]]
     groups: Mapping[str, ComponentGroup]
+    bandwidth_ports: Mapping = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, raw, policies=None):
@@ -48,6 +50,8 @@ class Architecture:
             ("shared_bandwidth", "description", "groups", "port_aliases"),
         )
         require(raw["schema"] == "archsearch.architecture.v1", "unsupported architecture schema")
+        from .bandwidth_ports import extract_ports, port_pools
+        raw, bandwidth_ports = extract_ports(raw)
         policies = policies or default_policies()
         components = unique(
             (parse_component(c, policies) for c in sequence(raw["components"], "components")), "components"
@@ -68,9 +72,11 @@ class Architecture:
         for key, item in fields_mapping(raw.get("groups", {}), "groups").items():
             name(key)
             require(":" not in key and key not in components, f"group id collision: {key}")
-            fields(item, ("template", "parent", "members"), context=key)
+            fields(item, ("template", "parent", "members"), ("max_resident_tasks",), context=key)
             groups[key] = ComponentGroup(
-                key, name(item["template"]), item["parent"], names(item["members"], key)
+                key, name(item["template"]), item["parent"], names(item["members"], key),
+                number(item["max_resident_tasks"], "max_resident_tasks", integer=True)
+                if "max_resident_tasks" in item else None,
             )
         ancestry = ancestors(
             {key: () if g.parent is None else (name(g.parent),) for key, g in groups.items()}
@@ -174,8 +180,13 @@ class Architecture:
                     endpoint for port in components[unit].ports for endpoint in port_access[port.id]
                 )
             )
+        generated_pools = port_pools(bandwidth_ports, components, owners)
+        for port_pool in generated_pools:
+            for legacy in raw.get("shared_bandwidth", []):
+                require(set(port_pool["links"]) != set(legacy["links"]),
+                        "same link set declared in both a storage port and legacy shared_bandwidth")
         shared = []
-        for item in sequence(raw.get("shared_bandwidth", []), "shared_bandwidth"):
+        for item in sequence(raw.get("shared_bandwidth", []) + generated_pools, "shared_bandwidth"):
             fields(item, ("id", "links", "bandwidth"), ("model",))
             refs = names(item["links"], "shared links")
             require(
@@ -199,6 +210,7 @@ class Architecture:
             MappingProxyType(link_ports),
             MappingProxyType(port_access),
             MappingProxyType(groups),
+            MappingProxyType(bandwidth_ports),
         )
 
 

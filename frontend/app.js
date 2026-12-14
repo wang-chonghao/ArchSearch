@@ -61,6 +61,16 @@ function renderInspector(){
   }
   if(kind==='group'){
     box.append(element('p',`模板标签：${item.template} · ${item.members.length} 个直接成员`,'hint'));
+    const limit=input('最大驻留 Task 数（留空不限制）',item.max_resident_tasks,'number');
+    limit.min=1;limit.step=1;
+    box.append(button('保存驻留上限',()=>{
+      const n=Number(limit.value);
+      if(limit.validity.badInput||limit.value!==''&&(!Number.isSafeInteger(n)||n<1))throw Error('驻留上限必须为正整数');
+      checkpoint();
+      if(limit.value==='')delete item.max_resident_tasks;
+      else item.max_resident_tasks=n;
+      changed();
+    }));
     box.append(button('进入组件组',()=>setScope(selection.id)));
     box.append(button('删除空组件组',()=>{if(item.members.length)throw Error('请先移出或删除组内成员。');checkpoint();const id=selection.id;for(const g of Object.values(groups()))g.members=g.members.filter(x=>x!==id);delete doc.groups[id];for(const alias of Object.keys(doc.port_aliases||{}))if(alias.startsWith(id+':'))delete doc.port_aliases[alias];selection=null;changed();},'danger'));return;
   }
@@ -74,7 +84,7 @@ function renderInspector(){
     box.append(button('删除带宽组',()=>{checkpoint();doc.shared_bandwidth=doc.shared_bandwidth.filter(p=>p.id!==selection.id);selection=null;changed();},'danger'));return;
   }
   const parentGroup=select('所属组件组',['(root)',...Object.keys(groups())],owners()[item.id]||'(root)');
-  let cap,src,dst,latency,access,readRate,writeRate,sharedRate,totalRate;
+  let cap,src,dst,latency,access,readRate,writeRate,sharedRate,totalRate,bandwidthPorts;
   if(item.capacity_bytes!==undefined)cap=input('容量（bytes）',item.capacity_bytes,'number');
   if(item.type==='interconnect'){src=select('源存储端点',endpoints(),item.src);dst=select('目标存储端点',endpoints(),item.dst);latency=input('延迟（ns）',Number(item.latency_seconds||0)*1e9,'number');
     readRate=input('读带宽（B/s）',item.bandwidth?.read,'number');writeRate=input('写带宽（B/s）',item.bandwidth?.write,'number');
@@ -83,10 +93,11 @@ function renderInspector(){
     for(const pool of doc.shared_bandwidth||[])if(pool.links.includes(item.id))box.append(button(`查看共享带宽组：${pool.id}`,()=>pick('pool',pool.id)));
   }
   if(item.type==='compute')access=area('可访问的存储端点 / 端口',doc.compute_access[item.id]||[]);
-  const advanced=clone(item);delete advanced.id;delete advanced.type;delete advanced.capacity_bytes;if(src){delete advanced.src;delete advanced.dst;delete advanced.latency_seconds;delete advanced.bandwidth;}
+  if(!['compute','interconnect'].includes(item.type)){bandwidthPorts=area('带宽端口（总带宽 B/s、policy、links；可选 parameters）',item.ports||{});box.append(element('p','端口示例：{"cores":{"bandwidth":1000000000,"policy":"dynamic","links":["link0"]}}。同一端口内所有连接共享总预算；按对端所属组分配，可在 parameters.units 中明确指定。','hint'));}
+  const advanced=clone(item);delete advanced.ports;delete advanced.id;delete advanced.type;delete advanced.capacity_bytes;if(src){delete advanced.src;delete advanced.dst;delete advanced.latency_seconds;delete advanced.bandwidth;}
   const attributes=area('组件属性（operations / bandwidth / 策略）',advanced);
-  box.append(button('应用组件属性',()=>{const attrs=JSON.parse(attributes.value);if('id' in attrs||'type' in attrs)throw Error('ID 和组件类型不可在属性区覆盖。');const next={...attrs,id:item.id,type:item.type};if(cap)next.capacity_bytes=Number(cap.value);if(src)Object.assign(next,{src:src.value,dst:dst.value,latency_seconds:Number(latency.value)/1e9,bandwidth:{...clone(item.bandwidth||{}),read:Number(readRate.value),write:Number(writeRate.value),shared:sharedRate.value==='是'}});if(src){if(sharedRate.value==='是')next.bandwidth.total=Number(totalRate.value);else delete next.bandwidth.total;for(const field of [readRate,writeRate,latency,...(sharedRate.value==='是'?[totalRate]:[])])if(field.value.trim()===''||!Number.isFinite(Number(field.value))||Number(field.value)<0)throw Error('带宽和延迟必须为非负有限数值。');}const nextAccess=access?JSON.parse(access.value):null;checkpoint();for(const g of Object.values(groups()))g.members=g.members.filter(id=>id!==item.id);if(parentGroup.value!=='(root)')groups()[parentGroup.value].members.push(item.id);doc.components[doc.components.indexOf(item)]=next;if(access)doc.compute_access[item.id]=nextAccess;changed();}));
-  const row=element('div',undefined,'row');row.append(button('复制实例',()=>{checkpoint();const copy=clone(item);copy.id=freshId(item.type);doc.components.push(copy);appendMember(copy.id);if(copy.type==='compute')doc.compute_access[copy.id]=clone(doc.compute_access[item.id]||[]);selection={kind:'component',id:copy.id};changed();}),button('删除',()=>removeComponent(item.id),'danger'));box.append(row);
+  box.append(button('应用组件属性',()=>{const attrs=JSON.parse(attributes.value);if('id' in attrs||'type' in attrs)throw Error('ID 和组件类型不可在属性区覆盖。');const next={...attrs,id:item.id,type:item.type};if(cap)next.capacity_bytes=Number(cap.value);if(bandwidthPorts)next.ports=JSON.parse(bandwidthPorts.value);if(src)Object.assign(next,{src:src.value,dst:dst.value,latency_seconds:Number(latency.value)/1e9,bandwidth:{...clone(item.bandwidth||{}),read:Number(readRate.value),write:Number(writeRate.value),shared:sharedRate.value==='是'}});if(src){if(sharedRate.value==='是')next.bandwidth.total=Number(totalRate.value);else delete next.bandwidth.total;for(const field of [readRate,writeRate,latency,...(sharedRate.value==='是'?[totalRate]:[])])if(field.value.trim()===''||!Number.isFinite(Number(field.value))||Number(field.value)<0)throw Error('带宽和延迟必须为非负有限数值。');}const nextAccess=access?JSON.parse(access.value):null;check({...doc,components:doc.components.map(c=>c.id===item.id?next:c)});checkpoint();for(const g of Object.values(groups()))g.members=g.members.filter(id=>id!==item.id);if(parentGroup.value!=='(root)')groups()[parentGroup.value].members.push(item.id);doc.components[doc.components.indexOf(item)]=next;if(access)doc.compute_access[item.id]=nextAccess;changed();}));
+  const row=element('div',undefined,'row');row.append(button('复制实例',()=>{checkpoint();const copy=clone(item);copy.id=freshId(item.type);delete copy.ports;doc.components.push(copy);appendMember(copy.id);if(copy.type==='compute')doc.compute_access[copy.id]=clone(doc.compute_access[item.id]||[]);selection={kind:'component',id:copy.id};changed();}),button('删除',()=>removeComponent(item.id),'danger'));box.append(row);
 }
 function removeComponent(id){
   const removed=new Set([id]);for(const c of doc.components)if(c.type==='interconnect'&&[c.src,c.dst].some(x=>x===id||x.startsWith(id+'.')||x.startsWith(id+':')))removed.add(c.id);
@@ -96,6 +107,11 @@ function removeComponent(id){
   for(const key of Object.keys(doc.compute_access)){if(key===id||key.startsWith(id+':'))delete doc.compute_access[key];else doc.compute_access[key]=doc.compute_access[key].filter(x=>x!==id&&!x.startsWith(id+'.')&&!x.startsWith(id+':'));}
   for(const [alias,target] of Object.entries(doc.port_aliases||{}))if(removed.has(target.split(':')[0]))delete doc.port_aliases[alias];
   doc.shared_bandwidth=(doc.shared_bandwidth||[]).map(p=>{p.links=p.links.filter(x=>!removed.has(x));if(p.model)for(const link of Object.keys(p.model.units))if(removed.has(link))delete p.model.units[link];return p;}).filter(p=>p.links.length);
+  for(const c of doc.components)for(const [key,port] of Object.entries(c.ports||{})){
+    port.links=port.links.filter(link=>!removed.has(link));
+    if(port.parameters?.units)for(const link of Object.keys(port.parameters.units))if(removed.has(link))delete port.parameters.units[link];
+    if(!port.links.length)delete c.ports[key];
+  }
   selection=null;changed();
 }
 function addComponent(type){

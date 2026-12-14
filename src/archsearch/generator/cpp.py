@@ -109,6 +109,8 @@ def emit_cpp(a, stage):
         )
         compute_rows.append(row(ci[c.id], caps))
     compute_view = array("Compute", "computes", compute_rows)
+    if any(group.max_resident_tasks for group in a.groups.values()):
+        raise ValueError("native API v2 cannot export residency limits; use JSON instance")
     if any(pool.model is not None for pool in a.shared_bandwidth):
         raise ValueError("native API v2 cannot export bandwidth models; use JSON instance")
     storage_rows = []

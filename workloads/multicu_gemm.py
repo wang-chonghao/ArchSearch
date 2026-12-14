@@ -10,7 +10,7 @@ def make_workload():
     return runpy.run_path(str(Path(__file__).with_name("tiled_gemm.py")))["make_workload"]()
 
 
-def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, cached=False):
+def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, cached=False, max_resident_tasks=1):
     bw = dict(read=1e12, write=1e12, shared=True, total=1e12)
     components = [dict(id="dram", type="memory", capacity_bytes=1 << 30, bandwidth=bw)]
     if cached:
@@ -86,6 +86,8 @@ def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, c
             schema="archsearch.architecture.v1",
             id=f"synthetic_{count}cu",
             components=components,
+            groups={u: dict(template="CU", parent=None, **({} if max_resident_tasks is None else {"max_resident_tasks": max_resident_tasks}),
+                            members=list(v["roles"].values())) for u, v in units.items()},
             compute_access=access,
             shared_bandwidth=pools,
         )

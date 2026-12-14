@@ -11,7 +11,7 @@ import json
 from collections import defaultdict
 from math import prod
 
-from archsearch.components.models import BufferCache, Compute, Storage
+from archsearch.components.models import Storage
 from archsearch.validation import ancestors, fields, names, number, require
 
 from .ir import Block, evaluate
@@ -46,18 +46,7 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
         roles = {**binding.get("roles", {}), **value.get("roles", {})}
         routes = {**binding.get("routes", {}), **value.get("routes", {})}
         require(set(roles) == set(program.roles), f"{unit}: bind all roles")
-        locks = set()
-        for key, ref in roles.items():
-            component = architecture.components.get(ref if isinstance(ref, str) else ref.id)
-            require(component is not None, f"{unit}: unknown component for {key}")
-            if isinstance(component, Compute):
-                locks.add("compute:" + component.id)
-            elif isinstance(component, BufferCache):
-                locks.add("local:" + component.id + ".buffer")
-            elif isinstance(component, Storage) and component.kind in ("buffer", "register"):
-                locks.add("local:" + component.id)
-        require(bool(locks), f"{unit}: unit needs local storage or compute resources")
-        units[unit] = dict(locks=sorted(locks))
+        units[unit] = {}
         unit_bindings[unit] = dict(
             roles=roles,
             routes=routes,
@@ -67,6 +56,8 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
 
     # Only globally bound Memory roles may carry data between dispatched tasks.
     for key in program.roles:
+        require(all((ref if isinstance(ref, str) else ref.id) in architecture.components
+                    for ref in (b["roles"][key] for b in unit_bindings.values())), f"unknown component for {key}")
         components = [
             architecture.components[
                 (b["roles"][key] if isinstance(b["roles"][key], str) else b["roles"][key].id)
@@ -81,7 +72,13 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
 
     groups, templates, template_keys = [], {}, {}
     plan_cache, reserved, first_plan = {}, {}, None
-    staging = defaultdict(lambda: defaultdict(int))
+    # Charge each physical group once, even when several of its components are used.
+    parents = {member: g.id for g in architecture.groups.values() for member in g.members}
+    limits = {g.id: g.max_resident_tasks for g in architecture.groups.values() if g.max_resident_tasks}
+    global_endpoints = {c.id for c in architecture.components.values()
+                        if isinstance(c, Storage) and c.kind == "memory"}
+    requirements = {}
+    requirement_ids = {}
     global_regions = {}
     global_views = {}
     hazards = RegionFrontier()
@@ -150,6 +147,7 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
                         {**params, **dict(zip(block.axes, indices))},
                         remaining_budget,
                         external_initialized=shared_roles,
+                        task_local=True,
                         plan_cache=plan_cache,
                         prepared=prepared,
                     )
@@ -178,7 +176,7 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
                         data_ids[data_id] = global_regions[identity][0]
                         global_views[data_ids[data_id]] = info
                     else:
-                        # Fresh tile values; physical buffer is exclusively reserved until completion.
+                        # Fresh tile values; allocation is reserved until completion.
                         data_ids[data_id] = prefix + data_id
                 identity_key = id(plan["tasks"])
                 signature = signature_cache.get(identity_key)
@@ -225,8 +223,24 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
                     )
                     inputs.append((info["tensor"], bounds, info["initialized"]))
                 write_set = {data_ids[d] for d in output_ids}
+                demand = {k: v for k, v in plan["reserved_bytes"].items() if v and k not in global_endpoints}
                 for endpoint, size in stage.items():
-                    staging[endpoint][unit] = max(staging[endpoint][unit], size)
+                    demand[endpoint] = demand.get(endpoint, 0) + size
+                resource_key = (signature, tuple(sorted(demand.items())))
+                if resource_key not in requirement_ids:
+                    members = {architecture.endpoints[k].id for k in demand}
+                    members.update(plan_row["component"] for plan_row in plan["tasks"]
+                                   if plan_row["kind"] == "compute")
+                    slots = set()
+                    for member in members:
+                        while member in parents:
+                            member = parents[member]
+                            if member in limits:
+                                slots.add(member)
+                    rid = str(len(requirements))
+                    requirements[rid] = dict(bytes=demand, slots=sorted(slots))
+                    requirement_ids[resource_key] = rid
+                group.setdefault("requirements", {})[unit] = requirement_ids[resource_key]
                 require(
                     shared_access is None or shared_access == (read_set, write_set, inputs),
                     "candidate mappings change global memory effects",
@@ -288,13 +302,19 @@ def compile_dispatch(program, architecture, binding, parameters, max_tasks):
     merged["tasks"] = []
     merged["task_templates"] = templates
     merged["reserved_bytes"] = reserved
-    merged["dispatch_staging"] = {endpoint: sum(units.values()) for endpoint, units in staging.items()}
+    # Per-resident staging is included in demand. Global tensors are reserved once.
+    merged["dispatch_staging"] = {}
+    fixed = {k: v for k, v in reserved.items() if k in global_endpoints and v}
+    for request in requirements.values():
+        for endpoint, size in request["bytes"].items():
+            require(size + fixed.get(endpoint, 0) <= merged["selected_capacities"][endpoint],
+                    f"{endpoint}: full-miss staging exceeds capacity")
     merged["dispatch"] = dict(
         mode=mode,
         policy="oldest_ready",
         units=units,
         groups=groups,
-        residency="one task per overlapping compute/local-storage resource set",
+        residency="capacity", requirements=requirements, limits=limits, fixed_bytes=fixed,
     )
     merged["structured_workload"]["expanded_tasks"] = 0
     merged["structured_workload"]["compiled_tile_bindings"] = compiled_tiles

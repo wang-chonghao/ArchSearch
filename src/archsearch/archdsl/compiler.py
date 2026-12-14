@@ -62,10 +62,12 @@ def compile_architecture(raw):
             identifier = prefix + local
             members.append(identifier)
             if spec["type"] == "group":
-                fields(spec, ("type", "instances", "ports", "compute_access"), ("shared_bandwidth",))
+                fields(spec, ("type", "instances", "ports", "compute_access"), ("shared_bandwidth", "max_resident_tasks"))
                 require(reference not in stack, f"recursive group template: {reference}")
                 require(identifier not in groups, f"duplicate group id: {identifier}")
                 groups[identifier] = dict(template=reference, parent=parent, members=[])
+                if "max_resident_tasks" in spec:
+                    groups[identifier]["max_resident_tasks"] = spec["max_resident_tasks"]
                 nested = expand(spec, identifier + ".", identifier, stack + (reference,))
                 groups[identifier]["members"] = nested
                 require(isinstance(spec["ports"], dict), "group ports: expected object")
@@ -77,6 +79,13 @@ def compile_architecture(raw):
                 if spec["type"] == "interconnect":
                     spec["src"] = qualified(prefix, spec.get("src"))
                     spec["dst"] = qualified(prefix, spec.get("dst"))
+                if spec["type"] != "interconnect":
+                    for port in spec.get("ports", {}).values():
+                        port["links"] = [qualified(prefix, ref) for ref in port["links"]]
+                        parameters = port.get("parameters", {})
+                        if "units" in parameters:
+                            parameters["units"] = {qualified(prefix, link): qualified(prefix, unit)
+                                                   for link, unit in parameters["units"].items()}
                 components.append(spec)
         require(isinstance(scope["compute_access"], dict), "compute_access: expected object")
         for unit, endpoints in scope["compute_access"].items():

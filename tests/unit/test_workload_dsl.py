@@ -92,8 +92,8 @@ class WorkloadDslTests(unittest.TestCase):
         self.assertEqual(rows[1]["completion_dependencies"], [])
         self.assertIn("t0", rows[2]["completion_dependencies"])
         events = {e["id"]: e for e in result.run()["trace"]}
-        self.assertEqual(events["t1:stage:0"]["start"], 0)
-        self.assertGreaterEqual(events["t2:stage:0"]["start"], events["t0:stage:0"]["end"])
+        self.assertEqual(events["t1:compute"]["start"], 0)
+        self.assertGreaterEqual(events["t2:compute"]["start"], events["t0:hop:0:latency"]["end"])
 
     def test_partial_read_aliases_are_supported(self):
         p = Program("aliases")

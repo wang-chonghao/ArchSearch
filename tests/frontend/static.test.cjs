@@ -99,3 +99,24 @@ test('L0C transfers terminate on UB side ports in separate left and right corrid
     }
   }
 });
+
+test('storage bandwidth ports validate membership and a single allocation policy',()=>{
+ const d=structuredClone(presets.synthetic);
+ const link=d.components.find(c=>c.type==='interconnect');
+ const store=d.components.find(c=>c.id===link.src||c.id+':data'===link.src);
+ assert(store);
+ store.ports={peers:{bandwidth:1e9,policy:'dynamic',links:[link.id]}};
+ const before=JSON.stringify(d);check(d);assert.equal(JSON.stringify(d),before);
+ for(const change of [p=>p.bandwidth=0,p=>p.policy='invalid',p=>p.links=['missing'],p=>p.links=[link.id,link.id],p=>p.parameters={kind:'static'},p=>p.parameters={units:{}}]){
+  const bad=structuredClone(d);change(bad.components.find(c=>c.id===store.id).ports.peers);assert.throws(()=>check(bad));
+ }
+ const duplicate=structuredClone(d);duplicate.components.find(c=>c.id===store.id).ports.another=structuredClone(store.ports.peers);assert.throws(()=>check(duplicate));
+});
+
+test('group residency is optional and must be a positive integer',()=>{
+ const d=structuredClone(presets.ppu15);
+ const group=Object.values(d.groups)[0];
+ group.max_resident_tasks=2;
+ check(d);
+ for(const n of [0,-1,1.5,true,'2']){group.max_resident_tasks=n;assert.throws(()=>check(d));}
+});

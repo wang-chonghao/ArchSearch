@@ -361,6 +361,7 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
         "seconds": now,
         "trace": list(trace.values()),
         "dispatches": dispatcher.report(),
+        **({"residency": dispatcher.occupancy()} if dispatcher.capacity_mode else {}),
         "bandwidth_allocations": allocations,
         "bandwidth_models": specs,
         "transaction_controllers": {

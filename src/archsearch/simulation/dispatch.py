@@ -39,24 +39,58 @@ class Dispatcher:
         self.groups = self.spec["groups"] if self.spec else []
         self.chosen = {}
         self.done = set()
-        self.locked = set()
+        self.locked = set()  # Legacy serialized plans only.
+        self.capacity_mode = bool(self.spec and self.spec.get("residency") == "capacity")
+        self.used = defaultdict(int, self.spec.get("fixed_bytes", {}) if self.spec else {})
+        self.peak = dict(self.used)
+        self.slots = defaultdict(int)
+        self.active = defaultdict(int)
+        self.peak_active = defaultdict(int)
+        self.blocked = set()
+        self.pending = self.groups
+        self.dirty = True
         self.remaining = {}
         self.records = []
         self.record_by_group = {}
 
     def admit(self, now):
         """Oldest ready group first; bypass blocked groups, stable candidate tie-break."""
+        if not self.dirty:
+            return False
+        self.dirty = False
         changed = False
-        for group in self.groups:
+        waiting = []
+        for group in self.pending:
             key = group["id"]
-            if key in self.chosen or not set(group["depends"]) <= self.done:
+            if not self.done.issuperset(group["depends"]):
+                waiting.append(group)
                 continue
-            for unit in group["candidates"]:
-                locks = set(self.spec["units"][unit]["locks"])
-                if self.locked & locks:
-                    continue
+            candidates = group["candidates"]
+            if self.capacity_mode and len(candidates) > 1:
+                candidates = sorted(candidates, key=self.active.__getitem__)
+            blocked_here = key in self.blocked
+            for unit in candidates:
+                if self.capacity_mode:
+                    request = self.spec["requirements"][group["requirements"][unit]]
+                    if any(self.slots[g] >= self.spec["limits"][g] for g in request["slots"]):
+                        continue
+                    if any(self.used[k] + n > self.plan["selected_capacities"][k]
+                           for k, n in request["bytes"].items()):
+                        self.blocked.add(key)
+                        continue
+                    for k, n in request["bytes"].items():
+                        self.used[k] += n
+                        self.peak[k] = max(self.peak.get(k, 0), self.used[k])
+                    for g in request["slots"]:
+                        self.slots[g] += 1
+                    self.active[unit] += 1
+                    self.peak_active[unit] = max(self.peak_active[unit], self.active[unit])
+                else:
+                    locks = set(self.spec["units"][unit]["locks"])
+                    if self.locked & locks:
+                        continue
+                    self.locked.update(locks)
                 self.chosen[key] = unit
-                self.locked.update(locks)
                 if "templates" in group:
                     tasks = materialize(self.plan, group, unit)
                     self.load_tasks(tasks)
@@ -72,10 +106,18 @@ class Dispatcher:
                     indices=group["indices"],
                     mode=self.spec["mode"],
                 )
+                if self.capacity_mode:
+                    record["resident_bytes"] = request["bytes"]
+                    record["resident_groups"] = request["slots"]
+                    if not blocked_here:
+                        self.blocked.discard(key)
                 self.records.append(record)
                 self.record_by_group[key] = record
                 changed = True
                 break
+            else:
+                waiting.append(group)
+        self.pending = waiting
         return changed
 
     def state(self, task):
@@ -96,8 +138,22 @@ class Dispatcher:
             self.remaining[group].remove(task["id"])
         if not self.remaining[group]:
             self.done.add(group)
-            self.locked.difference_update(self.spec["units"][self.chosen[group]]["locks"])
+            self.dirty = True
+            unit = self.chosen[group]
+            if self.capacity_mode:
+                record = self.record_by_group[group]
+                for k, n in record["resident_bytes"].items():
+                    self.used[k] -= n
+                for g in record["resident_groups"]:
+                    self.slots[g] -= 1
+                self.active[unit] -= 1
+            else:
+                self.locked.difference_update(self.spec["units"][unit]["locks"])
             self.record_by_group[group]["end"] = now
+
+    def occupancy(self):
+        return dict(peak_bytes=self.peak, peak_tasks_by_unit=dict(self.peak_active),
+                    capacity_blocked_tasks=len(self.blocked))
 
     def report(self):
         if self.spec:

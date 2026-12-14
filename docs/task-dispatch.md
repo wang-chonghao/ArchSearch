@@ -43,14 +43,22 @@ result = compiled.run(timeline="outputs/dynamic_gemm.html")
 - `"placement": {"output_tiles[0,0]": "cu0", ...}`：逐 grid 元素指定。
 - Python callable：`placement(indices, candidates) -> unit_name`；JSON 映射使用前两种。
 
-动态模式不允许指定 placement，候选顺序用于空闲资源间的确定性选择，不估计未来完成时间。
+动态模式不允许指定 placement。优先选择当前驻留 Task 较少且容量足够的候选，数量相同时保留配置顺序。
 
 ## 运行时语义
 
 1. 所有 Task 实例按 DSL 声明及 grid 词典序进入队列。
 2. 派发器遍历队列，跳过依赖未完成或候选资源忙的 Task，因此后面的就绪 Task 可以先执行。
-3. 对就绪 Task，选择第一个空闲候选，绑定其计算、本地存储和路径，派发记录包含实际开始、结束和 CU。
-4. 第一版非抢占、无迁移，每个重叠计算/本地存储资源集合同时最多驻留一个 Task。即便两个 unit 名称不同，若共享 compute 或 local buffer，也不会重复占用。数据写回及异步操作全部完成后才释放资源。
+3. 对就绪 Task，检查所有容量和组件组上限，满足后一次性预留。派发记录中的 start 是驻留开始时间，计算仍需等待数据与对应 FU。
+4. 同一物理 Register、Buffer、BufferCache 的 buffer 分区按实际实例累计，跨候选别名也共享容量。各计算实例在计算期间独占。所有写回和异步操作完成后统一释放，随即重试等待任务。
+
+组件组可以设置正整数 `max_resident_tasks`，留空时仅按容量限制。对一个 Task 使用的局部存储和计算实例，所在组和所有祖先组的上限同时生效，每组只占一个名额。静态和动态派发均适用。无局部数据的纯计算 Task 如需限制同时派发数，应给计算组件所在组设置上限。旧序列化计划保留原锁语义，重新编译即可启用容量准入。C++ API v2 不支持导出驻留上限。
+
+每个 Task 只为访问过的局部 Tensor 计费，每个 Tensor 按完整声明（含双缓冲）计一次，寄存器分别按分配粒度向上对齐。共享 Memory 的声明计一次。局部 Tensor 在整个 Task 内保留，不推断最后使用时间。非 LRU 中间暂存按完整未命中路径保守预留。
+
+报告 `residency.peak_bytes` 给出各实例峰值字节（含全局固定分配），`peak_tasks_by_unit` 给出各派发位置的峰值驻留数，`capacity_blocked_tasks` 统计因容量不足至少等待过一次的不同 Task 数，不包含仅因名额受限的等待。派发记录还提供 `resident_bytes` 和 `resident_groups`。旧 `reserved_bytes` 仍表示各候选单份预留的最大值。
+
+多 CU GEMM 与 Softmax 示例显式设为单驻留，以便复现原对照。Softmax 的 setup 可传入 `max_resident_tasks=None` 取消此限制。单 CU 四行合成负载上限为 1、2、4 时，预测时间分别为 28、17、14 μs。
 5. Task 内的操作继续按 RAW/WAR/WAW、显式 depends、wait、stream 和资源约束运行，独立计算与搬运可以重叠。
 6. 在 dispatch 模式中 stream 属于各 Task 实例内部；不同 grid 元素不会因为用了同一个 stream 名称而全局串行。跨 Task 的顺序用全局数据依赖或下面的显式依赖表达。
 
@@ -76,8 +84,8 @@ dispatch 静态/动态模式统一使用现有 fluid-bandwidth 后端。旧的�
 - trace、FLOP、搬运字节、cache 及 token 统计仅包含实际选择的候选。候选副本不会发起搬运、修改 cache 或消耗 outstanding。
 - HTML 事件详情包含 dispatch group、实际 CU 和跨 Task 依赖。load/store/compute/barrier 分组仍保留，可展开资源实例。
 - 候选共享经过校验的操作模板，同形状、同资源绑定的模板复用；每个 tile 只保存模板引用、索引和全局数据身份。派发时只为实际选中的候选生成具体任务与事件。`max_tasks` 分别限制单个 grid 和单个 tile 的展开量，不再累计候选副本。
-- 仅支持顶层 Task blocks（循环放在 Task 内）；尚无多驻留 tile、抢占迁移、有限硬件队列/ROB、动态 CU 内执行单元重绑定。
-- cache 的全失效暂存容量采用每个候选 unit 的最大 Task 暂存量之和，属于保守预留；不会把所有互斥候选任务逐个相加。
+- 仅支持顶层 Task blocks（循环放在 Task 内）；尚无抢占迁移、有限硬件队列/ROB、动态 CU 内执行单元重绑定。
+- 仅实际派发的 Task 占用暂存容量，未选候选没有运行时开销。
 - 不模拟硬件派发器额外延迟或面积/功耗。
 
 ## 示例与验证

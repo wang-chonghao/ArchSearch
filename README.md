@@ -154,7 +154,7 @@ PPU 1.5 示例用于迁移与架构探索，不意味着所有参数都已实机
 - [架构设计与单位](docs/architecture-units.md)、[端口与组件组](docs/ports-and-groups.md)
 - [架构生成器](docs/architecture-generator.md)、[C++ 生成](docs/cpp-generation.md)
 - [Python 负载 DSL](docs/python-workload-dsl.md)、[Task 调度](docs/task-dispatch.md)
-- [Cache 策略](docs/cache-models.md)、[带宽策略](docs/shared-bandwidth-models.md)、[token bucket](docs/transaction-token-bucket.md)
+- [Cache 策略](docs/cache-models.md)、[存储带宽端口](docs/storage-bandwidth-ports.md)、[带宽策略](docs/shared-bandwidth-models.md)、[token bucket](docs/transaction-token-bucket.md)
 - [图形编辑器](docs/frontend-prototype.md)、[建模契约](docs/model-contract.md)
 
 部分早期设计文档保留阶段性记录；当前功能范围以本 README、对应模块文档及测试为准。

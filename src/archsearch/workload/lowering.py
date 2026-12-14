@@ -41,6 +41,7 @@ def compile_program(
     max_tasks,
     *,
     external_initialized=(),
+    task_local=False,
     plan_cache=None,
     prepared=None,
 ):
@@ -76,17 +77,6 @@ def compile_program(
                 f'{key}: BufferCache tensor allocations require port="buffer"',
             )
             placements_by_role[key] = identifier + (".buffer" if isinstance(target, BufferCache) else "")
-
-    # Reserve full declared allocations, even when only a subregion is touched.
-    allocation = {}
-    for tensor in program.tensors.values():
-        dims = [number(evaluate(n, parameters), "tensor extent", integer=True) for n in tensor.shape]
-        endpoint = placements_by_role[tensor.role.name]
-        size = prod(dims) * DTYPE_BYTES[tensor.dtype]
-        grain = getattr(targets[tensor.role.name], "allocation_granularity_bytes", None)
-        if grain:
-            size = ((size + grain - 1) // grain) * grain
-        allocation[endpoint] = allocation.get(endpoint, 0) + size
 
     routes = {}
     for key, (source, target, access) in program.routes.items():
@@ -268,9 +258,23 @@ def compile_program(
         bindings=bindings,
         active_units=binding.get("active_units", {}),
     )
+    touched = {info["tensor"] for info in region_info.values()}
+    # Reserve full declared allocations, even when only a subregion is touched.
+    allocation = {}
+    for tensor in program.tensors.values():
+        if task_local and tensor.role.name not in external_initialized and tensor.name not in touched:
+            continue
+        dims = [number(evaluate(n, parameters), "tensor extent", integer=True) for n in tensor.shape]
+        endpoint = placements_by_role[tensor.role.name]
+        size = prod(dims) * DTYPE_BYTES[tensor.dtype]
+        grain = getattr(targets[tensor.role.name], "allocation_granularity_bytes", None)
+        if grain:
+            size = ((size + grain - 1) // grain) * grain
+        allocation[endpoint] = allocation.get(endpoint, 0) + size
+
     # Bounds identify data instances, but do not enter cost/route validation.
     # Reuse an immutable validated plan for identical concrete workload shapes.
-    cache_key = json.dumps((workload, mapping), sort_keys=True) if plan_cache is not None else None
+    cache_key = json.dumps((workload, mapping, allocation), sort_keys=True) if plan_cache is not None else None
     base = plan_cache.get(cache_key) if plan_cache is not None else None
     if base is None:
         base = build_plan(
