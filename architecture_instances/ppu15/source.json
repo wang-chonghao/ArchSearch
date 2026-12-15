@@ -25,7 +25,35 @@
       },
       "latency_seconds": 7.692307692307692e-08,
       "hit_policy": "writeback_hit",
-      "miss_policy": "allocate_miss"
+      "miss_policy": "allocate_miss",
+      "ports": {
+        "fabric": {
+          "bandwidth": 2662400000000.0,
+          "policy": "per_request",
+          "links": [
+            "to_ce0",
+            "from_ce0",
+            "to_ce1",
+            "from_ce1",
+            "to_ce2",
+            "from_ce2",
+            "to_ce3",
+            "from_ce3",
+            "to_ce4",
+            "from_ce4",
+            "to_ce5",
+            "from_ce5",
+            "to_ce6",
+            "from_ce6",
+            "to_ce7",
+            "from_ce7",
+            "to_ce8",
+            "from_ce8",
+            "to_ce9",
+            "from_ce9"
+          ]
+        }
+      }
     },
     "L2": {
       "type": "cache",
@@ -98,7 +126,7 @@
         }
       }
     },
-    "SIMD": {
+    "VALU": {
       "type": "compute",
       "operations": {
         "add.float16": {
@@ -251,8 +279,8 @@
           "template": "CUBE"
         },
         {
-          "id": "simd",
-          "template": "SIMD"
+          "id": "valu",
+          "template": "VALU"
         },
         {
           "id": "sfu",
@@ -273,6 +301,66 @@
         {
           "id": "register",
           "template": "REGISTER"
+        },
+        {
+          "id": "tsm_to_register",
+          "template": "link",
+          "attributes": {
+            "src": "tsm:data",
+            "dst": "register:data",
+            "bandwidth": {
+              "read": 166400000000.0,
+              "write": 0,
+              "shared": true,
+              "total": 166400000000.0
+            },
+            "latency_seconds": 0
+          }
+        },
+        {
+          "id": "register_to_tsm",
+          "template": "link",
+          "attributes": {
+            "src": "register:data",
+            "dst": "tsm:data",
+            "bandwidth": {
+              "read": 0,
+              "write": 166400000000.0,
+              "shared": true,
+              "total": 166400000000.0
+            },
+            "latency_seconds": 0
+          }
+        },
+        {
+          "id": "kvd_to_register",
+          "template": "link",
+          "attributes": {
+            "src": "kvd:data",
+            "dst": "register:data",
+            "bandwidth": {
+              "read": 166400000000.0,
+              "write": 0,
+              "shared": true,
+              "total": 166400000000.0
+            },
+            "latency_seconds": 0
+          }
+        },
+        {
+          "id": "register_to_kvd",
+          "template": "link",
+          "attributes": {
+            "src": "register:data",
+            "dst": "kvd:data",
+            "bandwidth": {
+              "read": 0,
+              "write": 166400000000.0,
+              "shared": true,
+              "total": 166400000000.0
+            },
+            "latency_seconds": 0
+          }
         }
       ],
       "ports": {
@@ -282,10 +370,9 @@
       },
       "compute_access": {
         "cube": [
-          "tsm:data",
           "register:data"
         ],
-        "simd": [
+        "valu": [
           "register:data"
         ],
         "sfu": [
@@ -3261,38 +3348,5 @@
       }
     }
   ],
-  "compute_access": {},
-  "shared_bandwidth": [
-    {
-      "id": "llc_fabric",
-      "links": [
-        "to_ce0",
-        "from_ce0",
-        "to_ce1",
-        "from_ce1",
-        "to_ce2",
-        "from_ce2",
-        "to_ce3",
-        "from_ce3",
-        "to_ce4",
-        "from_ce4",
-        "to_ce5",
-        "from_ce5",
-        "to_ce6",
-        "from_ce6",
-        "to_ce7",
-        "from_ce7",
-        "to_ce8",
-        "from_ce8",
-        "to_ce9",
-        "from_ce9"
-      ],
-      "bandwidth": {
-        "read": 2662400000000.0,
-        "write": 2662400000000.0,
-        "shared": true,
-        "total": 2662400000000.0
-      }
-    }
-  ]
+  "compute_access": {}
 }

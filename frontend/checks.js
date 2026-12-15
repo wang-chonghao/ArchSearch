@@ -9,8 +9,8 @@ function bandwidth(b,where){assert(object(b),where+'：缺少带宽对象');numb
 function validate(raw,catalog){
  assert(object(raw)&&raw.schema==='archsearch.architecture.v1','请导入展开后的 architecture.v1 JSON；模板 ArchDSL 请先在本地运行 archsearch generate。');
  const d=structuredClone(raw);assert(name(d.id),'架构 ID 不能为空');assert(Array.isArray(d.components),'components 必须是数组');
- d.compute_access??={};d.shared_bandwidth??=[];d.groups??={};d.port_aliases??={};
- assert(object(d.compute_access)&&object(d.groups)&&object(d.port_aliases)&&Array.isArray(d.shared_bandwidth),'架构属性格式错误');
+ d.compute_access??={};d.groups??={};d.port_aliases??={};
+ assert(object(d.compute_access)&&object(d.groups)&&object(d.port_aliases),'架构属性格式错误');
  const cs=new Map();
  for(const c of d.components){assert(object(c)&&name(c.id)&&!cs.has(c.id), '组件 ID 为空、重复或无效');assert(Object.hasOwn(catalog,c.type),'未知组件类型 '+c.type);cs.set(c.id,c);
   if(c.type==='compute'){assert(object(c.operations)&&Object.keys(c.operations).length,'计算单元需要 operations');for(const [op,v] of Object.entries(c.operations)){assert(name(op)&&object(v),'无效计算能力');number(v.rate,c.id+'.'+op+'.rate',true);assert(['FLOP/s','element_op/s'].includes(v.unit),'算力单位应为 FLOP/s 或 element_op/s');}}
@@ -18,7 +18,13 @@ function validate(raw,catalog){
   if(c.type==='interconnect'){bandwidth(c.bandwidth,c.id);number(c.latency_seconds,c.id+'.latency_seconds');}
   else if(c.latency_seconds!=null)number(c.latency_seconds,c.id+'.latency_seconds');
   if(c.type==='register')for(const key of ['word_bytes','allocation_granularity_bytes'])if(c[key]!=null)number(c[key],c.id+'.'+key,true,true);
-  if(['cache','buffer_cache'].includes(c.type)){for(const key of ['hit_policy','miss_policy','replacement_policy'])if(key!=='replacement_policy'||c[key]!==undefined)assert(name(c[key]),c.id+'：缺少 '+key);}
+  if(['cache','buffer_cache'].includes(c.type)){for(const key of ['hit_policy','miss_policy','replacement_policy'])if(c[key]!==undefined)assert(name(c[key]),c.id+'：无效 '+key);
+   assert((c.hit_policy===undefined)===(c.miss_policy===undefined),'旧策略必须成对提供');
+   const {write_policy:w='write_evict',write_allocate_policy:a='no_write_allocate'}=c;
+   assert(['write_back','write_through','write_evict'].includes(w)&&['no_write_allocate','fetch_on_write'].includes(a),'未知缓存写策略');
+   assert(c.replacement_policy===undefined||['lru','always_miss'].includes(c.replacement_policy),'未知替换策略');
+   assert(w!=='write_evict'||a==='no_write_allocate','write_evict 要求 no_write_allocate');
+   assert(c.replacement_policy!=='always_miss'||w==='write_evict','always_miss 不保留写入数据');}
  }
  const owner=new Map();
  for(const [id,g] of Object.entries(d.groups)){assert(name(id)&&!cs.has(id)&&object(g)&&Array.isArray(g.members),'组件组无效 '+id);if(g.max_resident_tasks!==undefined)number(g.max_resident_tasks,id+'.max_resident_tasks',true,true);for(const member of g.members){assert(cs.has(member)||Object.hasOwn(d.groups,member),'组成员不存在 '+member);assert(!owner.has(member),'成员属于多个组 '+member);owner.set(member,id);}}
@@ -28,21 +34,19 @@ function validate(raw,catalog){
  for(const [alias,target] of Object.entries(d.port_aliases)){assert(name(alias),'无效别名');const resolved=resolve(target),[id,port]=resolved.split(':');if(cs.get(id)?.type==='compute')assert(['inputs','outputs'].includes(port),'无效计算端口');else endpoint(resolved);}
  for(const c of cs.values())if(c.type==='interconnect'){const a=endpoint(c.src),b=endpoint(c.dst);assert(a!==b,c.id+'：连线起点和终点相同');}
  for(const [ref,stores] of Object.entries(d.compute_access)){const [id,port]=resolve(ref).split(':');assert(cs.get(id)?.type==='compute'&&(port===undefined||['inputs','outputs'].includes(port)),'计算访问引用无效 '+ref);assert(Array.isArray(stores),'计算访问必须是数组');stores.forEach(endpoint);}
- const pools=new Set();for(const pool of d.shared_bandwidth){assert(object(pool)&&name(pool.id)&&!pools.has(pool.id),'带宽组 ID 无效或重复');pools.add(pool.id);assert(Array.isArray(pool.links)&&pool.links.length&&new Set(pool.links).size===pool.links.length,'带宽组需要不重复的连线');for(const link of pool.links)assert(cs.get(link)?.type==='interconnect','带宽组引用未知连线 '+link);bandwidth(pool.bandwidth,pool.id);if(pool.model){assert(['static','dynamic','token_bucket'].includes(pool.model.kind),'未知带宽策略');assert(object(pool.model.units)&&Object.keys(pool.model.units).length===pool.links.length&&pool.links.every(k=>name(pool.model.units[k])),'每条连线必须指定下级单元');}}
+ assert(!Object.hasOwn(d,'shared_bandwidth'),'旧版带宽组已移除，请将 shared_bandwidth 迁移至存储组件 ports');
  for(const c of cs.values())if(c.ports!==undefined){
   assert(!['compute','interconnect'].includes(c.type)&&object(c.ports),'带宽端口只能属于存储组件');
   const claimed=new Set();
   for(const [key,p] of Object.entries(c.ports)){
    assert(name(key)&&!key.includes(':')&&object(p),'无效带宽端口');number(p.bandwidth,c.id+'.'+key+'.bandwidth',true);
-   assert(['static','dynamic','token_bucket'].includes(p.policy),'未知端口策略');
+   assert(['per_request','static','dynamic','token_bucket'].includes(p.policy),'未知端口策略');
    assert(Array.isArray(p.links)&&p.links.length&&new Set(p.links).size===p.links.length,'端口需要不重复的连接');
-   const portId=c.id+':'+key;assert(!pools.has(portId),'带宽资源 ID 重复 '+portId);pools.add(portId);
-   assert(!d.shared_bandwidth.some(pool=>pool.links.length===p.links.length&&pool.links.every(ref=>p.links.includes(ref))),'不能在端口和旧带宽组中重复定义同一组连线');
    for(const ref of p.links){const link=cs.get(ref);assert(link?.type==='interconnect','端口引用未知连线 '+ref);
-    assert([endpoint(link.src),endpoint(link.dst)].some(id=>id===c.id||['.buffer','.cache'].some(part=>id===c.id+part)),'端口连线未连接所属存储 '+ref);
+    assert([endpoint(link.src),endpoint(link.dst)].some(id=>id===c.id||c.type==='buffer_cache'&&['.buffer','.cache'].some(part=>id===c.id+part)),'端口连线未连接所属存储 '+ref);
     assert(!claimed.has(ref),'同一存储上的连线不能属于多个带宽端口');claimed.add(ref);
    }
-   if(p.parameters!==undefined){assert(object(p.parameters)&&!Object.hasOwn(p.parameters,'kind'),'端口参数无效');if(p.parameters.units)assert(object(p.parameters.units)&&Object.keys(p.parameters.units).length===p.links.length&&p.links.every(id=>name(p.parameters.units[id])),'units 必须覆盖端口所有连线');}
+   if(p.parameters!==undefined){assert(object(p.parameters)&&!Object.hasOwn(p.parameters,'kind'),'端口参数无效');if(p.policy==='per_request')assert(!Object.keys(p.parameters).length,'按请求均分无需策略参数');if(Object.hasOwn(p.parameters,'units'))assert(object(p.parameters.units)&&Object.keys(p.parameters.units).length===p.links.length&&p.links.every(id=>name(p.parameters.units[id])),'units 必须覆盖端口所有连线');}
    if(p.policy==='token_bucket')number(p.parameters?.burst_bytes,'burst_bytes',true);
   }
  }

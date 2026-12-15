@@ -38,7 +38,7 @@ class PortGroupTests(unittest.TestCase):
         self.assertNotEqual(a.components["ce0.down0"].src, a.components["ce1.down0"].src)
         self.assertNotEqual(a.ports["ce0.cu0.tsm:data"].resources, a.ports["ce0.cu1.tsm:data"].resources)
         self.assertEqual(a.link_ports["ce0.down0"], ("ce0.l2:data", "ce0.cu0.tsm:data"))
-        self.assertEqual({p.id for p in a.shared_bandwidth}, {"memory_bus", "ce0.l2_bus", "ce1.l2_bus"})
+        self.assertEqual(set(a.bandwidth_ports), {"memory:memory_bus", "ce0.l2:l2_bus", "ce1.l2:l2_bus"})
         b = Architecture.from_dict(expanded)
         self.assertEqual(a, b)
 

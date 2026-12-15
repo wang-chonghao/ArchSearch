@@ -146,16 +146,8 @@ def run_cases(output):
             for c in arch["components"]:
                 if c["type"] == "cache":
                     c["replacement_policy"] = "lru"
-            links = {c["id"]: c for c in arch["components"] if c["type"] == "interconnect"}
-            for pool in arch["shared_bandwidth"]:
-                units = {}
-                for link in pool["links"]:
-                    endpoints = (links[link]["src"], links[link]["dst"])
-                    owners = [endpoint.split(".")[0] for endpoint in endpoints if endpoint.startswith("ce")]
-                    if len(set(owners)) != 1:
-                        raise ValueError("PPU pool requires an unambiguous CE owner")
-                    units[link] = owners[0]
-                pool["model"] = {"kind": "dynamic", "units": units}
+            llc = next(c for c in arch["components"] if c["id"] == "llc")
+            llc["ports"]["fabric"]["policy"] = "dynamic"
         source = output / (name + "-architecture.json")
         source.write_text(json.dumps(arch, indent=2))
         with tempfile.TemporaryDirectory() as temporary:

@@ -41,12 +41,22 @@ class Npu9582Tests(unittest.TestCase):
         self.assertEqual(a.components["core0.aic.cube"].capability("matmul.fp16").rate, 13516800000000)
 
     def test_path_caps_are_aggregate_not_per_core(self):
-        for pool in self.dsl["shared_bandwidth"]:
-            path = pool["id"][5:].replace("_to_", "->")
+        ports = self.dsl["templates"]["L2"]["ports"]
+        self.assertEqual(set(ports), {"L2_to_L1", "L2_to_UB", "UB_to_L2"})
+        self.assertEqual(len(self.architecture.bandwidth_ports), 35)
+        self.assertFalse(self.expanded.get("shared_bandwidth"))
+        for i in range(32):
+            port = self.architecture.bandwidth_ports[f"core{i}.aic.L0C:fixpipe"]
+            self.assertEqual(port.links, (f"core{i}.fixpipe0", f"core{i}.fixpipe1"))
+        for key, pool in ports.items():
+            path = key.replace("_to_", "->")
+            model = self.architecture.bandwidth_ports["l2:" + key].model
+            self.assertEqual(model["kind"], "dynamic")
+            self.assertEqual(len(set(model["units"].values())), len(pool["links"]))
             reference = self.profile["paths"][path]
             self.assertEqual(len(pool["links"]), reference["reference_cores"])
             self.assertEqual(
-                pool["bandwidth"]["total"], reference["aggregate_Bps"][str(reference["reference_cores"])]
+                pool["bandwidth"], reference["aggregate_Bps"][str(reference["reference_cores"])]
             )
             for link_id in pool["links"]:
                 self.assertEqual(

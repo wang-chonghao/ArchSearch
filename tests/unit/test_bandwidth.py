@@ -51,7 +51,7 @@ class BandwidthTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Bandwidth(100, 50, False, 100)
 
-    def test_all_component_and_pool_profiles_use_same_validation(self):
+    def test_component_profiles_and_scalar_port_limits(self):
         a, _, _ = example()
         fields = [
             (i, field)
@@ -69,9 +69,7 @@ class BandwidthTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     Architecture.from_dict(a)
         a, _, _ = example()
-        a["shared_bandwidth"][0]["bandwidth"] = independent()
-        self.assertEqual(Architecture.from_dict(a).shared_bandwidth[0].bandwidth.to_dict(), independent())
-        a["shared_bandwidth"][0]["bandwidth"] = 100
+        a["components"][2]["ports"]["memory_bus"]["bandwidth"] = independent()
         with self.assertRaises(ValueError):
             Architecture.from_dict(a)
 
@@ -91,10 +89,11 @@ class BandwidthTests(unittest.TestCase):
         self.assertEqual(cache["accesses"], ["read", "write"])
         self.assertTrue(cache["policy_dependent"])
 
-    def test_link_pools_keep_one_identity_across_read_write_traffic(self):
-        for profile in [shared(), independent()]:
+    def test_storage_ports_keep_one_identity_across_read_write_traffic(self):
+        for rate in (100, 200):
+            profile = shared(rate, rate, rate)
             a, w, m = example()
-            a["shared_bandwidth"][0]["bandwidth"] = profile
+            a["components"][2]["ports"]["memory_bus"]["bandwidth"] = rate
             result = plan(a, w, m)
             load = task_constraints(result, "load_A")
             store = task_constraints(result, "store_B")
@@ -104,7 +103,7 @@ class BandwidthTests(unittest.TestCase):
                 (load, "read", "link.memory_llc"),
                 (store, "write", "link.store"),
             ]:
-                pool = constraints["shared_link:memory_bus"]
+                pool = constraints["shared_link:memory.main:memory_bus"]
                 self.assertEqual(pool["bandwidth"], profile)
                 self.assertEqual(pool["access"], access)
                 self.assertEqual(pool["links"], [link])
@@ -140,8 +139,8 @@ class BandwidthTests(unittest.TestCase):
             with self.subTest(index=index, field=field), self.assertRaisesRegex(ValueError, "disabled"):
                 plan(a, w, m)
         a, w, m = example()
-        a["shared_bandwidth"][0]["bandwidth"] = independent(100, 0)
-        with self.assertRaisesRegex(ValueError, "write bandwidth is disabled"):
+        a["components"][2]["ports"]["memory_bus"]["bandwidth"] = 0
+        with self.assertRaises(ValueError):
             plan(a, w, m)
 
     def test_compute_preserves_operand_port_constraints(self):

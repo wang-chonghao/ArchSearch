@@ -69,7 +69,6 @@ def make_architecture():
                 ),
             ],
             compute_access={"matrix": ["scratch"]},
-            shared_bandwidth=[],
         )
     )
 

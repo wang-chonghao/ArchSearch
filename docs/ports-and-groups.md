@@ -56,7 +56,6 @@ ArchDSL 的 templates 可定义 type=group。组包含：
 - instances：子组件或子组实例。
 - ports：对外端口名到内部端口的映射。
 - compute_access：组内计算访问关系。
-- shared_bandwidth：可选的组内共享链路带宽预算。
 
 例如 CU 模板：
 

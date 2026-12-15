@@ -44,7 +44,7 @@ class DispatchTests(unittest.TestCase):
             self.assertEqual(result["work"]["FLOP"], 2 * 64 * 32 * 32)
             self.assertEqual(len(result["dispatches"]), 8)
             self.assertEqual(len(result["tasks"]), 72)
-            self.assertEqual(result["resources"]["shared_link:memory_bus:shared"]["bytes"], 24576)
+            self.assertEqual(result["resources"]["shared_link:dram:memory_bus:shared"]["bytes"], 24576)
             times.append(result["seconds"])
             for unit in {r["unit"] for r in result["dispatches"]}:
                 spans = sorted((r["start"], r["end"]) for r in result["dispatches"] if r["unit"] == unit)
@@ -113,8 +113,8 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(static["resources"], dynamic["resources"])
 
     def test_shared_bandwidth_competition_not_per_cu_replays(self):
-        shared = self.run_case(4, shared_bandwidth=True)
-        independent = self.run_case(4, shared_bandwidth=False)
+        shared = self.run_case(4, shared_bus=True)
+        independent = self.run_case(4, shared_bus=False)
         self.assertGreater(shared["seconds"], independent["seconds"])
         self.assertTrue(any(len(item["rates"]) > 1 for item in shared["bandwidth_allocations"]))
 
@@ -163,7 +163,7 @@ class DispatchTests(unittest.TestCase):
         from archsearch.models.transfer.bandwidth import validate_model
 
         a, m = EXAMPLE["setup"](2)
-        pool = a.shared_bandwidth[0]
+        pool = a.bandwidth_ports["dram:memory_bus"]
         model = dict(
             kind="token_bucket",
             units=pool.model["units"],
@@ -175,11 +175,11 @@ class DispatchTests(unittest.TestCase):
             response_latency_seconds=1e-9,
         )
         validate_model(model, pool.links)
-        a = replace(a, shared_bandwidth=(replace(pool, model=model),))
+        a = replace(a, bandwidth_ports={pool.id: replace(pool, model=model)})
         compiled = EXAMPLE["make_workload"]().compile(a, m)
         result = compiled.run()
         self.assertEqual(result, simulate(eager_plan(compiled.plan)))
-        controller = result["transaction_controllers"]["memory_bus"]
+        controller = result["transaction_controllers"]["dram:memory_bus"]
         self.assertEqual(controller["issued"], 24576 // 128)
         self.assertEqual(controller["outstanding"], 0)
         self.assertLessEqual(controller["peak_outstanding"], 2)
@@ -188,7 +188,10 @@ class DispatchTests(unittest.TestCase):
         result = self.run_case(2, cached=True)
         self.assertGreater(result["caches"]["llc"]["hits"], 0)
         self.assertEqual(result["work"]["FLOP"], 131072)
-        self.assertLess(result["resources"]["link:dram_llc:shared"]["bytes"], 16384)
+        resources = result["resources"]
+        refill = resources["link:dram_llc:shared"]["bytes"]
+        self.assertLess(refill, 16384)
+        self.assertEqual(resources["shared_link:dram:memory_bus:shared"]["bytes"], refill + 8192)
 
 
 class CompactDispatchTests(unittest.TestCase):

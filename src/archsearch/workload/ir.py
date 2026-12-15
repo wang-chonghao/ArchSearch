@@ -101,6 +101,7 @@ class Tensor:
     dtype: str
     role: Role
     initialized: bool = False
+    cache_tile_shape: tuple | None = None
 
     def __getitem__(self, indices):
         indices = indices if isinstance(indices, tuple) else (indices,)

@@ -26,7 +26,7 @@ def compile_architecture(raw):
     fields(
         raw,
         ("schema", "id", "templates", "instances", "compute_access"),
-        ("shared_bandwidth", "description"),
+        ("description",),
         context="ArchDSL",
     )
     require(raw["schema"] == "archsearch.archdsl.v1", "unsupported ArchDSL schema")
@@ -38,14 +38,21 @@ def compile_architecture(raw):
             isinstance(value, dict) and "type" in value and "id" not in value,
             f"{key}: template requires type and must not declare instance id",
         )
-    components, access, shared, groups, aliases = [], {}, [], {}, {}
+    components, access, groups, aliases = [], {}, {}, {}
 
     def qualified(prefix, reference):
         reference = name(reference, "reference")
         require(not reference.startswith("."), "invalid relative reference")
         return prefix + reference
 
-    def expand(scope, prefix="", parent=None, stack=()):
+    def port_ref(scopes, ref):
+        ref = name(ref, "bandwidth port reference")
+        while ref.startswith("../"):
+            require(len(scopes) > 1, "bandwidth port reference escapes root")
+            scopes, ref = scopes[:-1], ref[3:]
+        return qualified(scopes[-1], ref)
+
+    def expand(scope, prefix="", parent=None, stack=(), scopes=("",)):
         members = []
         local_ids = set()
         for instance in sequence(scope["instances"], "instances"):
@@ -62,13 +69,13 @@ def compile_architecture(raw):
             identifier = prefix + local
             members.append(identifier)
             if spec["type"] == "group":
-                fields(spec, ("type", "instances", "ports", "compute_access"), ("shared_bandwidth", "max_resident_tasks"))
+                fields(spec, ("type", "instances", "ports", "compute_access"), ("max_resident_tasks",))
                 require(reference not in stack, f"recursive group template: {reference}")
                 require(identifier not in groups, f"duplicate group id: {identifier}")
                 groups[identifier] = dict(template=reference, parent=parent, members=[])
                 if "max_resident_tasks" in spec:
                     groups[identifier]["max_resident_tasks"] = spec["max_resident_tasks"]
-                nested = expand(spec, identifier + ".", identifier, stack + (reference,))
+                nested = expand(spec, identifier + ".", identifier, stack + (reference,), scopes + (identifier + ".",))
                 groups[identifier]["members"] = nested
                 require(isinstance(spec["ports"], dict), "group ports: expected object")
                 for port, target in spec["ports"].items():
@@ -80,11 +87,16 @@ def compile_architecture(raw):
                     spec["src"] = qualified(prefix, spec.get("src"))
                     spec["dst"] = qualified(prefix, spec.get("dst"))
                 if spec["type"] != "interconnect":
-                    for port in spec.get("ports", {}).values():
-                        port["links"] = [qualified(prefix, ref) for ref in port["links"]]
+                    ports = spec.get("ports", {})
+                    require(isinstance(ports, dict), "storage ports must be an object")
+                    for port in ports.values():
+                        fields(port, ("links", "policy", "bandwidth"), ("parameters",))
+                        port["links"] = [port_ref(scopes, ref) for ref in sequence(port["links"], "port links")]
                         parameters = port.get("parameters", {})
+                        require(isinstance(parameters, dict), "port parameters must be an object")
                         if "units" in parameters:
-                            parameters["units"] = {qualified(prefix, link): qualified(prefix, unit)
+                            require(isinstance(parameters["units"], dict), "port units must be an object")
+                            parameters["units"] = {port_ref(scopes, link): port_ref(scopes, unit)
                                                    for link, unit in parameters["units"].items()}
                 components.append(spec)
         require(isinstance(scope["compute_access"], dict), "compute_access: expected object")
@@ -92,21 +104,6 @@ def compile_architecture(raw):
             key = qualified(prefix, unit)
             require(key not in access, f"duplicate compute access: {key}")
             access[key] = [qualified(prefix, ref) for ref in sequence(endpoints, "compute_access")]
-        for pool in sequence(scope.get("shared_bandwidth", []), "shared_bandwidth"):
-            fields(pool, ("id", "links", "bandwidth"), ("model",))
-            shared.append(
-                dict(
-                    id=qualified(prefix, pool["id"]),
-                    links=[qualified(prefix, ref) for ref in sequence(pool["links"], "links")],
-                    bandwidth=deepcopy(pool["bandwidth"]),
-                )
-            )
-            if "model" in pool:
-                model = deepcopy(pool["model"])
-                model["units"] = {
-                    qualified(prefix, link): qualified(prefix, unit) for link, unit in model["units"].items()
-                }
-                shared[-1]["model"] = model
         return members
 
     expand(raw)
@@ -115,7 +112,6 @@ def compile_architecture(raw):
         id=raw["id"],
         components=components,
         compute_access=access,
-        shared_bandwidth=shared,
     )
     if "description" in raw:
         expanded["description"] = raw["description"]

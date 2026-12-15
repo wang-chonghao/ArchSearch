@@ -4,8 +4,8 @@
   "model_api": "archsearch.architecture.v1",
   "status": "assembled",
   "files": {
-    "source.json": "e5ce020233876a0f98e4fd31ca39777db24368e21ac64e3ba8f54e1bc4596af4",
-    "architecture.json": "b67dcb2e208dee506a8705817aa6c695aebec205b706590ec8d821477c8ac88b",
-    "README.md": "0a8b9563bdeabb32d51bff9488b8f45b7ad7e6776c94bc8892e0763d6d1811f1"
+    "source.json": "dcb91088757051a23478e63b1dbbe873deadaac501378cc835822469f0008ccb",
+    "architecture.json": "590f4899414aa7dd73e0ba472fdfe7d6d3205a63893aa7116cbdb5a77278f747",
+    "README.md": "af5c2a7af6be7b7d994dd40e49a843e4d3080f0859ee229aace4b15777a3a0fd"
   }
 }

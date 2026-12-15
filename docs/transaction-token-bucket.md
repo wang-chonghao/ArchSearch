@@ -2,11 +2,10 @@
 
 # Transaction-mode token bucket
 
-A shared bandwidth pool can explicitly select `mode: transaction`:
+Set the storage port policy to `token_bucket` and supply these `parameters`.
 
 ```json
 {
-  "kind": "token_bucket",
   "units": {"llc_l2_0": "ce0", "llc_l2_1": "ce1"},
   "mode": "transaction",
   "burst_bytes": 4096,

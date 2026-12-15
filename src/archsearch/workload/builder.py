@@ -60,14 +60,18 @@ class Program:
     def minimum(a, b):
         return Expr("min", (a, b))
 
-    def tensor(self, identifier, shape, dtype, storage, *, initialized=False):
+    def tensor(self, identifier, shape, dtype, storage, *, initialized=False, cache_tile_shape=None):
         self._role(storage)
         require(storage.component_type is not Compute, "tensor requires a storage role")
         require(dtype in DTYPE_BYTES, f"unsupported dtype {dtype}")
         require(type(initialized) is bool, "initialized must be boolean")
         require(bool(shape), "tensor needs a shape")
         require(identifier not in self.tensors, f"duplicate tensor {identifier}")
-        result = Tensor(name(identifier), tuple(shape), dtype, storage, initialized)
+        if cache_tile_shape is not None:
+            cache_tile_shape = tuple(cache_tile_shape)
+            require(len(cache_tile_shape) == len(shape) and
+                    all(type(n) is int and n > 0 for n in cache_tile_shape), "invalid cache_tile_shape")
+        result = Tensor(name(identifier), tuple(shape), dtype, storage, initialized, cache_tile_shape)
         self.tensors[identifier] = result
         return result
 

@@ -120,3 +120,32 @@ test('group residency is optional and must be a positive integer',()=>{
  check(d);
  for(const n of [0,-1,1.5,true,'2']){group.max_resident_tasks=n;assert.throws(()=>check(d));}
 });
+
+test('cache editor validates write and allocation policy combinations',()=>{
+ const d=structuredClone(presets.synthetic);
+ const cache=d.components.find(c=>c.type==='cache');
+ delete cache.hit_policy;delete cache.miss_policy;
+ Object.assign(cache,{replacement_policy:'lru',write_policy:'write_back',write_allocate_policy:'fetch_on_write'});
+ check(d);
+ for(const bad of [{write_policy:'write_evict'},{write_policy:null},{replacement_policy:'always_miss'},
+                   {write_allocate_policy:'lazy_fetch_on_read'}]){
+   const copy=structuredClone(d);
+   Object.assign(copy.components.find(c=>c.id===cache.id),bad);
+   assert.throws(()=>check(copy));
+ }
+});
+
+test('browser presets expose storage ports without legacy budget groups',()=>{
+ for(const [key,count] of [['ppu15',1],['synthetic',1],['npu950dt_9582',35]]){
+  const d=check(presets[key]);
+  assert.equal(d.shared_bandwidth,undefined);
+  assert.throws(()=>check({...d,shared_bandwidth:[]}),/shared_bandwidth/);
+  assert.equal(d.components.flatMap(c=>Object.keys(c.ports||{})).length,count);
+ }
+ const doc=structuredClone(presets.ppu15);
+ const fabric=doc.components.find(c=>c.id==='llc').ports.fabric;
+ assert.equal(fabric.policy,'per_request');
+ assert.equal(fabric.links.length,20);
+ fabric.parameters={units:{}};
+ assert.throws(()=>check(doc));
+});

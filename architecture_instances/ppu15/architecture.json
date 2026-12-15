@@ -26,6 +26,34 @@
       "latency_seconds": 7.692307692307692e-08,
       "hit_policy": "writeback_hit",
       "miss_policy": "allocate_miss",
+      "ports": {
+        "fabric": {
+          "bandwidth": 2662400000000.0,
+          "policy": "per_request",
+          "links": [
+            "to_ce0",
+            "from_ce0",
+            "to_ce1",
+            "from_ce1",
+            "to_ce2",
+            "from_ce2",
+            "to_ce3",
+            "from_ce3",
+            "to_ce4",
+            "from_ce4",
+            "to_ce5",
+            "from_ce5",
+            "to_ce6",
+            "from_ce6",
+            "to_ce7",
+            "from_ce7",
+            "to_ce8",
+            "from_ce8",
+            "to_ce9",
+            "from_ce9"
+          ]
+        }
+      },
       "id": "llc"
     },
     {
@@ -186,7 +214,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce0.cu0.simd"
+      "id": "ce0.cu0.valu"
     },
     {
       "type": "compute",
@@ -267,6 +295,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce0.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu0.tsm:data",
+      "dst": "ce0.cu0.register:data",
+      "id": "ce0.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu0.register:data",
+      "dst": "ce0.cu0.tsm:data",
+      "id": "ce0.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu0.kvd:data",
+      "dst": "ce0.cu0.register:data",
+      "id": "ce0.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu0.register:data",
+      "dst": "ce0.cu0.kvd:data",
+      "id": "ce0.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -438,7 +518,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce0.cu1.simd"
+      "id": "ce0.cu1.valu"
     },
     {
       "type": "compute",
@@ -519,6 +599,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce0.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu1.tsm:data",
+      "dst": "ce0.cu1.register:data",
+      "id": "ce0.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu1.register:data",
+      "dst": "ce0.cu1.tsm:data",
+      "id": "ce0.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu1.kvd:data",
+      "dst": "ce0.cu1.register:data",
+      "id": "ce0.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu1.register:data",
+      "dst": "ce0.cu1.kvd:data",
+      "id": "ce0.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -690,7 +822,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce0.cu2.simd"
+      "id": "ce0.cu2.valu"
     },
     {
       "type": "compute",
@@ -771,6 +903,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce0.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu2.tsm:data",
+      "dst": "ce0.cu2.register:data",
+      "id": "ce0.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu2.register:data",
+      "dst": "ce0.cu2.tsm:data",
+      "id": "ce0.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu2.kvd:data",
+      "dst": "ce0.cu2.register:data",
+      "id": "ce0.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu2.register:data",
+      "dst": "ce0.cu2.kvd:data",
+      "id": "ce0.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -942,7 +1126,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce0.cu3.simd"
+      "id": "ce0.cu3.valu"
     },
     {
       "type": "compute",
@@ -1023,6 +1207,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce0.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu3.tsm:data",
+      "dst": "ce0.cu3.register:data",
+      "id": "ce0.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu3.register:data",
+      "dst": "ce0.cu3.tsm:data",
+      "id": "ce0.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu3.kvd:data",
+      "dst": "ce0.cu3.register:data",
+      "id": "ce0.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce0.cu3.register:data",
+      "dst": "ce0.cu3.kvd:data",
+      "id": "ce0.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -1234,7 +1470,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce1.cu0.simd"
+      "id": "ce1.cu0.valu"
     },
     {
       "type": "compute",
@@ -1315,6 +1551,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce1.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu0.tsm:data",
+      "dst": "ce1.cu0.register:data",
+      "id": "ce1.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu0.register:data",
+      "dst": "ce1.cu0.tsm:data",
+      "id": "ce1.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu0.kvd:data",
+      "dst": "ce1.cu0.register:data",
+      "id": "ce1.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu0.register:data",
+      "dst": "ce1.cu0.kvd:data",
+      "id": "ce1.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -1486,7 +1774,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce1.cu1.simd"
+      "id": "ce1.cu1.valu"
     },
     {
       "type": "compute",
@@ -1567,6 +1855,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce1.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu1.tsm:data",
+      "dst": "ce1.cu1.register:data",
+      "id": "ce1.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu1.register:data",
+      "dst": "ce1.cu1.tsm:data",
+      "id": "ce1.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu1.kvd:data",
+      "dst": "ce1.cu1.register:data",
+      "id": "ce1.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu1.register:data",
+      "dst": "ce1.cu1.kvd:data",
+      "id": "ce1.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -1738,7 +2078,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce1.cu2.simd"
+      "id": "ce1.cu2.valu"
     },
     {
       "type": "compute",
@@ -1819,6 +2159,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce1.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu2.tsm:data",
+      "dst": "ce1.cu2.register:data",
+      "id": "ce1.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu2.register:data",
+      "dst": "ce1.cu2.tsm:data",
+      "id": "ce1.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu2.kvd:data",
+      "dst": "ce1.cu2.register:data",
+      "id": "ce1.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu2.register:data",
+      "dst": "ce1.cu2.kvd:data",
+      "id": "ce1.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -1990,7 +2382,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce1.cu3.simd"
+      "id": "ce1.cu3.valu"
     },
     {
       "type": "compute",
@@ -2071,6 +2463,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce1.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu3.tsm:data",
+      "dst": "ce1.cu3.register:data",
+      "id": "ce1.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu3.register:data",
+      "dst": "ce1.cu3.tsm:data",
+      "id": "ce1.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu3.kvd:data",
+      "dst": "ce1.cu3.register:data",
+      "id": "ce1.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce1.cu3.register:data",
+      "dst": "ce1.cu3.kvd:data",
+      "id": "ce1.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -2282,7 +2726,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce2.cu0.simd"
+      "id": "ce2.cu0.valu"
     },
     {
       "type": "compute",
@@ -2363,6 +2807,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce2.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu0.tsm:data",
+      "dst": "ce2.cu0.register:data",
+      "id": "ce2.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu0.register:data",
+      "dst": "ce2.cu0.tsm:data",
+      "id": "ce2.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu0.kvd:data",
+      "dst": "ce2.cu0.register:data",
+      "id": "ce2.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu0.register:data",
+      "dst": "ce2.cu0.kvd:data",
+      "id": "ce2.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -2534,7 +3030,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce2.cu1.simd"
+      "id": "ce2.cu1.valu"
     },
     {
       "type": "compute",
@@ -2615,6 +3111,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce2.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu1.tsm:data",
+      "dst": "ce2.cu1.register:data",
+      "id": "ce2.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu1.register:data",
+      "dst": "ce2.cu1.tsm:data",
+      "id": "ce2.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu1.kvd:data",
+      "dst": "ce2.cu1.register:data",
+      "id": "ce2.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu1.register:data",
+      "dst": "ce2.cu1.kvd:data",
+      "id": "ce2.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -2786,7 +3334,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce2.cu2.simd"
+      "id": "ce2.cu2.valu"
     },
     {
       "type": "compute",
@@ -2867,6 +3415,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce2.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu2.tsm:data",
+      "dst": "ce2.cu2.register:data",
+      "id": "ce2.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu2.register:data",
+      "dst": "ce2.cu2.tsm:data",
+      "id": "ce2.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu2.kvd:data",
+      "dst": "ce2.cu2.register:data",
+      "id": "ce2.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu2.register:data",
+      "dst": "ce2.cu2.kvd:data",
+      "id": "ce2.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -3038,7 +3638,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce2.cu3.simd"
+      "id": "ce2.cu3.valu"
     },
     {
       "type": "compute",
@@ -3119,6 +3719,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce2.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu3.tsm:data",
+      "dst": "ce2.cu3.register:data",
+      "id": "ce2.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu3.register:data",
+      "dst": "ce2.cu3.tsm:data",
+      "id": "ce2.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu3.kvd:data",
+      "dst": "ce2.cu3.register:data",
+      "id": "ce2.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce2.cu3.register:data",
+      "dst": "ce2.cu3.kvd:data",
+      "id": "ce2.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -3330,7 +3982,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce3.cu0.simd"
+      "id": "ce3.cu0.valu"
     },
     {
       "type": "compute",
@@ -3411,6 +4063,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce3.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu0.tsm:data",
+      "dst": "ce3.cu0.register:data",
+      "id": "ce3.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu0.register:data",
+      "dst": "ce3.cu0.tsm:data",
+      "id": "ce3.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu0.kvd:data",
+      "dst": "ce3.cu0.register:data",
+      "id": "ce3.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu0.register:data",
+      "dst": "ce3.cu0.kvd:data",
+      "id": "ce3.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -3582,7 +4286,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce3.cu1.simd"
+      "id": "ce3.cu1.valu"
     },
     {
       "type": "compute",
@@ -3663,6 +4367,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce3.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu1.tsm:data",
+      "dst": "ce3.cu1.register:data",
+      "id": "ce3.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu1.register:data",
+      "dst": "ce3.cu1.tsm:data",
+      "id": "ce3.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu1.kvd:data",
+      "dst": "ce3.cu1.register:data",
+      "id": "ce3.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu1.register:data",
+      "dst": "ce3.cu1.kvd:data",
+      "id": "ce3.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -3834,7 +4590,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce3.cu2.simd"
+      "id": "ce3.cu2.valu"
     },
     {
       "type": "compute",
@@ -3915,6 +4671,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce3.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu2.tsm:data",
+      "dst": "ce3.cu2.register:data",
+      "id": "ce3.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu2.register:data",
+      "dst": "ce3.cu2.tsm:data",
+      "id": "ce3.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu2.kvd:data",
+      "dst": "ce3.cu2.register:data",
+      "id": "ce3.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu2.register:data",
+      "dst": "ce3.cu2.kvd:data",
+      "id": "ce3.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -4086,7 +4894,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce3.cu3.simd"
+      "id": "ce3.cu3.valu"
     },
     {
       "type": "compute",
@@ -4167,6 +4975,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce3.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu3.tsm:data",
+      "dst": "ce3.cu3.register:data",
+      "id": "ce3.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu3.register:data",
+      "dst": "ce3.cu3.tsm:data",
+      "id": "ce3.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu3.kvd:data",
+      "dst": "ce3.cu3.register:data",
+      "id": "ce3.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce3.cu3.register:data",
+      "dst": "ce3.cu3.kvd:data",
+      "id": "ce3.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -4378,7 +5238,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce4.cu0.simd"
+      "id": "ce4.cu0.valu"
     },
     {
       "type": "compute",
@@ -4459,6 +5319,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce4.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu0.tsm:data",
+      "dst": "ce4.cu0.register:data",
+      "id": "ce4.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu0.register:data",
+      "dst": "ce4.cu0.tsm:data",
+      "id": "ce4.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu0.kvd:data",
+      "dst": "ce4.cu0.register:data",
+      "id": "ce4.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu0.register:data",
+      "dst": "ce4.cu0.kvd:data",
+      "id": "ce4.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -4630,7 +5542,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce4.cu1.simd"
+      "id": "ce4.cu1.valu"
     },
     {
       "type": "compute",
@@ -4711,6 +5623,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce4.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu1.tsm:data",
+      "dst": "ce4.cu1.register:data",
+      "id": "ce4.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu1.register:data",
+      "dst": "ce4.cu1.tsm:data",
+      "id": "ce4.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu1.kvd:data",
+      "dst": "ce4.cu1.register:data",
+      "id": "ce4.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu1.register:data",
+      "dst": "ce4.cu1.kvd:data",
+      "id": "ce4.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -4882,7 +5846,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce4.cu2.simd"
+      "id": "ce4.cu2.valu"
     },
     {
       "type": "compute",
@@ -4963,6 +5927,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce4.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu2.tsm:data",
+      "dst": "ce4.cu2.register:data",
+      "id": "ce4.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu2.register:data",
+      "dst": "ce4.cu2.tsm:data",
+      "id": "ce4.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu2.kvd:data",
+      "dst": "ce4.cu2.register:data",
+      "id": "ce4.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu2.register:data",
+      "dst": "ce4.cu2.kvd:data",
+      "id": "ce4.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -5134,7 +6150,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce4.cu3.simd"
+      "id": "ce4.cu3.valu"
     },
     {
       "type": "compute",
@@ -5215,6 +6231,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce4.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu3.tsm:data",
+      "dst": "ce4.cu3.register:data",
+      "id": "ce4.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu3.register:data",
+      "dst": "ce4.cu3.tsm:data",
+      "id": "ce4.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu3.kvd:data",
+      "dst": "ce4.cu3.register:data",
+      "id": "ce4.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce4.cu3.register:data",
+      "dst": "ce4.cu3.kvd:data",
+      "id": "ce4.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -5426,7 +6494,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce5.cu0.simd"
+      "id": "ce5.cu0.valu"
     },
     {
       "type": "compute",
@@ -5507,6 +6575,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce5.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu0.tsm:data",
+      "dst": "ce5.cu0.register:data",
+      "id": "ce5.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu0.register:data",
+      "dst": "ce5.cu0.tsm:data",
+      "id": "ce5.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu0.kvd:data",
+      "dst": "ce5.cu0.register:data",
+      "id": "ce5.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu0.register:data",
+      "dst": "ce5.cu0.kvd:data",
+      "id": "ce5.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -5678,7 +6798,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce5.cu1.simd"
+      "id": "ce5.cu1.valu"
     },
     {
       "type": "compute",
@@ -5759,6 +6879,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce5.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu1.tsm:data",
+      "dst": "ce5.cu1.register:data",
+      "id": "ce5.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu1.register:data",
+      "dst": "ce5.cu1.tsm:data",
+      "id": "ce5.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu1.kvd:data",
+      "dst": "ce5.cu1.register:data",
+      "id": "ce5.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu1.register:data",
+      "dst": "ce5.cu1.kvd:data",
+      "id": "ce5.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -5930,7 +7102,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce5.cu2.simd"
+      "id": "ce5.cu2.valu"
     },
     {
       "type": "compute",
@@ -6011,6 +7183,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce5.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu2.tsm:data",
+      "dst": "ce5.cu2.register:data",
+      "id": "ce5.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu2.register:data",
+      "dst": "ce5.cu2.tsm:data",
+      "id": "ce5.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu2.kvd:data",
+      "dst": "ce5.cu2.register:data",
+      "id": "ce5.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu2.register:data",
+      "dst": "ce5.cu2.kvd:data",
+      "id": "ce5.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -6182,7 +7406,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce5.cu3.simd"
+      "id": "ce5.cu3.valu"
     },
     {
       "type": "compute",
@@ -6263,6 +7487,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce5.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu3.tsm:data",
+      "dst": "ce5.cu3.register:data",
+      "id": "ce5.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu3.register:data",
+      "dst": "ce5.cu3.tsm:data",
+      "id": "ce5.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu3.kvd:data",
+      "dst": "ce5.cu3.register:data",
+      "id": "ce5.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce5.cu3.register:data",
+      "dst": "ce5.cu3.kvd:data",
+      "id": "ce5.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -6474,7 +7750,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce6.cu0.simd"
+      "id": "ce6.cu0.valu"
     },
     {
       "type": "compute",
@@ -6555,6 +7831,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce6.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu0.tsm:data",
+      "dst": "ce6.cu0.register:data",
+      "id": "ce6.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu0.register:data",
+      "dst": "ce6.cu0.tsm:data",
+      "id": "ce6.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu0.kvd:data",
+      "dst": "ce6.cu0.register:data",
+      "id": "ce6.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu0.register:data",
+      "dst": "ce6.cu0.kvd:data",
+      "id": "ce6.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -6726,7 +8054,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce6.cu1.simd"
+      "id": "ce6.cu1.valu"
     },
     {
       "type": "compute",
@@ -6807,6 +8135,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce6.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu1.tsm:data",
+      "dst": "ce6.cu1.register:data",
+      "id": "ce6.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu1.register:data",
+      "dst": "ce6.cu1.tsm:data",
+      "id": "ce6.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu1.kvd:data",
+      "dst": "ce6.cu1.register:data",
+      "id": "ce6.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu1.register:data",
+      "dst": "ce6.cu1.kvd:data",
+      "id": "ce6.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -6978,7 +8358,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce6.cu2.simd"
+      "id": "ce6.cu2.valu"
     },
     {
       "type": "compute",
@@ -7059,6 +8439,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce6.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu2.tsm:data",
+      "dst": "ce6.cu2.register:data",
+      "id": "ce6.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu2.register:data",
+      "dst": "ce6.cu2.tsm:data",
+      "id": "ce6.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu2.kvd:data",
+      "dst": "ce6.cu2.register:data",
+      "id": "ce6.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu2.register:data",
+      "dst": "ce6.cu2.kvd:data",
+      "id": "ce6.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -7230,7 +8662,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce6.cu3.simd"
+      "id": "ce6.cu3.valu"
     },
     {
       "type": "compute",
@@ -7311,6 +8743,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce6.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu3.tsm:data",
+      "dst": "ce6.cu3.register:data",
+      "id": "ce6.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu3.register:data",
+      "dst": "ce6.cu3.tsm:data",
+      "id": "ce6.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu3.kvd:data",
+      "dst": "ce6.cu3.register:data",
+      "id": "ce6.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce6.cu3.register:data",
+      "dst": "ce6.cu3.kvd:data",
+      "id": "ce6.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -7522,7 +9006,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce7.cu0.simd"
+      "id": "ce7.cu0.valu"
     },
     {
       "type": "compute",
@@ -7603,6 +9087,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce7.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu0.tsm:data",
+      "dst": "ce7.cu0.register:data",
+      "id": "ce7.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu0.register:data",
+      "dst": "ce7.cu0.tsm:data",
+      "id": "ce7.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu0.kvd:data",
+      "dst": "ce7.cu0.register:data",
+      "id": "ce7.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu0.register:data",
+      "dst": "ce7.cu0.kvd:data",
+      "id": "ce7.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -7774,7 +9310,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce7.cu1.simd"
+      "id": "ce7.cu1.valu"
     },
     {
       "type": "compute",
@@ -7855,6 +9391,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce7.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu1.tsm:data",
+      "dst": "ce7.cu1.register:data",
+      "id": "ce7.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu1.register:data",
+      "dst": "ce7.cu1.tsm:data",
+      "id": "ce7.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu1.kvd:data",
+      "dst": "ce7.cu1.register:data",
+      "id": "ce7.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu1.register:data",
+      "dst": "ce7.cu1.kvd:data",
+      "id": "ce7.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -8026,7 +9614,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce7.cu2.simd"
+      "id": "ce7.cu2.valu"
     },
     {
       "type": "compute",
@@ -8107,6 +9695,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce7.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu2.tsm:data",
+      "dst": "ce7.cu2.register:data",
+      "id": "ce7.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu2.register:data",
+      "dst": "ce7.cu2.tsm:data",
+      "id": "ce7.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu2.kvd:data",
+      "dst": "ce7.cu2.register:data",
+      "id": "ce7.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu2.register:data",
+      "dst": "ce7.cu2.kvd:data",
+      "id": "ce7.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -8278,7 +9918,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce7.cu3.simd"
+      "id": "ce7.cu3.valu"
     },
     {
       "type": "compute",
@@ -8359,6 +9999,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce7.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu3.tsm:data",
+      "dst": "ce7.cu3.register:data",
+      "id": "ce7.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu3.register:data",
+      "dst": "ce7.cu3.tsm:data",
+      "id": "ce7.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu3.kvd:data",
+      "dst": "ce7.cu3.register:data",
+      "id": "ce7.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce7.cu3.register:data",
+      "dst": "ce7.cu3.kvd:data",
+      "id": "ce7.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -8570,7 +10262,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce8.cu0.simd"
+      "id": "ce8.cu0.valu"
     },
     {
       "type": "compute",
@@ -8651,6 +10343,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce8.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu0.tsm:data",
+      "dst": "ce8.cu0.register:data",
+      "id": "ce8.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu0.register:data",
+      "dst": "ce8.cu0.tsm:data",
+      "id": "ce8.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu0.kvd:data",
+      "dst": "ce8.cu0.register:data",
+      "id": "ce8.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu0.register:data",
+      "dst": "ce8.cu0.kvd:data",
+      "id": "ce8.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -8822,7 +10566,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce8.cu1.simd"
+      "id": "ce8.cu1.valu"
     },
     {
       "type": "compute",
@@ -8903,6 +10647,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce8.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu1.tsm:data",
+      "dst": "ce8.cu1.register:data",
+      "id": "ce8.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu1.register:data",
+      "dst": "ce8.cu1.tsm:data",
+      "id": "ce8.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu1.kvd:data",
+      "dst": "ce8.cu1.register:data",
+      "id": "ce8.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu1.register:data",
+      "dst": "ce8.cu1.kvd:data",
+      "id": "ce8.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -9074,7 +10870,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce8.cu2.simd"
+      "id": "ce8.cu2.valu"
     },
     {
       "type": "compute",
@@ -9155,6 +10951,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce8.cu2.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu2.tsm:data",
+      "dst": "ce8.cu2.register:data",
+      "id": "ce8.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu2.register:data",
+      "dst": "ce8.cu2.tsm:data",
+      "id": "ce8.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu2.kvd:data",
+      "dst": "ce8.cu2.register:data",
+      "id": "ce8.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu2.register:data",
+      "dst": "ce8.cu2.kvd:data",
+      "id": "ce8.cu2.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -9326,7 +11174,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce8.cu3.simd"
+      "id": "ce8.cu3.valu"
     },
     {
       "type": "compute",
@@ -9407,6 +11255,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce8.cu3.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu3.tsm:data",
+      "dst": "ce8.cu3.register:data",
+      "id": "ce8.cu3.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu3.register:data",
+      "dst": "ce8.cu3.tsm:data",
+      "id": "ce8.cu3.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu3.kvd:data",
+      "dst": "ce8.cu3.register:data",
+      "id": "ce8.cu3.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce8.cu3.register:data",
+      "dst": "ce8.cu3.kvd:data",
+      "id": "ce8.cu3.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -9618,7 +11518,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce9.cu0.simd"
+      "id": "ce9.cu0.valu"
     },
     {
       "type": "compute",
@@ -9699,6 +11599,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce9.cu0.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu0.tsm:data",
+      "dst": "ce9.cu0.register:data",
+      "id": "ce9.cu0.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu0.register:data",
+      "dst": "ce9.cu0.tsm:data",
+      "id": "ce9.cu0.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu0.kvd:data",
+      "dst": "ce9.cu0.register:data",
+      "id": "ce9.cu0.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu0.register:data",
+      "dst": "ce9.cu0.kvd:data",
+      "id": "ce9.cu0.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -9870,7 +11822,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce9.cu1.simd"
+      "id": "ce9.cu1.valu"
     },
     {
       "type": "compute",
@@ -9951,6 +11903,58 @@
       "capacity_bytes": 524288,
       "word_bytes": 4,
       "id": "ce9.cu1.register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu1.tsm:data",
+      "dst": "ce9.cu1.register:data",
+      "id": "ce9.cu1.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu1.register:data",
+      "dst": "ce9.cu1.tsm:data",
+      "id": "ce9.cu1.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu1.kvd:data",
+      "dst": "ce9.cu1.register:data",
+      "id": "ce9.cu1.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu1.register:data",
+      "dst": "ce9.cu1.kvd:data",
+      "id": "ce9.cu1.register_to_kvd"
     },
     {
       "type": "interconnect",
@@ -10122,7 +12126,7 @@
           "unit": "element_op/s"
         }
       },
-      "id": "ce9.cu2.simd"
+      "id": "ce9.cu2.valu"
     },
     {
       "type": "compute",
@@ -10207,6 +12211,58 @@
     {
       "type": "interconnect",
       "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu2.tsm:data",
+      "dst": "ce9.cu2.register:data",
+      "id": "ce9.cu2.tsm_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu2.register:data",
+      "dst": "ce9.cu2.tsm:data",
+      "id": "ce9.cu2.register_to_tsm"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 166400000000.0,
+        "write": 0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu2.kvd:data",
+      "dst": "ce9.cu2.register:data",
+      "id": "ce9.cu2.kvd_to_register"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
+        "read": 0,
+        "write": 166400000000.0,
+        "shared": true,
+        "total": 166400000000.0
+      },
+      "latency_seconds": 0,
+      "src": "ce9.cu2.register:data",
+      "dst": "ce9.cu2.kvd:data",
+      "id": "ce9.cu2.register_to_kvd"
+    },
+    {
+      "type": "interconnect",
+      "bandwidth": {
         "read": 1331200000000.0,
         "write": 0,
         "shared": true,
@@ -10285,10 +12341,9 @@
   ],
   "compute_access": {
     "ce0.cu0.cube": [
-      "ce0.cu0.tsm:data",
       "ce0.cu0.register:data"
     ],
-    "ce0.cu0.simd": [
+    "ce0.cu0.valu": [
       "ce0.cu0.register:data"
     ],
     "ce0.cu0.sfu": [
@@ -10298,10 +12353,9 @@
       "ce0.cu0.register:data"
     ],
     "ce0.cu1.cube": [
-      "ce0.cu1.tsm:data",
       "ce0.cu1.register:data"
     ],
-    "ce0.cu1.simd": [
+    "ce0.cu1.valu": [
       "ce0.cu1.register:data"
     ],
     "ce0.cu1.sfu": [
@@ -10311,10 +12365,9 @@
       "ce0.cu1.register:data"
     ],
     "ce0.cu2.cube": [
-      "ce0.cu2.tsm:data",
       "ce0.cu2.register:data"
     ],
-    "ce0.cu2.simd": [
+    "ce0.cu2.valu": [
       "ce0.cu2.register:data"
     ],
     "ce0.cu2.sfu": [
@@ -10324,10 +12377,9 @@
       "ce0.cu2.register:data"
     ],
     "ce0.cu3.cube": [
-      "ce0.cu3.tsm:data",
       "ce0.cu3.register:data"
     ],
-    "ce0.cu3.simd": [
+    "ce0.cu3.valu": [
       "ce0.cu3.register:data"
     ],
     "ce0.cu3.sfu": [
@@ -10337,10 +12389,9 @@
       "ce0.cu3.register:data"
     ],
     "ce1.cu0.cube": [
-      "ce1.cu0.tsm:data",
       "ce1.cu0.register:data"
     ],
-    "ce1.cu0.simd": [
+    "ce1.cu0.valu": [
       "ce1.cu0.register:data"
     ],
     "ce1.cu0.sfu": [
@@ -10350,10 +12401,9 @@
       "ce1.cu0.register:data"
     ],
     "ce1.cu1.cube": [
-      "ce1.cu1.tsm:data",
       "ce1.cu1.register:data"
     ],
-    "ce1.cu1.simd": [
+    "ce1.cu1.valu": [
       "ce1.cu1.register:data"
     ],
     "ce1.cu1.sfu": [
@@ -10363,10 +12413,9 @@
       "ce1.cu1.register:data"
     ],
     "ce1.cu2.cube": [
-      "ce1.cu2.tsm:data",
       "ce1.cu2.register:data"
     ],
-    "ce1.cu2.simd": [
+    "ce1.cu2.valu": [
       "ce1.cu2.register:data"
     ],
     "ce1.cu2.sfu": [
@@ -10376,10 +12425,9 @@
       "ce1.cu2.register:data"
     ],
     "ce1.cu3.cube": [
-      "ce1.cu3.tsm:data",
       "ce1.cu3.register:data"
     ],
-    "ce1.cu3.simd": [
+    "ce1.cu3.valu": [
       "ce1.cu3.register:data"
     ],
     "ce1.cu3.sfu": [
@@ -10389,10 +12437,9 @@
       "ce1.cu3.register:data"
     ],
     "ce2.cu0.cube": [
-      "ce2.cu0.tsm:data",
       "ce2.cu0.register:data"
     ],
-    "ce2.cu0.simd": [
+    "ce2.cu0.valu": [
       "ce2.cu0.register:data"
     ],
     "ce2.cu0.sfu": [
@@ -10402,10 +12449,9 @@
       "ce2.cu0.register:data"
     ],
     "ce2.cu1.cube": [
-      "ce2.cu1.tsm:data",
       "ce2.cu1.register:data"
     ],
-    "ce2.cu1.simd": [
+    "ce2.cu1.valu": [
       "ce2.cu1.register:data"
     ],
     "ce2.cu1.sfu": [
@@ -10415,10 +12461,9 @@
       "ce2.cu1.register:data"
     ],
     "ce2.cu2.cube": [
-      "ce2.cu2.tsm:data",
       "ce2.cu2.register:data"
     ],
-    "ce2.cu2.simd": [
+    "ce2.cu2.valu": [
       "ce2.cu2.register:data"
     ],
     "ce2.cu2.sfu": [
@@ -10428,10 +12473,9 @@
       "ce2.cu2.register:data"
     ],
     "ce2.cu3.cube": [
-      "ce2.cu3.tsm:data",
       "ce2.cu3.register:data"
     ],
-    "ce2.cu3.simd": [
+    "ce2.cu3.valu": [
       "ce2.cu3.register:data"
     ],
     "ce2.cu3.sfu": [
@@ -10441,10 +12485,9 @@
       "ce2.cu3.register:data"
     ],
     "ce3.cu0.cube": [
-      "ce3.cu0.tsm:data",
       "ce3.cu0.register:data"
     ],
-    "ce3.cu0.simd": [
+    "ce3.cu0.valu": [
       "ce3.cu0.register:data"
     ],
     "ce3.cu0.sfu": [
@@ -10454,10 +12497,9 @@
       "ce3.cu0.register:data"
     ],
     "ce3.cu1.cube": [
-      "ce3.cu1.tsm:data",
       "ce3.cu1.register:data"
     ],
-    "ce3.cu1.simd": [
+    "ce3.cu1.valu": [
       "ce3.cu1.register:data"
     ],
     "ce3.cu1.sfu": [
@@ -10467,10 +12509,9 @@
       "ce3.cu1.register:data"
     ],
     "ce3.cu2.cube": [
-      "ce3.cu2.tsm:data",
       "ce3.cu2.register:data"
     ],
-    "ce3.cu2.simd": [
+    "ce3.cu2.valu": [
       "ce3.cu2.register:data"
     ],
     "ce3.cu2.sfu": [
@@ -10480,10 +12521,9 @@
       "ce3.cu2.register:data"
     ],
     "ce3.cu3.cube": [
-      "ce3.cu3.tsm:data",
       "ce3.cu3.register:data"
     ],
-    "ce3.cu3.simd": [
+    "ce3.cu3.valu": [
       "ce3.cu3.register:data"
     ],
     "ce3.cu3.sfu": [
@@ -10493,10 +12533,9 @@
       "ce3.cu3.register:data"
     ],
     "ce4.cu0.cube": [
-      "ce4.cu0.tsm:data",
       "ce4.cu0.register:data"
     ],
-    "ce4.cu0.simd": [
+    "ce4.cu0.valu": [
       "ce4.cu0.register:data"
     ],
     "ce4.cu0.sfu": [
@@ -10506,10 +12545,9 @@
       "ce4.cu0.register:data"
     ],
     "ce4.cu1.cube": [
-      "ce4.cu1.tsm:data",
       "ce4.cu1.register:data"
     ],
-    "ce4.cu1.simd": [
+    "ce4.cu1.valu": [
       "ce4.cu1.register:data"
     ],
     "ce4.cu1.sfu": [
@@ -10519,10 +12557,9 @@
       "ce4.cu1.register:data"
     ],
     "ce4.cu2.cube": [
-      "ce4.cu2.tsm:data",
       "ce4.cu2.register:data"
     ],
-    "ce4.cu2.simd": [
+    "ce4.cu2.valu": [
       "ce4.cu2.register:data"
     ],
     "ce4.cu2.sfu": [
@@ -10532,10 +12569,9 @@
       "ce4.cu2.register:data"
     ],
     "ce4.cu3.cube": [
-      "ce4.cu3.tsm:data",
       "ce4.cu3.register:data"
     ],
-    "ce4.cu3.simd": [
+    "ce4.cu3.valu": [
       "ce4.cu3.register:data"
     ],
     "ce4.cu3.sfu": [
@@ -10545,10 +12581,9 @@
       "ce4.cu3.register:data"
     ],
     "ce5.cu0.cube": [
-      "ce5.cu0.tsm:data",
       "ce5.cu0.register:data"
     ],
-    "ce5.cu0.simd": [
+    "ce5.cu0.valu": [
       "ce5.cu0.register:data"
     ],
     "ce5.cu0.sfu": [
@@ -10558,10 +12593,9 @@
       "ce5.cu0.register:data"
     ],
     "ce5.cu1.cube": [
-      "ce5.cu1.tsm:data",
       "ce5.cu1.register:data"
     ],
-    "ce5.cu1.simd": [
+    "ce5.cu1.valu": [
       "ce5.cu1.register:data"
     ],
     "ce5.cu1.sfu": [
@@ -10571,10 +12605,9 @@
       "ce5.cu1.register:data"
     ],
     "ce5.cu2.cube": [
-      "ce5.cu2.tsm:data",
       "ce5.cu2.register:data"
     ],
-    "ce5.cu2.simd": [
+    "ce5.cu2.valu": [
       "ce5.cu2.register:data"
     ],
     "ce5.cu2.sfu": [
@@ -10584,10 +12617,9 @@
       "ce5.cu2.register:data"
     ],
     "ce5.cu3.cube": [
-      "ce5.cu3.tsm:data",
       "ce5.cu3.register:data"
     ],
-    "ce5.cu3.simd": [
+    "ce5.cu3.valu": [
       "ce5.cu3.register:data"
     ],
     "ce5.cu3.sfu": [
@@ -10597,10 +12629,9 @@
       "ce5.cu3.register:data"
     ],
     "ce6.cu0.cube": [
-      "ce6.cu0.tsm:data",
       "ce6.cu0.register:data"
     ],
-    "ce6.cu0.simd": [
+    "ce6.cu0.valu": [
       "ce6.cu0.register:data"
     ],
     "ce6.cu0.sfu": [
@@ -10610,10 +12641,9 @@
       "ce6.cu0.register:data"
     ],
     "ce6.cu1.cube": [
-      "ce6.cu1.tsm:data",
       "ce6.cu1.register:data"
     ],
-    "ce6.cu1.simd": [
+    "ce6.cu1.valu": [
       "ce6.cu1.register:data"
     ],
     "ce6.cu1.sfu": [
@@ -10623,10 +12653,9 @@
       "ce6.cu1.register:data"
     ],
     "ce6.cu2.cube": [
-      "ce6.cu2.tsm:data",
       "ce6.cu2.register:data"
     ],
-    "ce6.cu2.simd": [
+    "ce6.cu2.valu": [
       "ce6.cu2.register:data"
     ],
     "ce6.cu2.sfu": [
@@ -10636,10 +12665,9 @@
       "ce6.cu2.register:data"
     ],
     "ce6.cu3.cube": [
-      "ce6.cu3.tsm:data",
       "ce6.cu3.register:data"
     ],
-    "ce6.cu3.simd": [
+    "ce6.cu3.valu": [
       "ce6.cu3.register:data"
     ],
     "ce6.cu3.sfu": [
@@ -10649,10 +12677,9 @@
       "ce6.cu3.register:data"
     ],
     "ce7.cu0.cube": [
-      "ce7.cu0.tsm:data",
       "ce7.cu0.register:data"
     ],
-    "ce7.cu0.simd": [
+    "ce7.cu0.valu": [
       "ce7.cu0.register:data"
     ],
     "ce7.cu0.sfu": [
@@ -10662,10 +12689,9 @@
       "ce7.cu0.register:data"
     ],
     "ce7.cu1.cube": [
-      "ce7.cu1.tsm:data",
       "ce7.cu1.register:data"
     ],
-    "ce7.cu1.simd": [
+    "ce7.cu1.valu": [
       "ce7.cu1.register:data"
     ],
     "ce7.cu1.sfu": [
@@ -10675,10 +12701,9 @@
       "ce7.cu1.register:data"
     ],
     "ce7.cu2.cube": [
-      "ce7.cu2.tsm:data",
       "ce7.cu2.register:data"
     ],
-    "ce7.cu2.simd": [
+    "ce7.cu2.valu": [
       "ce7.cu2.register:data"
     ],
     "ce7.cu2.sfu": [
@@ -10688,10 +12713,9 @@
       "ce7.cu2.register:data"
     ],
     "ce7.cu3.cube": [
-      "ce7.cu3.tsm:data",
       "ce7.cu3.register:data"
     ],
-    "ce7.cu3.simd": [
+    "ce7.cu3.valu": [
       "ce7.cu3.register:data"
     ],
     "ce7.cu3.sfu": [
@@ -10701,10 +12725,9 @@
       "ce7.cu3.register:data"
     ],
     "ce8.cu0.cube": [
-      "ce8.cu0.tsm:data",
       "ce8.cu0.register:data"
     ],
-    "ce8.cu0.simd": [
+    "ce8.cu0.valu": [
       "ce8.cu0.register:data"
     ],
     "ce8.cu0.sfu": [
@@ -10714,10 +12737,9 @@
       "ce8.cu0.register:data"
     ],
     "ce8.cu1.cube": [
-      "ce8.cu1.tsm:data",
       "ce8.cu1.register:data"
     ],
-    "ce8.cu1.simd": [
+    "ce8.cu1.valu": [
       "ce8.cu1.register:data"
     ],
     "ce8.cu1.sfu": [
@@ -10727,10 +12749,9 @@
       "ce8.cu1.register:data"
     ],
     "ce8.cu2.cube": [
-      "ce8.cu2.tsm:data",
       "ce8.cu2.register:data"
     ],
-    "ce8.cu2.simd": [
+    "ce8.cu2.valu": [
       "ce8.cu2.register:data"
     ],
     "ce8.cu2.sfu": [
@@ -10740,10 +12761,9 @@
       "ce8.cu2.register:data"
     ],
     "ce8.cu3.cube": [
-      "ce8.cu3.tsm:data",
       "ce8.cu3.register:data"
     ],
-    "ce8.cu3.simd": [
+    "ce8.cu3.valu": [
       "ce8.cu3.register:data"
     ],
     "ce8.cu3.sfu": [
@@ -10753,10 +12773,9 @@
       "ce8.cu3.register:data"
     ],
     "ce9.cu0.cube": [
-      "ce9.cu0.tsm:data",
       "ce9.cu0.register:data"
     ],
-    "ce9.cu0.simd": [
+    "ce9.cu0.valu": [
       "ce9.cu0.register:data"
     ],
     "ce9.cu0.sfu": [
@@ -10766,10 +12785,9 @@
       "ce9.cu0.register:data"
     ],
     "ce9.cu1.cube": [
-      "ce9.cu1.tsm:data",
       "ce9.cu1.register:data"
     ],
-    "ce9.cu1.simd": [
+    "ce9.cu1.valu": [
       "ce9.cu1.register:data"
     ],
     "ce9.cu1.sfu": [
@@ -10779,10 +12797,9 @@
       "ce9.cu1.register:data"
     ],
     "ce9.cu2.cube": [
-      "ce9.cu2.tsm:data",
       "ce9.cu2.register:data"
     ],
-    "ce9.cu2.simd": [
+    "ce9.cu2.valu": [
       "ce9.cu2.register:data"
     ],
     "ce9.cu2.sfu": [
@@ -10792,39 +12809,6 @@
       "ce9.cu2.register:data"
     ]
   },
-  "shared_bandwidth": [
-    {
-      "id": "llc_fabric",
-      "links": [
-        "to_ce0",
-        "from_ce0",
-        "to_ce1",
-        "from_ce1",
-        "to_ce2",
-        "from_ce2",
-        "to_ce3",
-        "from_ce3",
-        "to_ce4",
-        "from_ce4",
-        "to_ce5",
-        "from_ce5",
-        "to_ce6",
-        "from_ce6",
-        "to_ce7",
-        "from_ce7",
-        "to_ce8",
-        "from_ce8",
-        "to_ce9",
-        "from_ce9"
-      ],
-      "bandwidth": {
-        "read": 2662400000000.0,
-        "write": 2662400000000.0,
-        "shared": true,
-        "total": 2662400000000.0
-      }
-    }
-  ],
   "description": "GTSim basic profile architecture trial; source device.cfg SHA256 83caa0beaf5d0f5e3435e3d9e7b55d017cfd5f29a330749703543d1f0d6bbfa8. See architectures/ppu15/provenance.json for assumptions and unported behavior.",
   "groups": {
     "ce0": {
@@ -10859,12 +12843,16 @@
       "parent": "ce0",
       "members": [
         "ce0.cu0.cube",
-        "ce0.cu0.simd",
+        "ce0.cu0.valu",
         "ce0.cu0.sfu",
         "ce0.cu0.shfl",
         "ce0.cu0.tsm",
         "ce0.cu0.kvd",
-        "ce0.cu0.register"
+        "ce0.cu0.register",
+        "ce0.cu0.tsm_to_register",
+        "ce0.cu0.register_to_tsm",
+        "ce0.cu0.kvd_to_register",
+        "ce0.cu0.register_to_kvd"
       ]
     },
     "ce0.cu1": {
@@ -10872,12 +12860,16 @@
       "parent": "ce0",
       "members": [
         "ce0.cu1.cube",
-        "ce0.cu1.simd",
+        "ce0.cu1.valu",
         "ce0.cu1.sfu",
         "ce0.cu1.shfl",
         "ce0.cu1.tsm",
         "ce0.cu1.kvd",
-        "ce0.cu1.register"
+        "ce0.cu1.register",
+        "ce0.cu1.tsm_to_register",
+        "ce0.cu1.register_to_tsm",
+        "ce0.cu1.kvd_to_register",
+        "ce0.cu1.register_to_kvd"
       ]
     },
     "ce0.cu2": {
@@ -10885,12 +12877,16 @@
       "parent": "ce0",
       "members": [
         "ce0.cu2.cube",
-        "ce0.cu2.simd",
+        "ce0.cu2.valu",
         "ce0.cu2.sfu",
         "ce0.cu2.shfl",
         "ce0.cu2.tsm",
         "ce0.cu2.kvd",
-        "ce0.cu2.register"
+        "ce0.cu2.register",
+        "ce0.cu2.tsm_to_register",
+        "ce0.cu2.register_to_tsm",
+        "ce0.cu2.kvd_to_register",
+        "ce0.cu2.register_to_kvd"
       ]
     },
     "ce0.cu3": {
@@ -10898,12 +12894,16 @@
       "parent": "ce0",
       "members": [
         "ce0.cu3.cube",
-        "ce0.cu3.simd",
+        "ce0.cu3.valu",
         "ce0.cu3.sfu",
         "ce0.cu3.shfl",
         "ce0.cu3.tsm",
         "ce0.cu3.kvd",
-        "ce0.cu3.register"
+        "ce0.cu3.register",
+        "ce0.cu3.tsm_to_register",
+        "ce0.cu3.register_to_tsm",
+        "ce0.cu3.kvd_to_register",
+        "ce0.cu3.register_to_kvd"
       ]
     },
     "ce1": {
@@ -10938,12 +12938,16 @@
       "parent": "ce1",
       "members": [
         "ce1.cu0.cube",
-        "ce1.cu0.simd",
+        "ce1.cu0.valu",
         "ce1.cu0.sfu",
         "ce1.cu0.shfl",
         "ce1.cu0.tsm",
         "ce1.cu0.kvd",
-        "ce1.cu0.register"
+        "ce1.cu0.register",
+        "ce1.cu0.tsm_to_register",
+        "ce1.cu0.register_to_tsm",
+        "ce1.cu0.kvd_to_register",
+        "ce1.cu0.register_to_kvd"
       ]
     },
     "ce1.cu1": {
@@ -10951,12 +12955,16 @@
       "parent": "ce1",
       "members": [
         "ce1.cu1.cube",
-        "ce1.cu1.simd",
+        "ce1.cu1.valu",
         "ce1.cu1.sfu",
         "ce1.cu1.shfl",
         "ce1.cu1.tsm",
         "ce1.cu1.kvd",
-        "ce1.cu1.register"
+        "ce1.cu1.register",
+        "ce1.cu1.tsm_to_register",
+        "ce1.cu1.register_to_tsm",
+        "ce1.cu1.kvd_to_register",
+        "ce1.cu1.register_to_kvd"
       ]
     },
     "ce1.cu2": {
@@ -10964,12 +12972,16 @@
       "parent": "ce1",
       "members": [
         "ce1.cu2.cube",
-        "ce1.cu2.simd",
+        "ce1.cu2.valu",
         "ce1.cu2.sfu",
         "ce1.cu2.shfl",
         "ce1.cu2.tsm",
         "ce1.cu2.kvd",
-        "ce1.cu2.register"
+        "ce1.cu2.register",
+        "ce1.cu2.tsm_to_register",
+        "ce1.cu2.register_to_tsm",
+        "ce1.cu2.kvd_to_register",
+        "ce1.cu2.register_to_kvd"
       ]
     },
     "ce1.cu3": {
@@ -10977,12 +12989,16 @@
       "parent": "ce1",
       "members": [
         "ce1.cu3.cube",
-        "ce1.cu3.simd",
+        "ce1.cu3.valu",
         "ce1.cu3.sfu",
         "ce1.cu3.shfl",
         "ce1.cu3.tsm",
         "ce1.cu3.kvd",
-        "ce1.cu3.register"
+        "ce1.cu3.register",
+        "ce1.cu3.tsm_to_register",
+        "ce1.cu3.register_to_tsm",
+        "ce1.cu3.kvd_to_register",
+        "ce1.cu3.register_to_kvd"
       ]
     },
     "ce2": {
@@ -11017,12 +13033,16 @@
       "parent": "ce2",
       "members": [
         "ce2.cu0.cube",
-        "ce2.cu0.simd",
+        "ce2.cu0.valu",
         "ce2.cu0.sfu",
         "ce2.cu0.shfl",
         "ce2.cu0.tsm",
         "ce2.cu0.kvd",
-        "ce2.cu0.register"
+        "ce2.cu0.register",
+        "ce2.cu0.tsm_to_register",
+        "ce2.cu0.register_to_tsm",
+        "ce2.cu0.kvd_to_register",
+        "ce2.cu0.register_to_kvd"
       ]
     },
     "ce2.cu1": {
@@ -11030,12 +13050,16 @@
       "parent": "ce2",
       "members": [
         "ce2.cu1.cube",
-        "ce2.cu1.simd",
+        "ce2.cu1.valu",
         "ce2.cu1.sfu",
         "ce2.cu1.shfl",
         "ce2.cu1.tsm",
         "ce2.cu1.kvd",
-        "ce2.cu1.register"
+        "ce2.cu1.register",
+        "ce2.cu1.tsm_to_register",
+        "ce2.cu1.register_to_tsm",
+        "ce2.cu1.kvd_to_register",
+        "ce2.cu1.register_to_kvd"
       ]
     },
     "ce2.cu2": {
@@ -11043,12 +13067,16 @@
       "parent": "ce2",
       "members": [
         "ce2.cu2.cube",
-        "ce2.cu2.simd",
+        "ce2.cu2.valu",
         "ce2.cu2.sfu",
         "ce2.cu2.shfl",
         "ce2.cu2.tsm",
         "ce2.cu2.kvd",
-        "ce2.cu2.register"
+        "ce2.cu2.register",
+        "ce2.cu2.tsm_to_register",
+        "ce2.cu2.register_to_tsm",
+        "ce2.cu2.kvd_to_register",
+        "ce2.cu2.register_to_kvd"
       ]
     },
     "ce2.cu3": {
@@ -11056,12 +13084,16 @@
       "parent": "ce2",
       "members": [
         "ce2.cu3.cube",
-        "ce2.cu3.simd",
+        "ce2.cu3.valu",
         "ce2.cu3.sfu",
         "ce2.cu3.shfl",
         "ce2.cu3.tsm",
         "ce2.cu3.kvd",
-        "ce2.cu3.register"
+        "ce2.cu3.register",
+        "ce2.cu3.tsm_to_register",
+        "ce2.cu3.register_to_tsm",
+        "ce2.cu3.kvd_to_register",
+        "ce2.cu3.register_to_kvd"
       ]
     },
     "ce3": {
@@ -11096,12 +13128,16 @@
       "parent": "ce3",
       "members": [
         "ce3.cu0.cube",
-        "ce3.cu0.simd",
+        "ce3.cu0.valu",
         "ce3.cu0.sfu",
         "ce3.cu0.shfl",
         "ce3.cu0.tsm",
         "ce3.cu0.kvd",
-        "ce3.cu0.register"
+        "ce3.cu0.register",
+        "ce3.cu0.tsm_to_register",
+        "ce3.cu0.register_to_tsm",
+        "ce3.cu0.kvd_to_register",
+        "ce3.cu0.register_to_kvd"
       ]
     },
     "ce3.cu1": {
@@ -11109,12 +13145,16 @@
       "parent": "ce3",
       "members": [
         "ce3.cu1.cube",
-        "ce3.cu1.simd",
+        "ce3.cu1.valu",
         "ce3.cu1.sfu",
         "ce3.cu1.shfl",
         "ce3.cu1.tsm",
         "ce3.cu1.kvd",
-        "ce3.cu1.register"
+        "ce3.cu1.register",
+        "ce3.cu1.tsm_to_register",
+        "ce3.cu1.register_to_tsm",
+        "ce3.cu1.kvd_to_register",
+        "ce3.cu1.register_to_kvd"
       ]
     },
     "ce3.cu2": {
@@ -11122,12 +13162,16 @@
       "parent": "ce3",
       "members": [
         "ce3.cu2.cube",
-        "ce3.cu2.simd",
+        "ce3.cu2.valu",
         "ce3.cu2.sfu",
         "ce3.cu2.shfl",
         "ce3.cu2.tsm",
         "ce3.cu2.kvd",
-        "ce3.cu2.register"
+        "ce3.cu2.register",
+        "ce3.cu2.tsm_to_register",
+        "ce3.cu2.register_to_tsm",
+        "ce3.cu2.kvd_to_register",
+        "ce3.cu2.register_to_kvd"
       ]
     },
     "ce3.cu3": {
@@ -11135,12 +13179,16 @@
       "parent": "ce3",
       "members": [
         "ce3.cu3.cube",
-        "ce3.cu3.simd",
+        "ce3.cu3.valu",
         "ce3.cu3.sfu",
         "ce3.cu3.shfl",
         "ce3.cu3.tsm",
         "ce3.cu3.kvd",
-        "ce3.cu3.register"
+        "ce3.cu3.register",
+        "ce3.cu3.tsm_to_register",
+        "ce3.cu3.register_to_tsm",
+        "ce3.cu3.kvd_to_register",
+        "ce3.cu3.register_to_kvd"
       ]
     },
     "ce4": {
@@ -11175,12 +13223,16 @@
       "parent": "ce4",
       "members": [
         "ce4.cu0.cube",
-        "ce4.cu0.simd",
+        "ce4.cu0.valu",
         "ce4.cu0.sfu",
         "ce4.cu0.shfl",
         "ce4.cu0.tsm",
         "ce4.cu0.kvd",
-        "ce4.cu0.register"
+        "ce4.cu0.register",
+        "ce4.cu0.tsm_to_register",
+        "ce4.cu0.register_to_tsm",
+        "ce4.cu0.kvd_to_register",
+        "ce4.cu0.register_to_kvd"
       ]
     },
     "ce4.cu1": {
@@ -11188,12 +13240,16 @@
       "parent": "ce4",
       "members": [
         "ce4.cu1.cube",
-        "ce4.cu1.simd",
+        "ce4.cu1.valu",
         "ce4.cu1.sfu",
         "ce4.cu1.shfl",
         "ce4.cu1.tsm",
         "ce4.cu1.kvd",
-        "ce4.cu1.register"
+        "ce4.cu1.register",
+        "ce4.cu1.tsm_to_register",
+        "ce4.cu1.register_to_tsm",
+        "ce4.cu1.kvd_to_register",
+        "ce4.cu1.register_to_kvd"
       ]
     },
     "ce4.cu2": {
@@ -11201,12 +13257,16 @@
       "parent": "ce4",
       "members": [
         "ce4.cu2.cube",
-        "ce4.cu2.simd",
+        "ce4.cu2.valu",
         "ce4.cu2.sfu",
         "ce4.cu2.shfl",
         "ce4.cu2.tsm",
         "ce4.cu2.kvd",
-        "ce4.cu2.register"
+        "ce4.cu2.register",
+        "ce4.cu2.tsm_to_register",
+        "ce4.cu2.register_to_tsm",
+        "ce4.cu2.kvd_to_register",
+        "ce4.cu2.register_to_kvd"
       ]
     },
     "ce4.cu3": {
@@ -11214,12 +13274,16 @@
       "parent": "ce4",
       "members": [
         "ce4.cu3.cube",
-        "ce4.cu3.simd",
+        "ce4.cu3.valu",
         "ce4.cu3.sfu",
         "ce4.cu3.shfl",
         "ce4.cu3.tsm",
         "ce4.cu3.kvd",
-        "ce4.cu3.register"
+        "ce4.cu3.register",
+        "ce4.cu3.tsm_to_register",
+        "ce4.cu3.register_to_tsm",
+        "ce4.cu3.kvd_to_register",
+        "ce4.cu3.register_to_kvd"
       ]
     },
     "ce5": {
@@ -11254,12 +13318,16 @@
       "parent": "ce5",
       "members": [
         "ce5.cu0.cube",
-        "ce5.cu0.simd",
+        "ce5.cu0.valu",
         "ce5.cu0.sfu",
         "ce5.cu0.shfl",
         "ce5.cu0.tsm",
         "ce5.cu0.kvd",
-        "ce5.cu0.register"
+        "ce5.cu0.register",
+        "ce5.cu0.tsm_to_register",
+        "ce5.cu0.register_to_tsm",
+        "ce5.cu0.kvd_to_register",
+        "ce5.cu0.register_to_kvd"
       ]
     },
     "ce5.cu1": {
@@ -11267,12 +13335,16 @@
       "parent": "ce5",
       "members": [
         "ce5.cu1.cube",
-        "ce5.cu1.simd",
+        "ce5.cu1.valu",
         "ce5.cu1.sfu",
         "ce5.cu1.shfl",
         "ce5.cu1.tsm",
         "ce5.cu1.kvd",
-        "ce5.cu1.register"
+        "ce5.cu1.register",
+        "ce5.cu1.tsm_to_register",
+        "ce5.cu1.register_to_tsm",
+        "ce5.cu1.kvd_to_register",
+        "ce5.cu1.register_to_kvd"
       ]
     },
     "ce5.cu2": {
@@ -11280,12 +13352,16 @@
       "parent": "ce5",
       "members": [
         "ce5.cu2.cube",
-        "ce5.cu2.simd",
+        "ce5.cu2.valu",
         "ce5.cu2.sfu",
         "ce5.cu2.shfl",
         "ce5.cu2.tsm",
         "ce5.cu2.kvd",
-        "ce5.cu2.register"
+        "ce5.cu2.register",
+        "ce5.cu2.tsm_to_register",
+        "ce5.cu2.register_to_tsm",
+        "ce5.cu2.kvd_to_register",
+        "ce5.cu2.register_to_kvd"
       ]
     },
     "ce5.cu3": {
@@ -11293,12 +13369,16 @@
       "parent": "ce5",
       "members": [
         "ce5.cu3.cube",
-        "ce5.cu3.simd",
+        "ce5.cu3.valu",
         "ce5.cu3.sfu",
         "ce5.cu3.shfl",
         "ce5.cu3.tsm",
         "ce5.cu3.kvd",
-        "ce5.cu3.register"
+        "ce5.cu3.register",
+        "ce5.cu3.tsm_to_register",
+        "ce5.cu3.register_to_tsm",
+        "ce5.cu3.kvd_to_register",
+        "ce5.cu3.register_to_kvd"
       ]
     },
     "ce6": {
@@ -11333,12 +13413,16 @@
       "parent": "ce6",
       "members": [
         "ce6.cu0.cube",
-        "ce6.cu0.simd",
+        "ce6.cu0.valu",
         "ce6.cu0.sfu",
         "ce6.cu0.shfl",
         "ce6.cu0.tsm",
         "ce6.cu0.kvd",
-        "ce6.cu0.register"
+        "ce6.cu0.register",
+        "ce6.cu0.tsm_to_register",
+        "ce6.cu0.register_to_tsm",
+        "ce6.cu0.kvd_to_register",
+        "ce6.cu0.register_to_kvd"
       ]
     },
     "ce6.cu1": {
@@ -11346,12 +13430,16 @@
       "parent": "ce6",
       "members": [
         "ce6.cu1.cube",
-        "ce6.cu1.simd",
+        "ce6.cu1.valu",
         "ce6.cu1.sfu",
         "ce6.cu1.shfl",
         "ce6.cu1.tsm",
         "ce6.cu1.kvd",
-        "ce6.cu1.register"
+        "ce6.cu1.register",
+        "ce6.cu1.tsm_to_register",
+        "ce6.cu1.register_to_tsm",
+        "ce6.cu1.kvd_to_register",
+        "ce6.cu1.register_to_kvd"
       ]
     },
     "ce6.cu2": {
@@ -11359,12 +13447,16 @@
       "parent": "ce6",
       "members": [
         "ce6.cu2.cube",
-        "ce6.cu2.simd",
+        "ce6.cu2.valu",
         "ce6.cu2.sfu",
         "ce6.cu2.shfl",
         "ce6.cu2.tsm",
         "ce6.cu2.kvd",
-        "ce6.cu2.register"
+        "ce6.cu2.register",
+        "ce6.cu2.tsm_to_register",
+        "ce6.cu2.register_to_tsm",
+        "ce6.cu2.kvd_to_register",
+        "ce6.cu2.register_to_kvd"
       ]
     },
     "ce6.cu3": {
@@ -11372,12 +13464,16 @@
       "parent": "ce6",
       "members": [
         "ce6.cu3.cube",
-        "ce6.cu3.simd",
+        "ce6.cu3.valu",
         "ce6.cu3.sfu",
         "ce6.cu3.shfl",
         "ce6.cu3.tsm",
         "ce6.cu3.kvd",
-        "ce6.cu3.register"
+        "ce6.cu3.register",
+        "ce6.cu3.tsm_to_register",
+        "ce6.cu3.register_to_tsm",
+        "ce6.cu3.kvd_to_register",
+        "ce6.cu3.register_to_kvd"
       ]
     },
     "ce7": {
@@ -11412,12 +13508,16 @@
       "parent": "ce7",
       "members": [
         "ce7.cu0.cube",
-        "ce7.cu0.simd",
+        "ce7.cu0.valu",
         "ce7.cu0.sfu",
         "ce7.cu0.shfl",
         "ce7.cu0.tsm",
         "ce7.cu0.kvd",
-        "ce7.cu0.register"
+        "ce7.cu0.register",
+        "ce7.cu0.tsm_to_register",
+        "ce7.cu0.register_to_tsm",
+        "ce7.cu0.kvd_to_register",
+        "ce7.cu0.register_to_kvd"
       ]
     },
     "ce7.cu1": {
@@ -11425,12 +13525,16 @@
       "parent": "ce7",
       "members": [
         "ce7.cu1.cube",
-        "ce7.cu1.simd",
+        "ce7.cu1.valu",
         "ce7.cu1.sfu",
         "ce7.cu1.shfl",
         "ce7.cu1.tsm",
         "ce7.cu1.kvd",
-        "ce7.cu1.register"
+        "ce7.cu1.register",
+        "ce7.cu1.tsm_to_register",
+        "ce7.cu1.register_to_tsm",
+        "ce7.cu1.kvd_to_register",
+        "ce7.cu1.register_to_kvd"
       ]
     },
     "ce7.cu2": {
@@ -11438,12 +13542,16 @@
       "parent": "ce7",
       "members": [
         "ce7.cu2.cube",
-        "ce7.cu2.simd",
+        "ce7.cu2.valu",
         "ce7.cu2.sfu",
         "ce7.cu2.shfl",
         "ce7.cu2.tsm",
         "ce7.cu2.kvd",
-        "ce7.cu2.register"
+        "ce7.cu2.register",
+        "ce7.cu2.tsm_to_register",
+        "ce7.cu2.register_to_tsm",
+        "ce7.cu2.kvd_to_register",
+        "ce7.cu2.register_to_kvd"
       ]
     },
     "ce7.cu3": {
@@ -11451,12 +13559,16 @@
       "parent": "ce7",
       "members": [
         "ce7.cu3.cube",
-        "ce7.cu3.simd",
+        "ce7.cu3.valu",
         "ce7.cu3.sfu",
         "ce7.cu3.shfl",
         "ce7.cu3.tsm",
         "ce7.cu3.kvd",
-        "ce7.cu3.register"
+        "ce7.cu3.register",
+        "ce7.cu3.tsm_to_register",
+        "ce7.cu3.register_to_tsm",
+        "ce7.cu3.kvd_to_register",
+        "ce7.cu3.register_to_kvd"
       ]
     },
     "ce8": {
@@ -11491,12 +13603,16 @@
       "parent": "ce8",
       "members": [
         "ce8.cu0.cube",
-        "ce8.cu0.simd",
+        "ce8.cu0.valu",
         "ce8.cu0.sfu",
         "ce8.cu0.shfl",
         "ce8.cu0.tsm",
         "ce8.cu0.kvd",
-        "ce8.cu0.register"
+        "ce8.cu0.register",
+        "ce8.cu0.tsm_to_register",
+        "ce8.cu0.register_to_tsm",
+        "ce8.cu0.kvd_to_register",
+        "ce8.cu0.register_to_kvd"
       ]
     },
     "ce8.cu1": {
@@ -11504,12 +13620,16 @@
       "parent": "ce8",
       "members": [
         "ce8.cu1.cube",
-        "ce8.cu1.simd",
+        "ce8.cu1.valu",
         "ce8.cu1.sfu",
         "ce8.cu1.shfl",
         "ce8.cu1.tsm",
         "ce8.cu1.kvd",
-        "ce8.cu1.register"
+        "ce8.cu1.register",
+        "ce8.cu1.tsm_to_register",
+        "ce8.cu1.register_to_tsm",
+        "ce8.cu1.kvd_to_register",
+        "ce8.cu1.register_to_kvd"
       ]
     },
     "ce8.cu2": {
@@ -11517,12 +13637,16 @@
       "parent": "ce8",
       "members": [
         "ce8.cu2.cube",
-        "ce8.cu2.simd",
+        "ce8.cu2.valu",
         "ce8.cu2.sfu",
         "ce8.cu2.shfl",
         "ce8.cu2.tsm",
         "ce8.cu2.kvd",
-        "ce8.cu2.register"
+        "ce8.cu2.register",
+        "ce8.cu2.tsm_to_register",
+        "ce8.cu2.register_to_tsm",
+        "ce8.cu2.kvd_to_register",
+        "ce8.cu2.register_to_kvd"
       ]
     },
     "ce8.cu3": {
@@ -11530,12 +13654,16 @@
       "parent": "ce8",
       "members": [
         "ce8.cu3.cube",
-        "ce8.cu3.simd",
+        "ce8.cu3.valu",
         "ce8.cu3.sfu",
         "ce8.cu3.shfl",
         "ce8.cu3.tsm",
         "ce8.cu3.kvd",
-        "ce8.cu3.register"
+        "ce8.cu3.register",
+        "ce8.cu3.tsm_to_register",
+        "ce8.cu3.register_to_tsm",
+        "ce8.cu3.kvd_to_register",
+        "ce8.cu3.register_to_kvd"
       ]
     },
     "ce9": {
@@ -11565,12 +13693,16 @@
       "parent": "ce9",
       "members": [
         "ce9.cu0.cube",
-        "ce9.cu0.simd",
+        "ce9.cu0.valu",
         "ce9.cu0.sfu",
         "ce9.cu0.shfl",
         "ce9.cu0.tsm",
         "ce9.cu0.kvd",
-        "ce9.cu0.register"
+        "ce9.cu0.register",
+        "ce9.cu0.tsm_to_register",
+        "ce9.cu0.register_to_tsm",
+        "ce9.cu0.kvd_to_register",
+        "ce9.cu0.register_to_kvd"
       ]
     },
     "ce9.cu1": {
@@ -11578,12 +13710,16 @@
       "parent": "ce9",
       "members": [
         "ce9.cu1.cube",
-        "ce9.cu1.simd",
+        "ce9.cu1.valu",
         "ce9.cu1.sfu",
         "ce9.cu1.shfl",
         "ce9.cu1.tsm",
         "ce9.cu1.kvd",
-        "ce9.cu1.register"
+        "ce9.cu1.register",
+        "ce9.cu1.tsm_to_register",
+        "ce9.cu1.register_to_tsm",
+        "ce9.cu1.kvd_to_register",
+        "ce9.cu1.register_to_kvd"
       ]
     },
     "ce9.cu2": {
@@ -11591,12 +13727,16 @@
       "parent": "ce9",
       "members": [
         "ce9.cu2.cube",
-        "ce9.cu2.simd",
+        "ce9.cu2.valu",
         "ce9.cu2.sfu",
         "ce9.cu2.shfl",
         "ce9.cu2.tsm",
         "ce9.cu2.kvd",
-        "ce9.cu2.register"
+        "ce9.cu2.register",
+        "ce9.cu2.tsm_to_register",
+        "ce9.cu2.register_to_tsm",
+        "ce9.cu2.kvd_to_register",
+        "ce9.cu2.register_to_kvd"
       ]
     }
   },

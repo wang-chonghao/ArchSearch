@@ -1,1 +1,7 @@
 architectures/NPU950DT_9582/source/** -text
+architecture_instances/ppu15/** text eol=lf
+architecture_instances/ppu15_cpp/** text eol=lf
+architecture_instances/NPU950DT_9582/** text eol=lf
+architecture_instances/synthetic.single_cluster/** text eol=lf
+architecture_instances/synthetic.two_ce/** text eol=lf
+architecture_instances/editor/frontend_smoke-8dd61447e9/** text eol=lf

@@ -30,12 +30,15 @@ class TileCache:
             require(self.entries[identity] == size, "cache identity changed size")
             self.entries.move_to_end(identity)
             return
+        victims = []
         while self.used + size > self.capacity:
-            _, removed = self.entries.popitem(last=False)
+            victim, removed = self.entries.popitem(last=False)
+            victims.append(victim)
             self.used -= removed
             self.evictions += 1
         self.entries[identity] = size
         self.used += size
+        return victims
 
     def invalidate(self, identity):
         size = self.entries.pop(identity, None)

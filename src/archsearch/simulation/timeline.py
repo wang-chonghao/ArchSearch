@@ -60,6 +60,8 @@ for(const key of t.completion_dependencies||[]){const b=document.createElement('
 const categoryOrder=['load','store','compute','barrier','other'];
 const categoryColors={load:'#2b9f91',store:'#dc9947',compute:'#6475d7',barrier:'#aa80b5',other:'#8396a7'};
 function categoryOf(event){const t=tasks[event.task]||{};
+if(event.cache_action==='writeback')return 'store';
+if(event.cache_action==='fetch_on_write')return 'load';
 if(t.kind==='wait')return 'barrier';if(t.kind==='compute')return 'compute';
 if(t.kind==='transfer')return t.access==='read'?'load':t.access==='write'?'store':'other';
 if((event.resources||[]).some(r=>r.startsWith('compute:')))return 'compute';return 'other';}

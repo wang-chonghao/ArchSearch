@@ -119,14 +119,15 @@ def build(profile):
                 link("ub_to_l1_" + str(v), "UB->L1", f"aiv{v}:UB", "aic:L1"),
             ]
         )
+    templates["L0C"]["ports"] = {
+        "fixpipe": dict(bandwidth=rate("L0C->UB"), policy="per_request",
+                        links=["../fixpipe0", "../fixpipe1"])
+    }
     templates["CVPair"] = dict(
         type="group",
         instances=core,
         ports={},
         compute_access={},
-        shared_bandwidth=[
-            dict(id="fixpipe_shared", links=["fixpipe0", "fixpipe1"], bandwidth=bw(rate("L0C->UB")))
-        ],
     )
     instances = [instance("gm", "GM"), instance("l2", "L2")] + [
         instance(f"core{i}", "CVPair") for i in range(aic)
@@ -152,7 +153,7 @@ def build(profile):
             pending_link("l2_to_gm", "l2", "gm", global_envelope),
         ]
     )
-    pools = {}
+    ports = templates["L2"]["ports"] = {}
     for i in range(aic):
         instances.append(pending_link(f"L0C_to_L2_core{i}_aic", f"core{i}.aic:L0C", "l2", local_envelope))
         services = [("L2->L1", "l2", f"core{i}.aic:L1", f"core{i}.aic")]
@@ -166,16 +167,13 @@ def build(profile):
         for path, src, dst, unit in services:
             id = path.replace("->", "_to_") + "_" + unit.replace(".", "_")
             instances.append(link(id, path, src, dst))
-            if path not in pools:
+            key = path.replace("->", "_to_")
+            if key not in ports:
                 p = paths[path]
-                pools[path] = dict(
-                    id="pool_" + path.replace("->", "_to_"),
-                    links=[],
-                    bandwidth=bw(p["aggregate_Bps"][str(p["reference_cores"])]),
-                    model=dict(kind="dynamic", units={}),
-                )
-            pools[path]["links"].append(id)
-            pools[path]["model"]["units"][id] = unit
+                ports[key] = dict(links=[], bandwidth=p["aggregate_Bps"][str(p["reference_cores"])],
+                                  policy="dynamic")
+            # Peer ownership is resolved from the physical AIC/AIV group.
+            ports[key]["links"].append(id)
     document = dict(
         schema="archsearch.archdsl.v1",
         id="NPU950DT_9582",
@@ -183,7 +181,6 @@ def build(profile):
         templates=templates,
         instances=instances,
         compute_access={},
-        shared_bandwidth=list(pools.values()),
     )
     provenance = dict(
         source=profile["source"],

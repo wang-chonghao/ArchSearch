@@ -77,8 +77,10 @@ class ArchitectureInstance:
                 if isinstance(c, Interconnect)
             ],
             compute_access=dict(architecture.compute_access),
-            shared_bandwidth=[
-                dict(id=p.id, links=p.links, bandwidth=p.bandwidth.to_dict(), model=p.model)
-                for p in architecture.shared_bandwidth
-            ],
+            bandwidth_ports={
+                p.id: dict(owner=p.id.rsplit(":", 1)[0], links=p.links, bandwidth=p.bandwidth.total,
+                           policy=p.model["kind"] if p.model else "per_request",
+                           parameters={k: v for k, v in (p.model or {}).items() if k != "kind"})
+                for p in architecture.bandwidth_ports.values()
+            },
         )

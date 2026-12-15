@@ -258,6 +258,9 @@ def build(profile):
             ),
         ]
         fabric_links += [down, up]
+    templates["LLC"]["ports"] = {
+        "fabric": dict(bandwidth=llc_bw["total"], policy="per_request", links=fabric_links)
+    }
     digest = hashlib.sha256(Path(profile).read_bytes()).hexdigest()
     dsl = dict(
         schema="archsearch.archdsl.v1",
@@ -268,7 +271,6 @@ def build(profile):
         templates=templates,
         instances=instances,
         compute_access={},
-        shared_bandwidth=[dict(id="llc_fabric", links=fabric_links, bandwidth=llc_bw)],
     )
     provenance = dict(
         schema="archsearch.ppu15-import.v1",

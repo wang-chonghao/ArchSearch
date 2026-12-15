@@ -160,14 +160,49 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
     now, allocations = 0.0, []
     traffic = defaultdict(int)
 
+    def cache_events(parent, transfers, reason):
+        """Splice real cache traffic into the triggering operation's dependency chain."""
+        if not transfers:
+            return
+        task_id = nodes[parent]["task"]
+        prior = parent
+        batch = {}
+        for index, transfer in enumerate(transfers):
+            extra = dict(transfer, kind="transfer", id=f"{task_id}:{reason}:{index}")
+            validate_transfer(extra, specs, enabled, controllers)
+            events = build_task_events(extra, specs, controllers)
+            submit = extra["id"] + ":submit"
+            events.pop(submit)
+            for key, event in events.items():
+                event["task"] = task_id
+                event["cache_action"] = reason
+                event["deps"] = [prior if dep == submit else dep for dep in event["deps"]]
+                if "gate" in event:
+                    event["transfer"] = extra
+                event_order[key] = (*event_order[parent][:-1], len(batch)+1)
+                batch[key] = event
+            prior = completion_key(extra, specs, controllers)
+        # Async submission may unblock another stream immediately. Only the actual
+        # transfer must wait for a fetch. Writebacks delay completion dependents.
+        for child in list(children[parent]):
+            if reason == "writeback" or nodes[child]["task"] == task_id:
+                children[parent].remove(child)
+                children[prior].append(child)
+        if reason == "writeback":
+            finish[task_id] = prior
+        install(batch)
+
     def finish_node(key, discard=False):
         nonlocal completed_count
         completed_count += 1
         task_id = nodes[key]["task"]
         if not discard:
             if key == finish[task_id]:
-                cache_runtime.complete(by_task[task_id])
-                dispatcher.complete(by_task[task_id], now)
+                if nodes[key].get("cache_action") != "writeback":
+                    cache_events(key, cache_runtime.complete(by_task[task_id]), "writeback")
+                if key == finish[task_id]:
+                    cache_runtime.release(task_id)
+                    dispatcher.complete(by_task[task_id], now)
             if "release" in nodes[key]:
                 controllers[nodes[key]["release"]].complete()
             trace[key]["end"] = now
@@ -239,6 +274,8 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
                         continue
                     controller.admit(now, node["packet"], node["access"], node["unit"])
                 if key == node["task"] + ":submit":
+                    if cache_runtime.blocked(by_task[node["task"]]):
+                        continue
                     if node["task"] in deferred:
                         expand(by_task[node["task"]])
                     task = by_task[node["task"]]
@@ -247,11 +284,15 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
                     cut = cache_runtime.begin(task)
                     if cut:
                         for candidate in task_nodes[node["task"]]:
-                            if candidate.get("hop", cut) < cut:
+                            hop = candidate.get("hop")
+                            if hop is not None and (hop < cut if task["access"] == "read" else hop >= cut):
                                 for field in ("bytes", "controller", "gate", "release"):
                                     candidate.pop(field, None)
                                 candidate["duration"] = 0
                                 candidate["cache_skipped"] = True
+                    if cache_runtime.before:
+                        reason = "read_fill" if task["access"] == "read" else "fetch_on_write"
+                        cache_events(key, cache_runtime.before, reason)
                 ready.remove(key)
                 trace[key] = {
                     "id": key,
@@ -259,6 +300,7 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
                     "start": now,
                     "end": None,
                     "cache_skipped": node.get("cache_skipped", False),
+                    **({"cache_action": node["cache_action"]} if "cache_action" in node else {}),
                 }
                 trace[key]["resources"] = []
                 if node.get("compute"):
@@ -290,7 +332,7 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
                         resource_live[resource] += 1
                     duration = node["duration"]
                     if "gate" in node:
-                        task = by_task[node["task"]]
+                        task = node.get("transfer", by_task[node["task"]])
                         admission = now
                         for pool in node["gate"]:
                             if specs[pool]["model"]["kind"] == "token_bucket":
@@ -383,7 +425,7 @@ def simulate_bandwidth(plan, *, event_mode="ready", reclaim=True, diagnostics=Fa
             "Token mode is explicit: tile approximation or round-robin transaction admission.",
             "Transaction objects are line-aligned; full-line charges; byte offsets are not modeled.",
             "Tokens meter shared ingress; links model separate physical service; slots release after response latency.",
-            "Whole-tile LRU reads; writes traverse the full route and invalidate destination identities; no write allocation.",
+            "Per-cache write policies; dirty evictions block completion. Resident dirty tiles are not flushed at exit.",
         ],
     }
 

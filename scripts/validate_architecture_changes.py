@@ -29,9 +29,9 @@ def link(identifier, source, target, rate=RATE, latency=0):
                 bandwidth=bandwidth(rate), latency_seconds=latency)
 
 
-def architecture(components, access=None, pools=None, groups=None):
+def architecture(components, access=None, groups=None):
     return Architecture.from_dict(dict(schema="archsearch.architecture.v1", id="analytic",
-        components=components, groups=groups or {}, compute_access=access or {c["id"]: [] for c in components if c["type"] == "compute"}, shared_bandwidth=pools or []))
+        components=components, groups=groups or {}, compute_access=access or {c["id"]: [] for c in components if c["type"] == "compute"}))
 
 
 def compute_case(rate=RATE, separate=False, dependent=False):
@@ -92,13 +92,13 @@ def dispatch_case(count, *, transfer=False, shared=False, mode="dynamic"):
         else:
             components.append(compute(name))
             units[name] = dict(roles={"compute": name}, routes={})
-    pools = [dict(id="bus", links=links, bandwidth=bandwidth(),
-        model=dict(kind="dynamic", units={key: key.removesuffix("_load") for key in links}))] if shared else []
+    if shared:
+        components[0]["ports"] = {"bus": dict(links=links, bandwidth=bandwidth()["total"], policy="dynamic")}
     mapping = dict(roles={"external": "dram"} if transfer else {}, routes={},
         dispatch=dict(mode=mode, units=units, tasks={"tiles": dict(candidates=list(units))}))
     groups = {f"group_{u}": dict(template="CU", parent=None, max_resident_tasks=1,
                                 members=list(v["roles"].values())) for u, v in units.items()}
-    return p.compile(architecture(components, access, pools, groups), mapping).run()
+    return p.compile(architecture(components, access, groups), mapping).run()
 
 
 def matmul_case(scale=1):
@@ -182,7 +182,7 @@ def run_checks(output=None):
                   f"4 independent 1 us tiles / {count} units", work=4096, dispatches=4)
             check(f"{mode}_shared_load_{count}cu", dispatch_case(count, transfer=True, shared=True, mode=mode), 4,
                   "4096 B / fixed shared 1.024e9 B/s", dispatches=4,
-                  traffic={"shared_link:bus:shared": 4096})
+                  traffic={"shared_link:dram:bus:shared": 4096})
         check(f"{mode}_independent_load_4cu", dispatch_case(4, transfer=True, mode=mode), 1,
               "4 independent 1024 B links; 1 us each", dispatches=4)
     if output:

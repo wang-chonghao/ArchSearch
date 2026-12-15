@@ -7,7 +7,7 @@ Roofline 计算器或图形前端**；计划输出的 `validated_not_simulated` 
 
 使用标准 JSON，不依赖 YAML、SDK 或第三方运行库。根 schema 分别为：
 
-- `archsearch.architecture.v1`：components、compute_access、可选 shared_bandwidth。
+- `archsearch.architecture.v1`：components、compute_access。
 - `archsearch.workload.v1`：data、tasks。
 - `archsearch.mapping.v1`：architecture/workload ID、placements、partitions、routes、bindings。
 
@@ -57,7 +57,7 @@ total 可进一步收紧单向上限；不要求它等于两个峰值之和。�
 - 链路 `src -> dst` 始终表示 payload 流向。route 的 `access: read/write` 显式选择链路的事务类别，
   如 load/read、store/write；它不反转 src/dst，也不改变源读、目的写。无自然 load/store 含义的复制
   需在映射中按硬件通道约定选择类别，不能从实例名称或 async 开关猜测。
-- 多条链路共用一个物理端口时，在架构 `shared_bandwidth` 中声明成员和同样的带宽对象。
+- 多条链路共用一个物理端口时，在存储组件的 `ports` 中声明成员、总带宽和分配策略。
   池中的 read、write 分别约束所有成员该类流量的合计；shared 再决定两类合计是否受 total 约束。
   因此两个反向链路不会因为各自 shared=true 就自动共享一份预算，必须引用同一个池。
 - BufferCache 的 buffer/cache 各有带宽对象；可选 `shared_bandwidth` 是两侧共同的额外预算。
@@ -77,7 +77,7 @@ matmul 或 reduce 工作量。一个实例只有一个执行资源标识，复�
 BufferCache 自动导出 `id.buffer` 和 `id.cache` 两个逻辑端点。映射必须明确指定两侧实际容量，
 检查各自范围、总容量及 Buffer 数据驻留。两侧共享带宽可由 `shared_bandwidth` 明确给出。
 
-Interconnect 是有方向的 src/dst 连接。装配级 shared_bandwidth 是具名的链接集合及读写预算；
+Interconnect 是有方向的 src/dst 连接。存储组件上的带宽端口可以约束多条相连链路的总吞吐量。
 多个独立链路可以共同竞争一个出口。同一次路径若多次使用同一预算，计划保留成员链接，
 后续服务模型需按实际访问次数累计，而非只取一份字节量或重复创造预算。
 

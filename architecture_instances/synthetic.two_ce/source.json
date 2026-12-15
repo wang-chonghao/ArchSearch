@@ -32,7 +32,17 @@
         "total": 64000000000.0
       },
       "hit_policy": "writeback_hit",
-      "miss_policy": "allocate_miss"
+      "miss_policy": "allocate_miss",
+      "ports": {
+        "l2_bus": {
+          "policy": "per_request",
+          "bandwidth": 64000000000.0,
+          "links": [
+            "down0",
+            "down1"
+          ]
+        }
+      }
     },
     "memory": {
       "type": "memory",
@@ -42,6 +52,16 @@
         "write": 32000000000.0,
         "shared": true,
         "total": 64000000000.0
+      },
+      "ports": {
+        "memory_bus": {
+          "policy": "per_request",
+          "bandwidth": 64000000000.0,
+          "links": [
+            "to_ce0",
+            "to_ce1"
+          ]
+        }
       }
     },
     "link": {
@@ -117,22 +137,7 @@
         "cu0_tsm": "cu0:tsm",
         "cu1_tsm": "cu1:tsm"
       },
-      "compute_access": {},
-      "shared_bandwidth": [
-        {
-          "id": "l2_bus",
-          "links": [
-            "down0",
-            "down1"
-          ],
-          "bandwidth": {
-            "read": 64000000000.0,
-            "write": 32000000000.0,
-            "shared": true,
-            "total": 64000000000.0
-          }
-        }
-      ]
+      "compute_access": {}
     }
   },
   "instances": [
@@ -165,20 +170,5 @@
       }
     }
   ],
-  "compute_access": {},
-  "shared_bandwidth": [
-    {
-      "id": "memory_bus",
-      "links": [
-        "to_ce0",
-        "to_ce1"
-      ],
-      "bandwidth": {
-        "read": 64000000000.0,
-        "write": 32000000000.0,
-        "shared": true,
-        "total": 64000000000.0
-      }
-    }
-  ]
+  "compute_access": {}
 }

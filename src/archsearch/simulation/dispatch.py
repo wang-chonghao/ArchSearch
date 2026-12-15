@@ -181,6 +181,7 @@ class BoundRows:
             self.regions[identity] = dict(
                 tensor=(info["tensor"] if local in self.global_ids else self.prefix + info["tensor"]),
                 bounds=info["bounds"],
+                **{k: info[k] for k in ("cache_tile_shape", "tensor_shape") if k in info},
             )
 
     def __len__(self):

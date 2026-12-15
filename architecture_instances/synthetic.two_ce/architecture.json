@@ -11,6 +11,16 @@
         "shared": true,
         "total": 64000000000.0
       },
+      "ports": {
+        "memory_bus": {
+          "policy": "per_request",
+          "bandwidth": 64000000000.0,
+          "links": [
+            "to_ce0",
+            "to_ce1"
+          ]
+        }
+      },
       "id": "memory"
     },
     {
@@ -24,6 +34,16 @@
       },
       "hit_policy": "writeback_hit",
       "miss_policy": "allocate_miss",
+      "ports": {
+        "l2_bus": {
+          "policy": "per_request",
+          "bandwidth": 64000000000.0,
+          "links": [
+            "ce0.down0",
+            "ce0.down1"
+          ]
+        }
+      },
       "id": "ce0.l2"
     },
     {
@@ -105,6 +125,16 @@
       },
       "hit_policy": "writeback_hit",
       "miss_policy": "allocate_miss",
+      "ports": {
+        "l2_bus": {
+          "policy": "per_request",
+          "bandwidth": 64000000000.0,
+          "links": [
+            "ce1.down0",
+            "ce1.down1"
+          ]
+        }
+      },
       "id": "ce1.l2"
     },
     {
@@ -228,47 +258,6 @@
       "ce1.cu1.tsm:data"
     ]
   },
-  "shared_bandwidth": [
-    {
-      "id": "ce0.l2_bus",
-      "links": [
-        "ce0.down0",
-        "ce0.down1"
-      ],
-      "bandwidth": {
-        "read": 64000000000.0,
-        "write": 32000000000.0,
-        "shared": true,
-        "total": 64000000000.0
-      }
-    },
-    {
-      "id": "ce1.l2_bus",
-      "links": [
-        "ce1.down0",
-        "ce1.down1"
-      ],
-      "bandwidth": {
-        "read": 64000000000.0,
-        "write": 32000000000.0,
-        "shared": true,
-        "total": 64000000000.0
-      }
-    },
-    {
-      "id": "memory_bus",
-      "links": [
-        "to_ce0",
-        "to_ce1"
-      ],
-      "bandwidth": {
-        "read": 64000000000.0,
-        "write": 32000000000.0,
-        "shared": true,
-        "total": 64000000000.0
-      }
-    }
-  ],
   "description": "Synthetic hierarchy example; no hardware calibration.",
   "groups": {
     "ce0": {

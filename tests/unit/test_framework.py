@@ -99,7 +99,7 @@ class FrameworkTests(unittest.TestCase):
     def test_shared_bandwidth_and_latencies_retained_as_potential_constraints(self):
         tasks = {t["id"]: t for t in plan(*example())["tasks"]}
         constraints = {c["resource"]: c for c in tasks["load_A"]["potential_constraints"]}
-        self.assertIn("shared_link:memory_bus", constraints)
+        self.assertIn("shared_link:memory.main:memory_bus", constraints)
         self.assertIn("shared_storage:storage.local", constraints)
         self.assertEqual(tasks["load_A"]["link_latency_seconds"]["link.memory_llc"], 100e-9)
         self.assertEqual(tasks["load_A"]["cache_policies"]["cache.llc"]["miss"], "allocate_miss")

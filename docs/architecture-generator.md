@@ -37,7 +37,6 @@ archsearch.archdsl.v1 包含：
 - templates：组件模板；声明 type 和属性，不声明实例 id。
 - instances：实例列表，每项声明 id、template，以及可选 attributes。
 - compute_access：计算实例可访问的 Buffer 端点。
-- shared_bandwidth：可选的共享链路带宽池。
 - description：可选说明。
 
 两个实例可以引用同一 vector 模板，并覆盖各自参数，例如：

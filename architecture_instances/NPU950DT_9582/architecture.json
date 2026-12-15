@@ -25,6 +25,186 @@
       "hit_policy": "writethrough_hit",
       "miss_policy": "writethrough_miss",
       "replacement_policy": "always_miss",
+      "ports": {
+        "L2_to_L1": {
+          "links": [
+            "L2_to_L1_core0_aic",
+            "L2_to_L1_core1_aic",
+            "L2_to_L1_core2_aic",
+            "L2_to_L1_core3_aic",
+            "L2_to_L1_core4_aic",
+            "L2_to_L1_core5_aic",
+            "L2_to_L1_core6_aic",
+            "L2_to_L1_core7_aic",
+            "L2_to_L1_core8_aic",
+            "L2_to_L1_core9_aic",
+            "L2_to_L1_core10_aic",
+            "L2_to_L1_core11_aic",
+            "L2_to_L1_core12_aic",
+            "L2_to_L1_core13_aic",
+            "L2_to_L1_core14_aic",
+            "L2_to_L1_core15_aic",
+            "L2_to_L1_core16_aic",
+            "L2_to_L1_core17_aic",
+            "L2_to_L1_core18_aic",
+            "L2_to_L1_core19_aic",
+            "L2_to_L1_core20_aic",
+            "L2_to_L1_core21_aic",
+            "L2_to_L1_core22_aic",
+            "L2_to_L1_core23_aic",
+            "L2_to_L1_core24_aic",
+            "L2_to_L1_core25_aic",
+            "L2_to_L1_core26_aic",
+            "L2_to_L1_core27_aic",
+            "L2_to_L1_core28_aic",
+            "L2_to_L1_core29_aic",
+            "L2_to_L1_core30_aic",
+            "L2_to_L1_core31_aic"
+          ],
+          "bandwidth": 5265572686658.207,
+          "policy": "dynamic"
+        },
+        "L2_to_UB": {
+          "links": [
+            "L2_to_UB_core0_aiv0",
+            "L2_to_UB_core0_aiv1",
+            "L2_to_UB_core1_aiv0",
+            "L2_to_UB_core1_aiv1",
+            "L2_to_UB_core2_aiv0",
+            "L2_to_UB_core2_aiv1",
+            "L2_to_UB_core3_aiv0",
+            "L2_to_UB_core3_aiv1",
+            "L2_to_UB_core4_aiv0",
+            "L2_to_UB_core4_aiv1",
+            "L2_to_UB_core5_aiv0",
+            "L2_to_UB_core5_aiv1",
+            "L2_to_UB_core6_aiv0",
+            "L2_to_UB_core6_aiv1",
+            "L2_to_UB_core7_aiv0",
+            "L2_to_UB_core7_aiv1",
+            "L2_to_UB_core8_aiv0",
+            "L2_to_UB_core8_aiv1",
+            "L2_to_UB_core9_aiv0",
+            "L2_to_UB_core9_aiv1",
+            "L2_to_UB_core10_aiv0",
+            "L2_to_UB_core10_aiv1",
+            "L2_to_UB_core11_aiv0",
+            "L2_to_UB_core11_aiv1",
+            "L2_to_UB_core12_aiv0",
+            "L2_to_UB_core12_aiv1",
+            "L2_to_UB_core13_aiv0",
+            "L2_to_UB_core13_aiv1",
+            "L2_to_UB_core14_aiv0",
+            "L2_to_UB_core14_aiv1",
+            "L2_to_UB_core15_aiv0",
+            "L2_to_UB_core15_aiv1",
+            "L2_to_UB_core16_aiv0",
+            "L2_to_UB_core16_aiv1",
+            "L2_to_UB_core17_aiv0",
+            "L2_to_UB_core17_aiv1",
+            "L2_to_UB_core18_aiv0",
+            "L2_to_UB_core18_aiv1",
+            "L2_to_UB_core19_aiv0",
+            "L2_to_UB_core19_aiv1",
+            "L2_to_UB_core20_aiv0",
+            "L2_to_UB_core20_aiv1",
+            "L2_to_UB_core21_aiv0",
+            "L2_to_UB_core21_aiv1",
+            "L2_to_UB_core22_aiv0",
+            "L2_to_UB_core22_aiv1",
+            "L2_to_UB_core23_aiv0",
+            "L2_to_UB_core23_aiv1",
+            "L2_to_UB_core24_aiv0",
+            "L2_to_UB_core24_aiv1",
+            "L2_to_UB_core25_aiv0",
+            "L2_to_UB_core25_aiv1",
+            "L2_to_UB_core26_aiv0",
+            "L2_to_UB_core26_aiv1",
+            "L2_to_UB_core27_aiv0",
+            "L2_to_UB_core27_aiv1",
+            "L2_to_UB_core28_aiv0",
+            "L2_to_UB_core28_aiv1",
+            "L2_to_UB_core29_aiv0",
+            "L2_to_UB_core29_aiv1",
+            "L2_to_UB_core30_aiv0",
+            "L2_to_UB_core30_aiv1",
+            "L2_to_UB_core31_aiv0",
+            "L2_to_UB_core31_aiv1"
+          ],
+          "bandwidth": 5263261294792.234,
+          "policy": "dynamic"
+        },
+        "UB_to_L2": {
+          "links": [
+            "UB_to_L2_core0_aiv0",
+            "UB_to_L2_core0_aiv1",
+            "UB_to_L2_core1_aiv0",
+            "UB_to_L2_core1_aiv1",
+            "UB_to_L2_core2_aiv0",
+            "UB_to_L2_core2_aiv1",
+            "UB_to_L2_core3_aiv0",
+            "UB_to_L2_core3_aiv1",
+            "UB_to_L2_core4_aiv0",
+            "UB_to_L2_core4_aiv1",
+            "UB_to_L2_core5_aiv0",
+            "UB_to_L2_core5_aiv1",
+            "UB_to_L2_core6_aiv0",
+            "UB_to_L2_core6_aiv1",
+            "UB_to_L2_core7_aiv0",
+            "UB_to_L2_core7_aiv1",
+            "UB_to_L2_core8_aiv0",
+            "UB_to_L2_core8_aiv1",
+            "UB_to_L2_core9_aiv0",
+            "UB_to_L2_core9_aiv1",
+            "UB_to_L2_core10_aiv0",
+            "UB_to_L2_core10_aiv1",
+            "UB_to_L2_core11_aiv0",
+            "UB_to_L2_core11_aiv1",
+            "UB_to_L2_core12_aiv0",
+            "UB_to_L2_core12_aiv1",
+            "UB_to_L2_core13_aiv0",
+            "UB_to_L2_core13_aiv1",
+            "UB_to_L2_core14_aiv0",
+            "UB_to_L2_core14_aiv1",
+            "UB_to_L2_core15_aiv0",
+            "UB_to_L2_core15_aiv1",
+            "UB_to_L2_core16_aiv0",
+            "UB_to_L2_core16_aiv1",
+            "UB_to_L2_core17_aiv0",
+            "UB_to_L2_core17_aiv1",
+            "UB_to_L2_core18_aiv0",
+            "UB_to_L2_core18_aiv1",
+            "UB_to_L2_core19_aiv0",
+            "UB_to_L2_core19_aiv1",
+            "UB_to_L2_core20_aiv0",
+            "UB_to_L2_core20_aiv1",
+            "UB_to_L2_core21_aiv0",
+            "UB_to_L2_core21_aiv1",
+            "UB_to_L2_core22_aiv0",
+            "UB_to_L2_core22_aiv1",
+            "UB_to_L2_core23_aiv0",
+            "UB_to_L2_core23_aiv1",
+            "UB_to_L2_core24_aiv0",
+            "UB_to_L2_core24_aiv1",
+            "UB_to_L2_core25_aiv0",
+            "UB_to_L2_core25_aiv1",
+            "UB_to_L2_core26_aiv0",
+            "UB_to_L2_core26_aiv1",
+            "UB_to_L2_core27_aiv0",
+            "UB_to_L2_core27_aiv1",
+            "UB_to_L2_core28_aiv0",
+            "UB_to_L2_core28_aiv1",
+            "UB_to_L2_core29_aiv0",
+            "UB_to_L2_core29_aiv1",
+            "UB_to_L2_core30_aiv0",
+            "UB_to_L2_core30_aiv1",
+            "UB_to_L2_core31_aiv0",
+            "UB_to_L2_core31_aiv1"
+          ],
+          "bandwidth": 5309266785106.315,
+          "policy": "dynamic"
+        }
+      },
       "id": "l2"
     },
     {
@@ -68,6 +248,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core0.fixpipe0",
+            "core0.fixpipe1"
+          ]
+        }
       },
       "id": "core0.aic.L0C"
     },
@@ -420,6 +610,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core1.fixpipe0",
+            "core1.fixpipe1"
+          ]
+        }
+      },
       "id": "core1.aic.L0C"
     },
     {
@@ -770,6 +970,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core2.fixpipe0",
+            "core2.fixpipe1"
+          ]
+        }
       },
       "id": "core2.aic.L0C"
     },
@@ -1122,6 +1332,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core3.fixpipe0",
+            "core3.fixpipe1"
+          ]
+        }
+      },
       "id": "core3.aic.L0C"
     },
     {
@@ -1472,6 +1692,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core4.fixpipe0",
+            "core4.fixpipe1"
+          ]
+        }
       },
       "id": "core4.aic.L0C"
     },
@@ -1824,6 +2054,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core5.fixpipe0",
+            "core5.fixpipe1"
+          ]
+        }
+      },
       "id": "core5.aic.L0C"
     },
     {
@@ -2174,6 +2414,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core6.fixpipe0",
+            "core6.fixpipe1"
+          ]
+        }
       },
       "id": "core6.aic.L0C"
     },
@@ -2526,6 +2776,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core7.fixpipe0",
+            "core7.fixpipe1"
+          ]
+        }
+      },
       "id": "core7.aic.L0C"
     },
     {
@@ -2876,6 +3136,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core8.fixpipe0",
+            "core8.fixpipe1"
+          ]
+        }
       },
       "id": "core8.aic.L0C"
     },
@@ -3228,6 +3498,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core9.fixpipe0",
+            "core9.fixpipe1"
+          ]
+        }
+      },
       "id": "core9.aic.L0C"
     },
     {
@@ -3578,6 +3858,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core10.fixpipe0",
+            "core10.fixpipe1"
+          ]
+        }
       },
       "id": "core10.aic.L0C"
     },
@@ -3930,6 +4220,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core11.fixpipe0",
+            "core11.fixpipe1"
+          ]
+        }
+      },
       "id": "core11.aic.L0C"
     },
     {
@@ -4280,6 +4580,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core12.fixpipe0",
+            "core12.fixpipe1"
+          ]
+        }
       },
       "id": "core12.aic.L0C"
     },
@@ -4632,6 +4942,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core13.fixpipe0",
+            "core13.fixpipe1"
+          ]
+        }
+      },
       "id": "core13.aic.L0C"
     },
     {
@@ -4982,6 +5302,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core14.fixpipe0",
+            "core14.fixpipe1"
+          ]
+        }
       },
       "id": "core14.aic.L0C"
     },
@@ -5334,6 +5664,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core15.fixpipe0",
+            "core15.fixpipe1"
+          ]
+        }
+      },
       "id": "core15.aic.L0C"
     },
     {
@@ -5684,6 +6024,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core16.fixpipe0",
+            "core16.fixpipe1"
+          ]
+        }
       },
       "id": "core16.aic.L0C"
     },
@@ -6036,6 +6386,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core17.fixpipe0",
+            "core17.fixpipe1"
+          ]
+        }
+      },
       "id": "core17.aic.L0C"
     },
     {
@@ -6386,6 +6746,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core18.fixpipe0",
+            "core18.fixpipe1"
+          ]
+        }
       },
       "id": "core18.aic.L0C"
     },
@@ -6738,6 +7108,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core19.fixpipe0",
+            "core19.fixpipe1"
+          ]
+        }
+      },
       "id": "core19.aic.L0C"
     },
     {
@@ -7088,6 +7468,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core20.fixpipe0",
+            "core20.fixpipe1"
+          ]
+        }
       },
       "id": "core20.aic.L0C"
     },
@@ -7440,6 +7830,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core21.fixpipe0",
+            "core21.fixpipe1"
+          ]
+        }
+      },
       "id": "core21.aic.L0C"
     },
     {
@@ -7790,6 +8190,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core22.fixpipe0",
+            "core22.fixpipe1"
+          ]
+        }
       },
       "id": "core22.aic.L0C"
     },
@@ -8142,6 +8552,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core23.fixpipe0",
+            "core23.fixpipe1"
+          ]
+        }
+      },
       "id": "core23.aic.L0C"
     },
     {
@@ -8492,6 +8912,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core24.fixpipe0",
+            "core24.fixpipe1"
+          ]
+        }
       },
       "id": "core24.aic.L0C"
     },
@@ -8844,6 +9274,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core25.fixpipe0",
+            "core25.fixpipe1"
+          ]
+        }
+      },
       "id": "core25.aic.L0C"
     },
     {
@@ -9194,6 +9634,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core26.fixpipe0",
+            "core26.fixpipe1"
+          ]
+        }
       },
       "id": "core26.aic.L0C"
     },
@@ -9546,6 +9996,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core27.fixpipe0",
+            "core27.fixpipe1"
+          ]
+        }
+      },
       "id": "core27.aic.L0C"
     },
     {
@@ -9896,6 +10356,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core28.fixpipe0",
+            "core28.fixpipe1"
+          ]
+        }
       },
       "id": "core28.aic.L0C"
     },
@@ -10248,6 +10718,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core29.fixpipe0",
+            "core29.fixpipe1"
+          ]
+        }
+      },
       "id": "core29.aic.L0C"
     },
     {
@@ -10599,6 +11079,16 @@
         "shared": true,
         "total": 7783458363883.8545
       },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core30.fixpipe0",
+            "core30.fixpipe1"
+          ]
+        }
+      },
       "id": "core30.aic.L0C"
     },
     {
@@ -10949,6 +11439,16 @@
         "write": 7783458363883.8545,
         "shared": true,
         "total": 7783458363883.8545
+      },
+      "ports": {
+        "fixpipe": {
+          "bandwidth": 209638503702.3752,
+          "policy": "per_request",
+          "links": [
+            "core31.fixpipe0",
+            "core31.fixpipe1"
+          ]
+        }
       },
       "id": "core31.aic.L0C"
     },
@@ -14424,792 +14924,6 @@
       "core31.aiv1.UB:data"
     ]
   },
-  "shared_bandwidth": [
-    {
-      "id": "core0.fixpipe_shared",
-      "links": [
-        "core0.fixpipe0",
-        "core0.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core1.fixpipe_shared",
-      "links": [
-        "core1.fixpipe0",
-        "core1.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core2.fixpipe_shared",
-      "links": [
-        "core2.fixpipe0",
-        "core2.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core3.fixpipe_shared",
-      "links": [
-        "core3.fixpipe0",
-        "core3.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core4.fixpipe_shared",
-      "links": [
-        "core4.fixpipe0",
-        "core4.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core5.fixpipe_shared",
-      "links": [
-        "core5.fixpipe0",
-        "core5.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core6.fixpipe_shared",
-      "links": [
-        "core6.fixpipe0",
-        "core6.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core7.fixpipe_shared",
-      "links": [
-        "core7.fixpipe0",
-        "core7.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core8.fixpipe_shared",
-      "links": [
-        "core8.fixpipe0",
-        "core8.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core9.fixpipe_shared",
-      "links": [
-        "core9.fixpipe0",
-        "core9.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core10.fixpipe_shared",
-      "links": [
-        "core10.fixpipe0",
-        "core10.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core11.fixpipe_shared",
-      "links": [
-        "core11.fixpipe0",
-        "core11.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core12.fixpipe_shared",
-      "links": [
-        "core12.fixpipe0",
-        "core12.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core13.fixpipe_shared",
-      "links": [
-        "core13.fixpipe0",
-        "core13.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core14.fixpipe_shared",
-      "links": [
-        "core14.fixpipe0",
-        "core14.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core15.fixpipe_shared",
-      "links": [
-        "core15.fixpipe0",
-        "core15.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core16.fixpipe_shared",
-      "links": [
-        "core16.fixpipe0",
-        "core16.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core17.fixpipe_shared",
-      "links": [
-        "core17.fixpipe0",
-        "core17.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core18.fixpipe_shared",
-      "links": [
-        "core18.fixpipe0",
-        "core18.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core19.fixpipe_shared",
-      "links": [
-        "core19.fixpipe0",
-        "core19.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core20.fixpipe_shared",
-      "links": [
-        "core20.fixpipe0",
-        "core20.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core21.fixpipe_shared",
-      "links": [
-        "core21.fixpipe0",
-        "core21.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core22.fixpipe_shared",
-      "links": [
-        "core22.fixpipe0",
-        "core22.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core23.fixpipe_shared",
-      "links": [
-        "core23.fixpipe0",
-        "core23.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core24.fixpipe_shared",
-      "links": [
-        "core24.fixpipe0",
-        "core24.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core25.fixpipe_shared",
-      "links": [
-        "core25.fixpipe0",
-        "core25.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core26.fixpipe_shared",
-      "links": [
-        "core26.fixpipe0",
-        "core26.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core27.fixpipe_shared",
-      "links": [
-        "core27.fixpipe0",
-        "core27.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core28.fixpipe_shared",
-      "links": [
-        "core28.fixpipe0",
-        "core28.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core29.fixpipe_shared",
-      "links": [
-        "core29.fixpipe0",
-        "core29.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core30.fixpipe_shared",
-      "links": [
-        "core30.fixpipe0",
-        "core30.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "core31.fixpipe_shared",
-      "links": [
-        "core31.fixpipe0",
-        "core31.fixpipe1"
-      ],
-      "bandwidth": {
-        "read": 209638503702.3752,
-        "write": 209638503702.3752,
-        "shared": true,
-        "total": 209638503702.3752
-      }
-    },
-    {
-      "id": "pool_L2_to_L1",
-      "links": [
-        "L2_to_L1_core0_aic",
-        "L2_to_L1_core1_aic",
-        "L2_to_L1_core2_aic",
-        "L2_to_L1_core3_aic",
-        "L2_to_L1_core4_aic",
-        "L2_to_L1_core5_aic",
-        "L2_to_L1_core6_aic",
-        "L2_to_L1_core7_aic",
-        "L2_to_L1_core8_aic",
-        "L2_to_L1_core9_aic",
-        "L2_to_L1_core10_aic",
-        "L2_to_L1_core11_aic",
-        "L2_to_L1_core12_aic",
-        "L2_to_L1_core13_aic",
-        "L2_to_L1_core14_aic",
-        "L2_to_L1_core15_aic",
-        "L2_to_L1_core16_aic",
-        "L2_to_L1_core17_aic",
-        "L2_to_L1_core18_aic",
-        "L2_to_L1_core19_aic",
-        "L2_to_L1_core20_aic",
-        "L2_to_L1_core21_aic",
-        "L2_to_L1_core22_aic",
-        "L2_to_L1_core23_aic",
-        "L2_to_L1_core24_aic",
-        "L2_to_L1_core25_aic",
-        "L2_to_L1_core26_aic",
-        "L2_to_L1_core27_aic",
-        "L2_to_L1_core28_aic",
-        "L2_to_L1_core29_aic",
-        "L2_to_L1_core30_aic",
-        "L2_to_L1_core31_aic"
-      ],
-      "bandwidth": {
-        "read": 5265572686658.207,
-        "write": 5265572686658.207,
-        "shared": true,
-        "total": 5265572686658.207
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "L2_to_L1_core0_aic": "core0.aic",
-          "L2_to_L1_core1_aic": "core1.aic",
-          "L2_to_L1_core2_aic": "core2.aic",
-          "L2_to_L1_core3_aic": "core3.aic",
-          "L2_to_L1_core4_aic": "core4.aic",
-          "L2_to_L1_core5_aic": "core5.aic",
-          "L2_to_L1_core6_aic": "core6.aic",
-          "L2_to_L1_core7_aic": "core7.aic",
-          "L2_to_L1_core8_aic": "core8.aic",
-          "L2_to_L1_core9_aic": "core9.aic",
-          "L2_to_L1_core10_aic": "core10.aic",
-          "L2_to_L1_core11_aic": "core11.aic",
-          "L2_to_L1_core12_aic": "core12.aic",
-          "L2_to_L1_core13_aic": "core13.aic",
-          "L2_to_L1_core14_aic": "core14.aic",
-          "L2_to_L1_core15_aic": "core15.aic",
-          "L2_to_L1_core16_aic": "core16.aic",
-          "L2_to_L1_core17_aic": "core17.aic",
-          "L2_to_L1_core18_aic": "core18.aic",
-          "L2_to_L1_core19_aic": "core19.aic",
-          "L2_to_L1_core20_aic": "core20.aic",
-          "L2_to_L1_core21_aic": "core21.aic",
-          "L2_to_L1_core22_aic": "core22.aic",
-          "L2_to_L1_core23_aic": "core23.aic",
-          "L2_to_L1_core24_aic": "core24.aic",
-          "L2_to_L1_core25_aic": "core25.aic",
-          "L2_to_L1_core26_aic": "core26.aic",
-          "L2_to_L1_core27_aic": "core27.aic",
-          "L2_to_L1_core28_aic": "core28.aic",
-          "L2_to_L1_core29_aic": "core29.aic",
-          "L2_to_L1_core30_aic": "core30.aic",
-          "L2_to_L1_core31_aic": "core31.aic"
-        }
-      }
-    },
-    {
-      "id": "pool_L2_to_UB",
-      "links": [
-        "L2_to_UB_core0_aiv0",
-        "L2_to_UB_core0_aiv1",
-        "L2_to_UB_core1_aiv0",
-        "L2_to_UB_core1_aiv1",
-        "L2_to_UB_core2_aiv0",
-        "L2_to_UB_core2_aiv1",
-        "L2_to_UB_core3_aiv0",
-        "L2_to_UB_core3_aiv1",
-        "L2_to_UB_core4_aiv0",
-        "L2_to_UB_core4_aiv1",
-        "L2_to_UB_core5_aiv0",
-        "L2_to_UB_core5_aiv1",
-        "L2_to_UB_core6_aiv0",
-        "L2_to_UB_core6_aiv1",
-        "L2_to_UB_core7_aiv0",
-        "L2_to_UB_core7_aiv1",
-        "L2_to_UB_core8_aiv0",
-        "L2_to_UB_core8_aiv1",
-        "L2_to_UB_core9_aiv0",
-        "L2_to_UB_core9_aiv1",
-        "L2_to_UB_core10_aiv0",
-        "L2_to_UB_core10_aiv1",
-        "L2_to_UB_core11_aiv0",
-        "L2_to_UB_core11_aiv1",
-        "L2_to_UB_core12_aiv0",
-        "L2_to_UB_core12_aiv1",
-        "L2_to_UB_core13_aiv0",
-        "L2_to_UB_core13_aiv1",
-        "L2_to_UB_core14_aiv0",
-        "L2_to_UB_core14_aiv1",
-        "L2_to_UB_core15_aiv0",
-        "L2_to_UB_core15_aiv1",
-        "L2_to_UB_core16_aiv0",
-        "L2_to_UB_core16_aiv1",
-        "L2_to_UB_core17_aiv0",
-        "L2_to_UB_core17_aiv1",
-        "L2_to_UB_core18_aiv0",
-        "L2_to_UB_core18_aiv1",
-        "L2_to_UB_core19_aiv0",
-        "L2_to_UB_core19_aiv1",
-        "L2_to_UB_core20_aiv0",
-        "L2_to_UB_core20_aiv1",
-        "L2_to_UB_core21_aiv0",
-        "L2_to_UB_core21_aiv1",
-        "L2_to_UB_core22_aiv0",
-        "L2_to_UB_core22_aiv1",
-        "L2_to_UB_core23_aiv0",
-        "L2_to_UB_core23_aiv1",
-        "L2_to_UB_core24_aiv0",
-        "L2_to_UB_core24_aiv1",
-        "L2_to_UB_core25_aiv0",
-        "L2_to_UB_core25_aiv1",
-        "L2_to_UB_core26_aiv0",
-        "L2_to_UB_core26_aiv1",
-        "L2_to_UB_core27_aiv0",
-        "L2_to_UB_core27_aiv1",
-        "L2_to_UB_core28_aiv0",
-        "L2_to_UB_core28_aiv1",
-        "L2_to_UB_core29_aiv0",
-        "L2_to_UB_core29_aiv1",
-        "L2_to_UB_core30_aiv0",
-        "L2_to_UB_core30_aiv1",
-        "L2_to_UB_core31_aiv0",
-        "L2_to_UB_core31_aiv1"
-      ],
-      "bandwidth": {
-        "read": 5263261294792.234,
-        "write": 5263261294792.234,
-        "shared": true,
-        "total": 5263261294792.234
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "L2_to_UB_core0_aiv0": "core0.aiv0",
-          "L2_to_UB_core0_aiv1": "core0.aiv1",
-          "L2_to_UB_core1_aiv0": "core1.aiv0",
-          "L2_to_UB_core1_aiv1": "core1.aiv1",
-          "L2_to_UB_core2_aiv0": "core2.aiv0",
-          "L2_to_UB_core2_aiv1": "core2.aiv1",
-          "L2_to_UB_core3_aiv0": "core3.aiv0",
-          "L2_to_UB_core3_aiv1": "core3.aiv1",
-          "L2_to_UB_core4_aiv0": "core4.aiv0",
-          "L2_to_UB_core4_aiv1": "core4.aiv1",
-          "L2_to_UB_core5_aiv0": "core5.aiv0",
-          "L2_to_UB_core5_aiv1": "core5.aiv1",
-          "L2_to_UB_core6_aiv0": "core6.aiv0",
-          "L2_to_UB_core6_aiv1": "core6.aiv1",
-          "L2_to_UB_core7_aiv0": "core7.aiv0",
-          "L2_to_UB_core7_aiv1": "core7.aiv1",
-          "L2_to_UB_core8_aiv0": "core8.aiv0",
-          "L2_to_UB_core8_aiv1": "core8.aiv1",
-          "L2_to_UB_core9_aiv0": "core9.aiv0",
-          "L2_to_UB_core9_aiv1": "core9.aiv1",
-          "L2_to_UB_core10_aiv0": "core10.aiv0",
-          "L2_to_UB_core10_aiv1": "core10.aiv1",
-          "L2_to_UB_core11_aiv0": "core11.aiv0",
-          "L2_to_UB_core11_aiv1": "core11.aiv1",
-          "L2_to_UB_core12_aiv0": "core12.aiv0",
-          "L2_to_UB_core12_aiv1": "core12.aiv1",
-          "L2_to_UB_core13_aiv0": "core13.aiv0",
-          "L2_to_UB_core13_aiv1": "core13.aiv1",
-          "L2_to_UB_core14_aiv0": "core14.aiv0",
-          "L2_to_UB_core14_aiv1": "core14.aiv1",
-          "L2_to_UB_core15_aiv0": "core15.aiv0",
-          "L2_to_UB_core15_aiv1": "core15.aiv1",
-          "L2_to_UB_core16_aiv0": "core16.aiv0",
-          "L2_to_UB_core16_aiv1": "core16.aiv1",
-          "L2_to_UB_core17_aiv0": "core17.aiv0",
-          "L2_to_UB_core17_aiv1": "core17.aiv1",
-          "L2_to_UB_core18_aiv0": "core18.aiv0",
-          "L2_to_UB_core18_aiv1": "core18.aiv1",
-          "L2_to_UB_core19_aiv0": "core19.aiv0",
-          "L2_to_UB_core19_aiv1": "core19.aiv1",
-          "L2_to_UB_core20_aiv0": "core20.aiv0",
-          "L2_to_UB_core20_aiv1": "core20.aiv1",
-          "L2_to_UB_core21_aiv0": "core21.aiv0",
-          "L2_to_UB_core21_aiv1": "core21.aiv1",
-          "L2_to_UB_core22_aiv0": "core22.aiv0",
-          "L2_to_UB_core22_aiv1": "core22.aiv1",
-          "L2_to_UB_core23_aiv0": "core23.aiv0",
-          "L2_to_UB_core23_aiv1": "core23.aiv1",
-          "L2_to_UB_core24_aiv0": "core24.aiv0",
-          "L2_to_UB_core24_aiv1": "core24.aiv1",
-          "L2_to_UB_core25_aiv0": "core25.aiv0",
-          "L2_to_UB_core25_aiv1": "core25.aiv1",
-          "L2_to_UB_core26_aiv0": "core26.aiv0",
-          "L2_to_UB_core26_aiv1": "core26.aiv1",
-          "L2_to_UB_core27_aiv0": "core27.aiv0",
-          "L2_to_UB_core27_aiv1": "core27.aiv1",
-          "L2_to_UB_core28_aiv0": "core28.aiv0",
-          "L2_to_UB_core28_aiv1": "core28.aiv1",
-          "L2_to_UB_core29_aiv0": "core29.aiv0",
-          "L2_to_UB_core29_aiv1": "core29.aiv1",
-          "L2_to_UB_core30_aiv0": "core30.aiv0",
-          "L2_to_UB_core30_aiv1": "core30.aiv1",
-          "L2_to_UB_core31_aiv0": "core31.aiv0",
-          "L2_to_UB_core31_aiv1": "core31.aiv1"
-        }
-      }
-    },
-    {
-      "id": "pool_UB_to_L2",
-      "links": [
-        "UB_to_L2_core0_aiv0",
-        "UB_to_L2_core0_aiv1",
-        "UB_to_L2_core1_aiv0",
-        "UB_to_L2_core1_aiv1",
-        "UB_to_L2_core2_aiv0",
-        "UB_to_L2_core2_aiv1",
-        "UB_to_L2_core3_aiv0",
-        "UB_to_L2_core3_aiv1",
-        "UB_to_L2_core4_aiv0",
-        "UB_to_L2_core4_aiv1",
-        "UB_to_L2_core5_aiv0",
-        "UB_to_L2_core5_aiv1",
-        "UB_to_L2_core6_aiv0",
-        "UB_to_L2_core6_aiv1",
-        "UB_to_L2_core7_aiv0",
-        "UB_to_L2_core7_aiv1",
-        "UB_to_L2_core8_aiv0",
-        "UB_to_L2_core8_aiv1",
-        "UB_to_L2_core9_aiv0",
-        "UB_to_L2_core9_aiv1",
-        "UB_to_L2_core10_aiv0",
-        "UB_to_L2_core10_aiv1",
-        "UB_to_L2_core11_aiv0",
-        "UB_to_L2_core11_aiv1",
-        "UB_to_L2_core12_aiv0",
-        "UB_to_L2_core12_aiv1",
-        "UB_to_L2_core13_aiv0",
-        "UB_to_L2_core13_aiv1",
-        "UB_to_L2_core14_aiv0",
-        "UB_to_L2_core14_aiv1",
-        "UB_to_L2_core15_aiv0",
-        "UB_to_L2_core15_aiv1",
-        "UB_to_L2_core16_aiv0",
-        "UB_to_L2_core16_aiv1",
-        "UB_to_L2_core17_aiv0",
-        "UB_to_L2_core17_aiv1",
-        "UB_to_L2_core18_aiv0",
-        "UB_to_L2_core18_aiv1",
-        "UB_to_L2_core19_aiv0",
-        "UB_to_L2_core19_aiv1",
-        "UB_to_L2_core20_aiv0",
-        "UB_to_L2_core20_aiv1",
-        "UB_to_L2_core21_aiv0",
-        "UB_to_L2_core21_aiv1",
-        "UB_to_L2_core22_aiv0",
-        "UB_to_L2_core22_aiv1",
-        "UB_to_L2_core23_aiv0",
-        "UB_to_L2_core23_aiv1",
-        "UB_to_L2_core24_aiv0",
-        "UB_to_L2_core24_aiv1",
-        "UB_to_L2_core25_aiv0",
-        "UB_to_L2_core25_aiv1",
-        "UB_to_L2_core26_aiv0",
-        "UB_to_L2_core26_aiv1",
-        "UB_to_L2_core27_aiv0",
-        "UB_to_L2_core27_aiv1",
-        "UB_to_L2_core28_aiv0",
-        "UB_to_L2_core28_aiv1",
-        "UB_to_L2_core29_aiv0",
-        "UB_to_L2_core29_aiv1",
-        "UB_to_L2_core30_aiv0",
-        "UB_to_L2_core30_aiv1",
-        "UB_to_L2_core31_aiv0",
-        "UB_to_L2_core31_aiv1"
-      ],
-      "bandwidth": {
-        "read": 5309266785106.315,
-        "write": 5309266785106.315,
-        "shared": true,
-        "total": 5309266785106.315
-      },
-      "model": {
-        "kind": "dynamic",
-        "units": {
-          "UB_to_L2_core0_aiv0": "core0.aiv0",
-          "UB_to_L2_core0_aiv1": "core0.aiv1",
-          "UB_to_L2_core1_aiv0": "core1.aiv0",
-          "UB_to_L2_core1_aiv1": "core1.aiv1",
-          "UB_to_L2_core2_aiv0": "core2.aiv0",
-          "UB_to_L2_core2_aiv1": "core2.aiv1",
-          "UB_to_L2_core3_aiv0": "core3.aiv0",
-          "UB_to_L2_core3_aiv1": "core3.aiv1",
-          "UB_to_L2_core4_aiv0": "core4.aiv0",
-          "UB_to_L2_core4_aiv1": "core4.aiv1",
-          "UB_to_L2_core5_aiv0": "core5.aiv0",
-          "UB_to_L2_core5_aiv1": "core5.aiv1",
-          "UB_to_L2_core6_aiv0": "core6.aiv0",
-          "UB_to_L2_core6_aiv1": "core6.aiv1",
-          "UB_to_L2_core7_aiv0": "core7.aiv0",
-          "UB_to_L2_core7_aiv1": "core7.aiv1",
-          "UB_to_L2_core8_aiv0": "core8.aiv0",
-          "UB_to_L2_core8_aiv1": "core8.aiv1",
-          "UB_to_L2_core9_aiv0": "core9.aiv0",
-          "UB_to_L2_core9_aiv1": "core9.aiv1",
-          "UB_to_L2_core10_aiv0": "core10.aiv0",
-          "UB_to_L2_core10_aiv1": "core10.aiv1",
-          "UB_to_L2_core11_aiv0": "core11.aiv0",
-          "UB_to_L2_core11_aiv1": "core11.aiv1",
-          "UB_to_L2_core12_aiv0": "core12.aiv0",
-          "UB_to_L2_core12_aiv1": "core12.aiv1",
-          "UB_to_L2_core13_aiv0": "core13.aiv0",
-          "UB_to_L2_core13_aiv1": "core13.aiv1",
-          "UB_to_L2_core14_aiv0": "core14.aiv0",
-          "UB_to_L2_core14_aiv1": "core14.aiv1",
-          "UB_to_L2_core15_aiv0": "core15.aiv0",
-          "UB_to_L2_core15_aiv1": "core15.aiv1",
-          "UB_to_L2_core16_aiv0": "core16.aiv0",
-          "UB_to_L2_core16_aiv1": "core16.aiv1",
-          "UB_to_L2_core17_aiv0": "core17.aiv0",
-          "UB_to_L2_core17_aiv1": "core17.aiv1",
-          "UB_to_L2_core18_aiv0": "core18.aiv0",
-          "UB_to_L2_core18_aiv1": "core18.aiv1",
-          "UB_to_L2_core19_aiv0": "core19.aiv0",
-          "UB_to_L2_core19_aiv1": "core19.aiv1",
-          "UB_to_L2_core20_aiv0": "core20.aiv0",
-          "UB_to_L2_core20_aiv1": "core20.aiv1",
-          "UB_to_L2_core21_aiv0": "core21.aiv0",
-          "UB_to_L2_core21_aiv1": "core21.aiv1",
-          "UB_to_L2_core22_aiv0": "core22.aiv0",
-          "UB_to_L2_core22_aiv1": "core22.aiv1",
-          "UB_to_L2_core23_aiv0": "core23.aiv0",
-          "UB_to_L2_core23_aiv1": "core23.aiv1",
-          "UB_to_L2_core24_aiv0": "core24.aiv0",
-          "UB_to_L2_core24_aiv1": "core24.aiv1",
-          "UB_to_L2_core25_aiv0": "core25.aiv0",
-          "UB_to_L2_core25_aiv1": "core25.aiv1",
-          "UB_to_L2_core26_aiv0": "core26.aiv0",
-          "UB_to_L2_core26_aiv1": "core26.aiv1",
-          "UB_to_L2_core27_aiv0": "core27.aiv0",
-          "UB_to_L2_core27_aiv1": "core27.aiv1",
-          "UB_to_L2_core28_aiv0": "core28.aiv0",
-          "UB_to_L2_core28_aiv1": "core28.aiv1",
-          "UB_to_L2_core29_aiv0": "core29.aiv0",
-          "UB_to_L2_core29_aiv1": "core29.aiv1",
-          "UB_to_L2_core30_aiv0": "core30.aiv0",
-          "UB_to_L2_core30_aiv1": "core30.aiv1",
-          "UB_to_L2_core31_aiv0": "core31.aiv0",
-          "UB_to_L2_core31_aiv1": "core31.aiv1"
-        }
-      }
-    }
-  ],
   "description": "NPU950DT_9582: GM <-> L2 <-> core0..31 (1 AIC + 2 AIV/core). GM-L2 and L0C-L2 bandwidth/latency are uncalibrated placeholders; topology exploration only. See docs/npu950dt-9582.md.",
   "groups": {
     "core0": {

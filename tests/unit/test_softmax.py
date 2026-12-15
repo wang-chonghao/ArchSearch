@@ -33,10 +33,10 @@ class ComputeExclusivityTests(unittest.TestCase):
                         for op in ("matmul.fp16", "matmul.fp32")}) for name in ("cube0", "cube1")]
                     components += [dict(id=name, type="buffer", capacity_bytes=1024, bandwidth=bw) for name in ("a", "b")]
                     components.append(dict(id="link", type="interconnect", src="a", dst="b", bandwidth=bw, latency_seconds=0))
-                    pools = [dict(id="bus", links=["link"], bandwidth=bw,
-                                  model=dict(kind="dynamic", units={"link": "u"}))] if fluid else []
+                    if fluid:
+                        components[2]["ports"] = {"bus": dict(links=["link"], policy="dynamic", bandwidth=bw["total"])}
                     arch = Architecture.from_dict(dict(schema="archsearch.architecture.v1", id="exclusive",
-                        components=components, compute_access={"cube0": [], "cube1": []}, shared_bandwidth=pools))
+                        components=components, compute_access={"cube0": [], "cube1": []}))
                     p = Program("independent")
                     first, second = p.role("first", Compute), p.role("second", Compute)
                     p.compute(first, "matmul.fp16", work=100, work_unit="FLOP", stream="one")
@@ -53,7 +53,7 @@ class ComputeExclusivityTests(unittest.TestCase):
                 # Each wave: count us load + five 1 us compute stages + count us store.
                 self.assertAlmostEqual(result["seconds"], (4/count)*(5+2*count)*1e-6, delta=1e-15)
                 self.assertEqual(result["work"]["element_op"], 4*(2*255+3*256))
-                self.assertEqual(result["resources"]["shared_link:bus:shared"]["bytes"], 8192)
+                self.assertEqual(result["resources"]["shared_link:dram:bus:shared"]["bytes"], 8192)
                 assert_exclusive(self, result)
 
     def test_softmax_independent_rate_sensitivity(self):

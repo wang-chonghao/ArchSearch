@@ -87,4 +87,29 @@ class BandwidthPortTests(unittest.TestCase):
         templates['group']=dict(type='group',instances=[dict(id=c['id'],template=c['id']) for c in raw['components']],ports={},compute_access={})
         d=dict(schema='archsearch.archdsl.v1',id='nested',templates=templates,instances=[dict(id='ce',template='group')],compute_access={})
         expanded,a=compile_architecture(d)
-        self.assertEqual(a.shared_bandwidth[0].links,('ce.to_core0','ce.to_core1'))
+        self.assertEqual(a.bandwidth_ports['ce.llc:cores'].links,('ce.to_core0','ce.to_core1'))
+
+        for scope in (d, templates['group']):
+            scope['shared_bandwidth'] = []
+            with self.assertRaisesRegex(ValueError, 'shared_bandwidth'):
+                compile_architecture(d)
+            del scope['shared_bandwidth']
+        with self.assertRaisesRegex(ValueError, 'shared_bandwidth'):
+            Architecture.from_dict(dict(expanded, shared_bandwidth=[]))
+
+    def test_per_request_rejects_parameters(self):
+        raw = config()
+        port = raw['components'][0]['ports']['cores']
+        port['policy'] = 'per_request'
+        port['parameters'] = {'units': {'to_core0': 'a', 'to_core1': 'b'}}
+        with self.assertRaisesRegex(ValueError, 'per_request'):
+            Architecture.from_dict(raw)
+
+    def test_parent_port_reference_cannot_escape_root(self):
+        from archsearch.archdsl import compile_architecture
+        doc = dict(schema='archsearch.archdsl.v1', id='invalid', compute_access={},
+                   templates={'store': dict(type='buffer', ports={'x': dict(
+                       policy='per_request', bandwidth=1, links=['../other'])})},
+                   instances=[dict(id='s', template='store')])
+        with self.assertRaisesRegex(ValueError, 'escapes root'):
+            compile_architecture(doc)

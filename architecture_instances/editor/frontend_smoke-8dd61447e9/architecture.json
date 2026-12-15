@@ -26,7 +26,35 @@
       "latency_seconds": 7.692307692307692e-08,
       "hit_policy": "writeback_hit",
       "miss_policy": "allocate_miss",
-      "id": "llc"
+      "id": "llc",
+      "ports": {
+        "fabric": {
+          "policy": "per_request",
+          "bandwidth": 2662400000000.0,
+          "links": [
+            "to_ce0",
+            "from_ce0",
+            "to_ce1",
+            "from_ce1",
+            "to_ce2",
+            "from_ce2",
+            "to_ce3",
+            "from_ce3",
+            "to_ce4",
+            "from_ce4",
+            "to_ce5",
+            "from_ce5",
+            "to_ce6",
+            "from_ce6",
+            "to_ce7",
+            "from_ce7",
+            "to_ce8",
+            "from_ce8",
+            "to_ce9",
+            "from_ce9"
+          ]
+        }
+      }
     },
     {
       "type": "interconnect",
@@ -10792,39 +10820,6 @@
       "ce9.cu2.register:data"
     ]
   },
-  "shared_bandwidth": [
-    {
-      "id": "llc_fabric",
-      "links": [
-        "to_ce0",
-        "from_ce0",
-        "to_ce1",
-        "from_ce1",
-        "to_ce2",
-        "from_ce2",
-        "to_ce3",
-        "from_ce3",
-        "to_ce4",
-        "from_ce4",
-        "to_ce5",
-        "from_ce5",
-        "to_ce6",
-        "from_ce6",
-        "to_ce7",
-        "from_ce7",
-        "to_ce8",
-        "from_ce8",
-        "to_ce9",
-        "from_ce9"
-      ],
-      "bandwidth": {
-        "read": 2662400000000.0,
-        "write": 2662400000000.0,
-        "shared": true,
-        "total": 2662400000000.0
-      }
-    }
-  ],
   "description": "GTSim basic profile architecture trial; source device.cfg SHA256 83caa0beaf5d0f5e3435e3d9e7b55d017cfd5f29a330749703543d1f0d6bbfa8. See architectures/ppu15/provenance.json for assumptions and unported behavior.",
   "groups": {
     "ce0": {

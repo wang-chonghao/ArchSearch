@@ -73,8 +73,8 @@ class TransferModelTests(unittest.TestCase):
 
     def test_architecture_and_mapping(self):
         a, w, m = example()
-        pool = a["shared_bandwidth"][0]
-        pool["model"] = {"kind": "dynamic", "units": {link: "cu0" for link in pool["links"]}}
+        pool = a["components"][2]["ports"]["memory_bus"]
+        pool.update(policy="dynamic", parameters=dict(units={link: "cu0" for link in pool["links"]}))
         result = simulate(plan(a, w, m))
         self.assertEqual(result["status"], "simulated")
 

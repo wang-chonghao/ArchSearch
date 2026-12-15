@@ -22,3 +22,10 @@
 .edge.highlight{stroke:#1677c8!important;stroke-width:3.5}.node.dimmed{opacity:.28}
 
 #canvas[aria-busy="true"]{pointer-events:none;opacity:.65}
+
+.port-links{max-height:240px;overflow:auto;border:1px solid #dbe3ed;border-radius:6px;margin:8px 0}
+#inspector .port-links label{display:flex;align-items:center;gap:7px;margin:0;padding:6px;overflow-wrap:anywhere;cursor:pointer}
+#inspector .port-links input{width:15px;height:15px;flex:none;margin:0}
+.port-links label:hover{background:#eef5fc}
+.port-links label:has(input:disabled){opacity:.55}
+#bandwidthPorts .tree-item{white-space:normal;overflow-wrap:anywhere}

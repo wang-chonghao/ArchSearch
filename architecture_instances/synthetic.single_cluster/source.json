@@ -41,6 +41,16 @@
         "write": 8000000000.0,
         "shared": true,
         "total": 16000000000.0
+      },
+      "ports": {
+        "memory_bus": {
+          "policy": "per_request",
+          "bandwidth": 16000000000.0,
+          "links": [
+            "link.memory_llc",
+            "link.store"
+          ]
+        }
       }
     },
     "cache_llc": {
@@ -202,20 +212,5 @@
       "storage.local.buffer",
       "buffer.scratch"
     ]
-  },
-  "shared_bandwidth": [
-    {
-      "id": "memory_bus",
-      "links": [
-        "link.memory_llc",
-        "link.store"
-      ],
-      "bandwidth": {
-        "read": 16000000000.0,
-        "write": 16000000000.0,
-        "shared": true,
-        "total": 16000000000.0
-      }
-    }
-  ]
+  }
 }

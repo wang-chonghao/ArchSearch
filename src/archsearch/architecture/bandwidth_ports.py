@@ -1,16 +1,31 @@
 """Resolve lightweight storage bandwidth ports once, at architecture loading."""
 from copy import deepcopy
-from archsearch.validation import fields, name, names, number, require
+from dataclasses import dataclass
+
+from archsearch.components.bandwidth import Bandwidth
+from archsearch.models.transfer.bandwidth import validate_model
+from archsearch.validation import fields, name, names, number, require, sequence
+from archsearch.components.models import BufferCache, Interconnect
+
+
+@dataclass(frozen=True)
+class BandwidthPort:
+    id: str
+    links: tuple[str, ...]
+    bandwidth: Bandwidth
+    model: dict | None
 
 
 def extract_ports(raw):
     document = deepcopy(raw)
     configs = {}
-    for component in document["components"]:
+    for component in sequence(document["components"], "components"):
+        require(isinstance(component, dict), "component must be an object")
         if "ports" not in component:
             continue
-        require(component["type"] in ("memory", "cache", "buffer", "buffer_cache", "register"),
+        require(component.get("type") in ("memory", "cache", "buffer", "buffer_cache", "register"),
                 "bandwidth ports require a storage component")
+        name(component.get("id"))
         ports = component.pop("ports")
         require(isinstance(ports, dict), "storage ports must be an object")
         for key, port in ports.items():
@@ -24,16 +39,17 @@ def extract_ports(raw):
     return document, configs
 
 
-def port_pools(configs, components, owners):
-    pools, claimed = [], set()
+def compile_ports(configs, components, owners):
+    ports, claimed = {}, set()
     for identifier, (owner, port) in configs.items():
         units = {}
         for ref in port["links"]:
             link = components.get(ref)
-            require(link is not None and getattr(link, "src", None) is not None, "unknown port link: " + ref)
+            require(isinstance(link, Interconnect), "unknown port link: " + ref)
             endpoints = [link.src, link.dst]
             def belongs(endpoint):
-                return endpoint == owner or endpoint in (owner + ".buffer", owner + ".cache")
+                return endpoint == owner or (isinstance(components[owner], BufferCache)
+                                             and endpoint in (owner + ".buffer", owner + ".cache"))
             require(any(map(belongs, endpoints)), f"{identifier}: link {ref} does not touch storage")
             require((owner, ref) not in claimed, f"{owner}: link belongs to multiple bandwidth ports: {ref}")
             claimed.add((owner, ref))
@@ -44,9 +60,15 @@ def port_pools(configs, components, owners):
         parameters = deepcopy(port.get("parameters", {}))
         require(isinstance(parameters, dict), "port parameters must be an object")
         require("kind" not in parameters, "port policy cannot be overridden")
-        parameters.setdefault("units", units)
-        parameters["kind"] = port["policy"]
+        if port["policy"] == "per_request":
+            require(not parameters, "per_request does not accept policy parameters")
+            parameters = None
+        else:
+            parameters.setdefault("units", units)
+            parameters["kind"] = port["policy"]
         rate = port["bandwidth"]
-        pools.append(dict(id=identifier, links=list(port["links"]),
-            bandwidth=dict(read=rate, write=rate, shared=True, total=rate), model=parameters))
-    return pools
+        links = tuple(port["links"])
+        ports[identifier] = BandwidthPort(
+            identifier, links, Bandwidth(rate, rate, True, rate), validate_model(parameters, links)
+        )
+    return ports

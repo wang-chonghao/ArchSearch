@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 
 from archsearch.components.bandwidth import Bandwidth
+from archsearch.models.cache.write_policy import DEFAULT_WRITE, DEFAULT_ALLOCATE, write_options
 from archsearch.components.ports import PortDefinition, PortOwner
 from archsearch.validation import fields, name, number, require
 
@@ -58,6 +59,8 @@ class Cache(Storage):
     hit_policy: str
     miss_policy: str
     replacement_policy: str = field(default="always_miss", kw_only=True)
+    write_policy: str = field(default=DEFAULT_WRITE, kw_only=True)
+    write_allocate_policy: str = field(default=DEFAULT_ALLOCATE, kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,8 @@ class BufferCache(PortOwner):
     hit_policy: str
     miss_policy: str
     replacement_policy: str = field(default="always_miss", kw_only=True)
+    write_policy: str = field(default=DEFAULT_WRITE, kw_only=True)
+    write_allocate_policy: str = field(default=DEFAULT_ALLOCATE, kw_only=True)
     shared_bandwidth: Bandwidth | None = None
 
 
@@ -142,12 +147,12 @@ def parse_component(raw, policies):
         )
     if kind in ("buffer", "memory", "cache"):
         required = (*common, "capacity_bytes", "bandwidth")
-        if kind == "cache":
-            required += ("hit_policy", "miss_policy")
+
         fields(
             raw,
             required,
-            ("latency_seconds", "replacement_policy") if kind == "cache" else ("latency_seconds",),
+            ("latency_seconds", "replacement_policy", "hit_policy", "miss_policy",
+             "write_policy", "write_allocate_policy") if kind == "cache" else ("latency_seconds",),
         )
         latency = number(raw.get("latency_seconds", 0), "storage latency", zero=True)
         base = (
@@ -158,9 +163,11 @@ def parse_component(raw, policies):
         )
         if kind != "cache":
             return Storage(*base, latency_seconds=latency)
-        hit, miss = name(raw["hit_policy"]), name(raw["miss_policy"])
+        require(("hit_policy" in raw) == ("miss_policy" in raw), "legacy cache policies must be paired")
+        hit = name(raw.get("hit_policy", "writethrough_hit"))
+        miss = name(raw.get("miss_policy", "writethrough_miss"))
         policies.pair(hit, miss)
-        return Cache(*base, hit, miss, latency_seconds=latency, replacement_policy=replacement(raw))
+        return Cache(*base, hit, miss, latency_seconds=latency, replacement_policy=replacement(raw), **write_options(raw))
     if kind == "buffer_cache":
         fields(
             raw,
@@ -171,10 +178,9 @@ def parse_component(raw, policies):
                 "cache_range",
                 "buffer_bandwidth",
                 "cache_bandwidth",
-                "hit_policy",
-                "miss_policy",
             ),
-            ("shared_bandwidth", "replacement_policy"),
+            ("shared_bandwidth", "replacement_policy", "hit_policy", "miss_policy",
+             "write_policy", "write_allocate_policy"),
         )
         capacity = number(raw["capacity_bytes"], "capacity", integer=True)
         br, cr = (capacity_range(raw[k], k) for k in ("buffer_range", "cache_range"))
@@ -182,7 +188,9 @@ def parse_component(raw, policies):
             br[1] <= capacity and cr[1] <= capacity and br[0] + cr[0] <= capacity,
             "buffer_cache: infeasible capacity ranges",
         )
-        hit, miss = name(raw["hit_policy"]), name(raw["miss_policy"])
+        require(("hit_policy" in raw) == ("miss_policy" in raw), "legacy cache policies must be paired")
+        hit = name(raw.get("hit_policy", "writethrough_hit"))
+        miss = name(raw.get("miss_policy", "writethrough_miss"))
         policies.pair(hit, miss)
         return BufferCache(
             name(raw["id"]),
@@ -194,7 +202,7 @@ def parse_component(raw, policies):
             hit,
             miss,
             Bandwidth.from_dict(raw["shared_bandwidth"]) if "shared_bandwidth" in raw else None,
-            replacement_policy=replacement(raw),
+            replacement_policy=replacement(raw), **write_options(raw),
         )
     if kind == "interconnect":
         fields(raw, (*common, "src", "dst", "bandwidth", "latency_seconds"))
@@ -225,6 +233,7 @@ def component_catalog():
 
 
 def replacement(raw):
-    policy = raw.get("replacement_policy", "always_miss")
+    legacy = "hit_policy" in raw and "write_policy" not in raw and "write_allocate_policy" not in raw
+    policy = raw.get("replacement_policy", "always_miss" if legacy else "lru")
     require(policy in ("always_miss", "lru"), "unknown replacement policy")
     return policy

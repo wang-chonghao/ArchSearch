@@ -64,7 +64,7 @@ def emit_cpp(a, stage):
             resources["shared_storage:" + c.id] = ("SharedStorage", hi[c.id])
     for c in links:
         resources["link:" + c.id] = ("Link", li[c.id])
-    for i, pool in enumerate(a.shared_bandwidth):
+    for i, pool in enumerate(a.bandwidth_ports.values()):
         resources["shared_link:" + pool.id] = ("SharedLink", i)
     ri = index(list(resources))
     arrays = []
@@ -111,7 +111,7 @@ def emit_cpp(a, stage):
     compute_view = array("Compute", "computes", compute_rows)
     if any(group.max_resident_tasks for group in a.groups.values()):
         raise ValueError("native API v2 cannot export residency limits; use JSON instance")
-    if any(pool.model is not None for pool in a.shared_bandwidth):
+    if any(pool.model is not None for pool in a.bandwidth_ports.values()):
         raise ValueError("native API v2 cannot export bandwidth models; use JSON instance")
     storage_rows = []
     for endpoint in storages:
@@ -235,7 +235,7 @@ def emit_cpp(a, stage):
         ],
     )
     shared_rows = []
-    for i, pool in enumerate(a.shared_bandwidth):
+    for i, pool in enumerate(a.bandwidth_ports.values()):
         refs = array("std::uint32_t", f"pool_links_{i}", [str(li[key]) for key in pool.links])
         shared_rows.append(row(cpp_string(pool.id), bandwidth(pool.bandwidth), refs))
     shared_view = array("SharedBandwidth", "shared_bandwidth", shared_rows)

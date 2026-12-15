@@ -13,15 +13,15 @@ class CacheBandwidthTests(unittest.TestCase):
                 for component in a["components"]:
                     if component["type"] in ("cache", "buffer_cache"):
                         component["replacement_policy"] = "lru"
-                pool = a["shared_bandwidth"][0]
-                pool["model"] = {
-                    "kind": mode if mode in ("static", "dynamic") else "token_bucket",
+                pool = a["components"][2]["ports"]["memory_bus"]
+                pool["policy"] = mode if mode in ("static", "dynamic") else "token_bucket"
+                pool["parameters"] = {
                     "units": {link: "cu0" for link in pool["links"]},
                 }
                 if mode in ("tile", "transaction"):
-                    pool["model"].update(mode=mode, burst_bytes=4096)
+                    pool["parameters"].update(mode=mode, burst_bytes=4096)
                 if mode == "transaction":
-                    pool["model"].update(
+                    pool["parameters"].update(
                         cache_line_bytes=128,
                         transaction_bytes=128,
                         max_outstanding=4,
@@ -53,5 +53,5 @@ class CacheBandwidthTests(unittest.TestCase):
                 self.assertEqual(result["resources"]["link:link.memory_llc:shared"]["bytes"], 8192)
                 self.assertEqual(result["resources"]["link:link.store:shared"]["bytes"], 4096)
                 if mode == "transaction":
-                    self.assertEqual(result["transaction_controllers"]["memory_bus"]["issued"], 96)
+                    self.assertEqual(result["transaction_controllers"]["memory.main:memory_bus"]["issued"], 96)
                 self.assertEqual(result, simulate(plan(a, w, m)))

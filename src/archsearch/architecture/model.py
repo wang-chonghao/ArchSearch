@@ -1,22 +1,14 @@
 """Validated assembly, explicit ports, hierarchy and shared physical resources."""
 
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from types import MappingProxyType
 from typing import Mapping
 
-from archsearch.components.bandwidth import Bandwidth
+from .bandwidth_ports import BandwidthPort, compile_ports, extract_ports
 from archsearch.components.models import BufferCache, Compute, Interconnect, Storage, parse_component
 from archsearch.components.ports import Port
 from archsearch.models.cache.strategies import default_policies
 from archsearch.validation import ancestors, fields, name, names, number, require, sequence, unique
-
-
-@dataclass(frozen=True)
-class SharedBandwidth:
-    id: str
-    links: tuple[str, ...]
-    bandwidth: Bandwidth
-    model: dict | None = field(default=None)
 
 
 @dataclass(frozen=True)
@@ -34,23 +26,21 @@ class Architecture:
     components: Mapping[str, Compute | Storage | BufferCache | Interconnect]
     endpoints: Mapping[str, Storage | BufferCache]
     compute_access: Mapping[str, tuple[str, ...]]
-    shared_bandwidth: tuple[SharedBandwidth, ...]
+    bandwidth_ports: Mapping[str, BandwidthPort]
     ports: Mapping[str, Port]
     port_aliases: Mapping[str, str]
     link_ports: Mapping[str, tuple[str, str]]
     compute_port_access: Mapping[str, tuple[str, ...]]
     groups: Mapping[str, ComponentGroup]
-    bandwidth_ports: Mapping = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, raw, policies=None):
         fields(
             raw,
             ("schema", "id", "components", "compute_access"),
-            ("shared_bandwidth", "description", "groups", "port_aliases"),
+            ("description", "groups", "port_aliases"),
         )
         require(raw["schema"] == "archsearch.architecture.v1", "unsupported architecture schema")
-        from .bandwidth_ports import extract_ports, port_pools
         raw, bandwidth_ports = extract_ports(raw)
         policies = policies or default_policies()
         components = unique(
@@ -180,37 +170,17 @@ class Architecture:
                     endpoint for port in components[unit].ports for endpoint in port_access[port.id]
                 )
             )
-        generated_pools = port_pools(bandwidth_ports, components, owners)
-        for port_pool in generated_pools:
-            for legacy in raw.get("shared_bandwidth", []):
-                require(set(port_pool["links"]) != set(legacy["links"]),
-                        "same link set declared in both a storage port and legacy shared_bandwidth")
-        shared = []
-        for item in sequence(raw.get("shared_bandwidth", []) + generated_pools, "shared_bandwidth"):
-            fields(item, ("id", "links", "bandwidth"), ("model",))
-            refs = names(item["links"], "shared links")
-            require(
-                bool(refs) and set(refs) <= links.keys(), "shared bandwidth references unknown/empty links"
-            )
-            from archsearch.models.transfer.bandwidth import validate_model
-
-            model = validate_model(item.get("model"), refs)
-            shared.append(
-                SharedBandwidth(name(item["id"]), refs, Bandwidth.from_dict(item["bandwidth"]), model)
-            )
-        unique(shared, "shared bandwidth")
         return cls(
             name(raw["id"]),
             MappingProxyType(components),
             MappingProxyType(endpoints),
             MappingProxyType(parsed_access),
-            tuple(shared),
+            MappingProxyType(compile_ports(bandwidth_ports, components, owners)),
             MappingProxyType(ports),
             MappingProxyType(resolved),
             MappingProxyType(link_ports),
             MappingProxyType(port_access),
             MappingProxyType(groups),
-            MappingProxyType(bandwidth_ports),
         )
 
 

@@ -60,12 +60,12 @@ def setup(count=1, mode="dynamic", sfu_scale=1, bandwidth_scale=1, max_resident_
             routes[name] = [identifier]
             links.append(identifier)
         units[prefix] = dict(roles=roles, routes=routes)
+    components[0]["ports"] = {"bus": dict(links=links, bandwidth=bw["total"], policy="dynamic")}
     arch = Architecture.from_dict(dict(schema="archsearch.architecture.v1", id="softmax_demo",
         components=components, compute_access=access,
         groups={u: dict(template="CU", parent=None, **({} if max_resident_tasks is None else {"max_resident_tasks": max_resident_tasks}),
                         members=list(v["roles"].values())) for u, v in units.items()},
-        shared_bandwidth=[dict(id="bus", links=links, bandwidth=bw,
-            model=dict(kind="dynamic", units={link: link.split('.')[0] for link in links}))]))
+    ))
     mapping = dict(roles={"dram": "dram"}, routes={}, dispatch=dict(mode=mode, units=units,
         tasks={"rows": dict(candidates=list(units))}))
     return arch, mapping

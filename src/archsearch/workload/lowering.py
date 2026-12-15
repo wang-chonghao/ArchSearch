@@ -309,6 +309,11 @@ def compile_program(
     }
     if prepared is not None:
         plan["data_regions"] = prepared.plan["data_regions"]
+    for info in plan["data_regions"].values():
+        tensor = program.tensors[info["tensor"]]
+        if tensor.cache_tile_shape:
+            info["cache_tile_shape"] = list(tensor.cache_tile_shape)
+            info["tensor_shape"] = [evaluate(n, parameters) for n in tensor.shape]
     plan["task_roles"] = task_roles
     plan["structured_workload"] = dict(
         adapter="whole_tile_v1",

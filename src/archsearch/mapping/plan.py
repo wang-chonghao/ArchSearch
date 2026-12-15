@@ -59,7 +59,7 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
     active_units = raw.get("active_units", {})
     require(isinstance(active_units, dict), "active_units must be an object")
     require(
-        set(active_units) <= {p.id for p in architecture.shared_bandwidth if p.model is not None},
+        set(active_units) <= {p.id for p in architecture.bandwidth_ports.values() if p.model is not None},
         "active_units references an unknown modeled bandwidth pool",
     )
     components, endpoints = architecture.components, architecture.endpoints
@@ -140,10 +140,23 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
                 and endpoint.endswith(".cache"),
                 f"{key}: explicit intermediate buffers require separate transfer tasks",
             )
-        for pool in architecture.shared_bandwidth:
+        for pool in architecture.bandwidth_ports.values():
             if set(pool.links) & set(refs):
                 pool.bandwidth.require_access(access, pool.id)
         routes[key] = (refs, path, access)
+    # Read-for-ownership uses physical read links, never a reversed write link.
+    fetch_paths = {}
+    if any(getattr(c, "write_allocate_policy", None) == "fetch_on_write" for c in endpoints.values()):
+        for link in components.values():
+            if not isinstance(link, Interconnect) or not link.bandwidth.read:
+                continue
+            constraints = [dict(resource="link:" + link.id, bandwidth=link.bandwidth.to_dict(), access="read")]
+            for pool in architecture.bandwidth_ports.values():
+                if link.id in pool.links:
+                    constraints.append(dict(resource="shared_link:" + pool.id, links=[link.id],
+                                            bandwidth=pool.bandwidth.to_dict(), access="read"))
+            fetch_paths.setdefault(link.src, {}).setdefault(link.dst, []).append(
+                dict(link=link.id, latency=link.latency_seconds, constraints=constraints))
     bindings = raw["bindings"]
     required = {key for key, t in workload.tasks.items() if t.kind != "wait"}
     require(
@@ -217,7 +230,7 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
                 }
                 for link in refs
             ]
-            for pool in architecture.shared_bandwidth:
+            for pool in architecture.bandwidth_ports.values():
                 used = set(pool.links) & set(refs)
                 if used:
                     constraints.append(
@@ -238,7 +251,9 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
                 bytes=workload.data[task.reads[0]].size_bytes,
                 potential_constraints=constraints,
                 cache_policies={
-                    endpoint: dict(hit=endpoints[endpoint].hit_policy, miss=endpoints[endpoint].miss_policy)
+                    endpoint: dict(hit=endpoints[endpoint].hit_policy, miss=endpoints[endpoint].miss_policy,
+                                   write_policy=endpoints[endpoint].write_policy,
+                                   write_allocate_policy=endpoints[endpoint].write_allocate_policy)
                     for endpoint in path
                     if isinstance(endpoints[endpoint], Cache)
                     or isinstance(endpoints[endpoint], BufferCache)
@@ -273,8 +288,14 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
                 bandwidth=pool.bandwidth.to_dict(),
                 active_units=raw.get("active_units", {}).get(pool.id),
             )
-            for pool in architecture.shared_bandwidth
+            for pool in architecture.bandwidth_ports.values()
             if pool.model is not None
+        },
+        cache_fetch_paths=fetch_paths,
+        cache_writes={
+            endpoint: dict(write_policy=c.write_policy, write_allocate_policy=c.write_allocate_policy)
+            for endpoint, c in endpoints.items()
+            if isinstance(c, Cache) or isinstance(c, BufferCache) and endpoint.endswith(".cache")
         },
         cache_models={
             endpoint: component.replacement_policy
@@ -301,6 +322,6 @@ def build_plan(architecture, workload, raw, *, task_sink=None, allocation_bytes=
                 else "Whole-tile objects; static non-aliasing reservations; no liveness reuse."
             ),
             "Route constraints are potential visits, not unconditional cache/HBM traffic.",
-            "No cache runtime, event simulation, Roofline result, or hardware timing prediction yet.",
+
         ],
     )

@@ -1,27 +1,27 @@
-> Update: Cache/bandwidth composition and mutable writes now use [the simplified runtime](simple-cache-bandwidth.md). Earlier read-only/LRU-combination restrictions below are historical.
-
 # Shared bandwidth models
 
-Point-to-point links retain bandwidth and latency. Shared bandwidth pools optionally select
-one of three models. New configurations should use [storage bandwidth ports](storage-bandwidth-ports.md).
-All plans now use the same event engine; adding a policy does not switch unrelated timing rules.
-A missing model uses the engine's default request sharing under aggregate bandwidth limits.
+Configure [storage bandwidth ports](storage-bandwidth-ports.md) on the storage component.
+Links retain directional bandwidth and latency. The port caps aggregate throughput.
+All policies use the same event engine.
 
 ```json
 {
-  "id": "llc_ce",
-  "links": ["llc_l2_0", "llc_l2_1"],
-  "bandwidth": {"read": 1000000000, "write": 1000000000, "shared": true, "total": 1000000000},
-  "model": {"kind": "static", "units": {"llc_l2_0": "ce0", "llc_l2_1": "ce1"}}
+  "ports": {
+    "cores": {
+      "links": ["llc_l2_0", "llc_l2_1"],
+      "bandwidth": 1000000000,
+      "policy": "static",
+      "parameters": {"units": {"llc_l2_0": "ce0", "llc_l2_1": "ce1"}}
+    }
+  }
 }
 ```
 
-The units map explicitly identifies the downstream ownership unit for every link, including
-reverse write links. Multiple links/requests with the same unit name do not create extra shares.
-Group templates qualify both link references and unit names during expansion.
-Mapping may specify `active_units: {"llc_ce": ["ce0", "ce1"]}`. Omission enables all configured
-units, not just units with current requests. Unknown pools/units and requests from disabled units fail.
+The optional units map overrides inferred peer groups. Multiple links to one unit share its allocation.
+For storage `llc`, mapping can specify `active_units: {"llc:cores": ["ce0", "ce1"]}`.
+Omission enables all configured units.
 
+- per_request divides bandwidth equally among active requests.
 - static: total budget / enabled unit count throughout execution; concurrent requests within
   one unit share its allocation. Idle shares are not redistributed.
 - dynamic: budget / currently requesting unit count; each unit divides its share among its
@@ -42,12 +42,7 @@ amounts, not its transaction-width rounding or periodic tick implementation.
 
 Implementations: models/transfer/bandwidth.py; event integration: simulation/bandwidth_engine.py.
 Every run owns its buckets and requests. Reports contain rate intervals and the selected models.
-When using this engine, latency follows byte service without holding bandwidth. Caches currently
-must use always_miss; LRU combination is explicitly rejected. Cache staging is still conservative.
-JSON generation supports the model; C++ API v2 export explicitly rejects it instead of silently
-losing the configuration. No hardware calibration is claimed.
-
-The new engine report currently provides total time, event trace and bandwidth allocations;
-resource utilization and classical roofline output are not yet unified with the original engine.
+Latency follows byte service without holding bandwidth. See [cache composition](simple-cache-bandwidth.md).
+C++ API v2 supports per_request. Use JSON instances for other policies.
 
 Transaction mode is now available; see [transaction-token-bucket.md](transaction-token-bucket.md). The earlier aggregate admission description applies only to tile mode.

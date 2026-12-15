@@ -10,7 +10,7 @@ def make_workload():
     return runpy.run_path(str(Path(__file__).with_name("tiled_gemm.py")))["make_workload"]()
 
 
-def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, cached=False, max_resident_tasks=1):
+def setup(count=2, mode="dynamic", *, slow_first=False, shared_bus=True, cached=False, max_resident_tasks=1):
     bw = dict(read=1e12, write=1e12, shared=True, total=1e12)
     components = [dict(id="dram", type="memory", capacity_bytes=1 << 30, bandwidth=bw)]
     if cached:
@@ -35,7 +35,7 @@ def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, c
                 ),
             ]
         )
-    access, units, links = {}, {}, []
+    access, units, links = {}, {}, ["dram_llc"] if cached else []
     for i in range(count):
         unit = f"cu{i}"
         compute = f"{unit}.matrix"
@@ -70,17 +70,11 @@ def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, c
             roles={"local": buffer, "tensor": compute},
             routes={"load": ["dram_llc", up] if cached else [up], "store": [down]},
         )
-        links.extend([up, down])
-    pools = []
-    if shared_bandwidth:
-        pools = [
-            dict(
-                id="memory_bus",
-                links=links,
-                bandwidth=bw,
-                model=dict(kind="dynamic", units={link: link.split(".")[0] for link in links}),
-            )
-        ]
+        links.extend([down] if cached else [up, down])
+    if shared_bus:
+        # Hits bypass DRAM. Only the refill route and direct stores use its port.
+        components[0]["ports"] = {"memory_bus": dict(
+            policy="dynamic", bandwidth=bw["total"], links=links)}
     architecture = Architecture.from_dict(
         dict(
             schema="archsearch.architecture.v1",
@@ -89,7 +83,6 @@ def setup(count=2, mode="dynamic", *, slow_first=False, shared_bandwidth=True, c
             groups={u: dict(template="CU", parent=None, **({} if max_resident_tasks is None else {"max_resident_tasks": max_resident_tasks}),
                             members=list(v["roles"].values())) for u, v in units.items()},
             compute_access=access,
-            shared_bandwidth=pools,
         )
     )
     mapping = dict(
